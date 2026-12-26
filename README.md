@@ -1,0 +1,61 @@
+# Webtoon Uz — Telegram Mini App
+
+O'zbekcha rasmli webtoonlar va kitoblar uchun statik sayt (Telegram Mini App).
+Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
+
+**Sayt manzili (GitHub Pages):** https://webtoonuz.github.io/Webtoon-uz/
+
+## Nimalar bor?
+
+| Asar | Bo'lim | Qism | Sahna |
+|---|---|---|---|
+| **OXIRGI BEKAT: 00:00** | Hikoyalar · Sirli / Triller | 8 qism (1–2-mavsum, to'liq) | 40 sahna |
+| **SAVDOGARLAR USTOZI** | Kitoblar | 9 qism | 46 sahna |
+| **MILLION DOLLARLIK XATOLAR** | Kitoblar | 8 qism | 40 xato (`#1`–`#40`, har birida `Saboq:` qutisi) |
+| BULUTLI KOMPAS | Fantaziya | — | tez kunda |
+
+- Pastki navigatsiya: **Bosh**, **Bo'limlar**, **Saqlangan**.
+- `Bosh` sahifada filtrlar: 🔥 Hammasi, 📚 Kitoblar, 📖 Hikoyalar, 🕵️ Sirli / Triller, ✨ Fantaziya.
+- **Saqlangan** — uchala asarning yoqtirilgan (`♥ Yoqdi`) qismlari bitta ro'yxatda.
+- Layk soni faqat haqiqiy: `0` yoki `1` (soxta raqamlar yo'q).
+- Layklar Telegram ichida `Telegram.WebApp.CloudStorage` da, brauzerda `localStorage` da saqlanadi.
+
+## Tuzilish
+
+```
+index.html            — sahifa skeleti (barcha ko'rinishlar)
+css/style.css         — dizayn (v6 uslubi + kitob detallari va mdx temasi)
+js/store.js           — layk saqlash yordamchisi (CloudStorage + localStorage)
+js/app.js             — ilova mantig'i (ko'rinishlar, o'qish, layk UI)
+js/data/works.js      — asarlar katalogi (sarlavha, janr, muqova, filtrlar)
+js/data/sections.js   — Bo'limlar katalogi
+js/data/oxirgi-bekat.js    — OXIRGI BEKAT qismlari va sahnalari
+js/data/savdogarlar.js     — SAVDOGARLAR USTOZI qismlari va sahnalari
+js/data/million-xatolar.js — MILLION DOLLARLIK XATOLAR (8 qism, 40 xato)
+images/oxirgi-bekat/  — 51 rasm
+images/savdogarlar/   — 57 rasm
+images/million-xatolar/ — 41 rasm
+.nojekyll             — GitHub Pages Jekyll'siz, to'g'ridan-to'g'ri xizmat qiladi
+```
+
+## Yangi asar qo'shish
+
+1. Rasmlarni `images/<yangi-asar>/` papkasiga joylang.
+2. `js/data/<yangi-asar>.js` faylini yarating:
+   ```js
+   (window.WT_COLLECTIONS = window.WT_COLLECTIONS || {})["yangi-asar"] = {
+     "likesPrefix": "yangi_ep", "likeKeySuffix": "_liked",
+     "episodes": [ /* num, rowNum, rowTitle, rowSub, rowThumb, ... */ ]
+   };
+   ```
+   `reader` turi: `"episode"` (scroll webtoon, `body` HTML), `"book"` (kitob uslubi, `body` HTML)
+   yoki `"panel"` (rasm + matn kartalari, `panels` massivi).
+3. `js/data/works.js` ga asar yozuvini qo'shing (`collection: "yangi-asar"`).
+4. `index.html` oxiridagi `<script>` ro'yxatiga yangi data faylini qo'shing.
+
+## BotFather uchun havola
+
+`@BotFather` → bot → **Bot Settings → Menu Button → Edit menu button URL**:
+```
+https://webtoonuz.github.io/Webtoon-uz/
+```

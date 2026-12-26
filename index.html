@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Webtoon Uz</title>
+<meta name="description" content="Webtoon Uz — o'zbekcha rasmli webtoonlar va kitoblar: OXIRGI BEKAT: 00:00, Savdogarlar ustozi, Million dollarlik xatolar.">
+<meta name="theme-color" content="#080a0f">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- HOME VIEW -->
+  <section class="view active" id="viewHome">
+    <header class="app-header">
+      <div class="brand">Webtoon <span class="brand-dot">Uz</span></div>
+      <div class="badge-uz">O'ZBEKCHA</div>
+    </header>
+
+    <!-- Hero (featured asar) — JS tomonidan to'ldiriladi -->
+    <div class="hero" id="openFeatured"></div>
+
+    <div class="chips" id="homeChips">
+      <button class="chip active" data-filter="all" type="button">🔥 Hammasi</button>
+      <button class="chip" data-filter="kitob" type="button">📚 Kitoblar</button>
+      <button class="chip" data-filter="hikoya" type="button">📖 Hikoyalar</button>
+      <button class="chip" data-filter="triller" type="button">🕵️ Sirli / Triller</button>
+      <button class="chip" data-filter="fantaziya" type="button">✨ Fantaziya</button>
+    </div>
+
+    <div class="sec-head">
+      <h2>📚 Hikoyalar</h2>
+      <button class="sec-link" id="seeAllSections" data-goto-view="sections" type="button">Bo'limlar →</button>
+    </div>
+
+    <div class="grid-2" id="storyGrid"></div>
+  </section>
+
+  <!-- SECTIONS VIEW -->
+  <section class="view" id="viewSections">
+    <header class="app-header">
+      <div class="brand">Bo'limlar</div>
+      <div class="badge-uz">KATALOG</div>
+    </header>
+    <div class="section-list" id="sectionList"></div>
+  </section>
+
+  <!-- SAVED / LIKED VIEW -->
+  <section class="view" id="viewSaved">
+    <header class="app-header">
+      <div class="brand">Saqlangan</div>
+      <div class="badge-uz">♥ YOQGANLAR</div>
+    </header>
+    <div id="savedContainer"></div>
+  </section>
+
+  <!-- HIKOYA DETAIL VIEW (QISMLAR RO'YXATI) -->
+  <section class="view" id="viewDetail">
+    <div class="back-bar">
+      <div class="back-bar-inner">
+        <button class="back-btn" id="detailBack" data-back type="button">← Orqaga</button>
+        <div id="detailBarTitle" style="font-size:14px;font-weight:800;color:#fff">Hikoyalar · Qismlar</div>
+        <div style="width:68px"></div>
+      </div>
+    </div>
+    <div class="detail-hero" id="detailHero"></div>
+    <div class="ep-list" id="detailEpList"></div>
+  </section>
+
+  <!-- KITOB DETAIL VIEW -->
+  <section class="view" id="viewBookDetail" data-theme="gold">
+    <div class="detail-hero">
+      <img id="bookDetailCover" src="" alt="">
+      <button class="back-fab" id="bookDetailBack" data-back type="button">←</button>
+    </div>
+    <div class="detail-info">
+      <div class="detail-title" id="bookDetailTitle"></div>
+      <div class="detail-tags" id="bookDetailTags"></div>
+      <div class="detail-desc" id="bookDetailDesc"></div>
+    </div>
+    <div class="ep-list" id="bookDetailEpList"></div>
+  </section>
+
+  <!-- KITOB O'QUVCHI VIEW (barcha kitoblar uchun umumiy) -->
+  <section class="view" id="viewBookReader" data-theme="gold">
+    <div class="reader-bar" id="bookReaderBar">
+      <div class="reader-bar-inner">
+        <button class="rb-back" id="bookReaderBack" data-back type="button">←</button>
+        <div class="rb-tabs" id="bookTabs"></div>
+      </div>
+    </div>
+    <div id="bookReaderBody"></div>
+  </section>
+
+  <!-- HIKOYA O'QUVCHI VIEW (OXIRGI BEKAT) -->
+  <section class="view" id="viewReader">
+    <div class="back-bar">
+      <div class="back-bar-inner">
+        <button class="back-btn" id="readerBack" data-back type="button">← Qismlar</button>
+        <div class="ep-tabs" id="epTabs"></div>
+      </div>
+      <div class="progress-track"><div class="progress-bar" id="pbar"></div></div>
+    </div>
+    <div id="episodeBody"></div>
+  </section>
+
+</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" data-nav="home" type="button"><span class="ico">🏠</span><span>Bosh</span></button>
+    <button class="nav-btn" data-nav="sections" type="button"><span class="ico">📂</span><span>Bo'limlar</span></button>
+    <button class="nav-btn" data-nav="saved" type="button"><span class="ico">🔖</span><span>Saqlangan</span></button>
+  </div>
+</nav>
+
+<!-- Ma'lumot fayllari: yangi asar qo'shish uchun shu yerga yangi data faylini qo'shing -->
+<script src="js/data/works.js"></script>
+<script src="js/data/sections.js"></script>
+<script src="js/data/oxirgi-bekat.js"></script>
+<script src="js/data/savdogarlar.js"></script>
+<script src="js/data/million-xatolar.js"></script>
+<!-- Layk saqlash (Telegram CloudStorage + localStorage) -->
+<script src="js/store.js"></script>
+<!-- Ilova mantig'i -->
+<script src="js/app.js"></script>
+</body>
+</html>

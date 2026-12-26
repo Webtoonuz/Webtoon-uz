@@ -1,0 +1,107 @@
+/* Webtoon Uz — avtomatik yig'ilgan ma'lumot fayli.
+   Manba: webtoon_uz_app_v6.html / million_dollarlik_xatolar_1_8.html */
+window.WT_WORKS = [
+ {
+  "id": "oxirgi-bekat",
+  "kind": "hikoya",
+  "title": "OXIRGI BEKAT: 00:00",
+  "genre": "🕵️ Sirli · Triller",
+  "genreColor": null,
+  "meta": "8 qism · 1–2 mavsum to'liq",
+  "filters": [
+   "hikoya",
+   "triller"
+  ],
+  "desc": "Tungi Seul metrosida kelgan sirli SMS Dostonni bir yil oldingi yomg'irli kechaga olib boradi…",
+  "tags": [
+   "🕵️ Triller",
+   "8 qism",
+   "O'zbekcha"
+  ],
+  "accent": "#5ce1ff",
+  "cover": "images/oxirgi-bekat/cover.jpg",
+  "thumb": "images/oxirgi-bekat/thumb.jpg",
+  "featured": {
+   "img": "images/oxirgi-bekat/hero.jpg",
+   "tag": "✨ 1–2 MAVSUM · TO'LIQ 8 QISM",
+   "title": "OXIRGI BEKAT: 00:00",
+   "sub": "Sirli triller · 8 qism · To'liq yakun →"
+  },
+  "detail": {
+   "barTitle": "Hikoyalar · Qismlar",
+   "listTitle": null
+  },
+  "reader": "episode",
+  "theme": "cyan",
+  "collection": "oxirgi-bekat"
+ },
+ {
+  "id": "savdogarlar",
+  "kind": "kitob",
+  "title": "SAVDOGARLAR USTOZI",
+  "genre": "📚 Kitoblar · Tarixiy",
+  "genreColor": "#f1c76b",
+  "meta": "9 qism · To'liq yakun (46 sahna)",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "Ahadquli Xolmuhammad o'g'li asari motivida. Buyuk olim va savdogarlar ustozi Abdulloh ibn Muborakning halollik, do'stlik va sahovat yo'li.",
+  "tags": [
+   "📚 Kitoblar",
+   "Tarixiy",
+   "9 qism · To'liq"
+  ],
+  "accent": "#f1c76b",
+  "cover": "images/savdogarlar/cover.jpg",
+  "thumb": "images/savdogarlar/thumb.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–9 · To'liq kitob)"
+  },
+  "reader": "book",
+  "theme": "gold",
+  "collection": "savdogarlar"
+ },
+ {
+  "id": "million-xatolar",
+  "kind": "kitob",
+  "title": "MILLION DOLLARLIK XATOLAR",
+  "genre": "📚 Kitoblar · Biznes",
+  "genreColor": "#fbbf24",
+  "meta": "8 qism · 40 ta xato",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "Pavel Annenkovning 40 ta biznes sabog‘i asosida yaratilgan zamonaviy o‘zbekcha manhwa. Bosh qahramon — yosh tadbirkor Aziz.",
+  "tags": [
+   "📚 Kitoblar",
+   "Biznes",
+   "8 qism · 40 xato"
+  ],
+  "accent": "#fbbf24",
+  "cover": "images/million-xatolar/cover.jpg",
+  "thumb": "images/million-xatolar/cover.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–8 · 40 ta xato)"
+  },
+  "reader": "panel",
+  "theme": "mdx",
+  "collection": "million-xatolar"
+ },
+ {
+  "id": "bulutli-kompas",
+  "soon": true,
+  "title": "BULUTLI KOMPAS",
+  "genre": "✨ Fantaziya",
+  "genreColor": null,
+  "meta": "Tez kunda qo'shiladi",
+  "filters": [
+   "hikoya",
+   "fantaziya"
+  ],
+  "emoji": "🧭"
+ }
+];
