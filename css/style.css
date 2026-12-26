@@ -658,3 +658,9 @@
   .mdx-ep .b-like { border-color: rgba(245,158,11,0.45); background: #1a2642; color: #fde68a; }
   .mdx-ep .b-like.liked { background: #b91c1c; color: #fff; border-color: #ef4444; }
   .mdx-ep .b-next { background: linear-gradient(135deg, #fbbf24, #d97706); color: #0b1120; }
+
+  /* Sticky sarlavhalar (back-bar, reader-bar) to'g'ri ishlashi uchun:
+     overflow-x: hidden html/body'ni scroll konteynerga aylantirib, position: sticky'ni buzadi. */
+  @supports (overflow: clip) {
+    html, body { overflow-x: clip; }
+  }
