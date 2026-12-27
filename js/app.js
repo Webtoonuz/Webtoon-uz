@@ -443,6 +443,9 @@
     } else if (work.theme === 'atom') {
       bar.style.background = 'rgba(7,17,31,0.96)';
       bar.style.borderBottomColor = 'rgba(45,212,191,0.25)';
+    } else if (work.theme === 'boyota') {
+      bar.style.background = 'rgba(11,26,22,0.96)';
+      bar.style.borderBottomColor = 'rgba(52,211,153,0.25)';
     } else {
       bar.style.background = 'rgba(22,17,12,0.96)';
       bar.style.borderBottomColor = 'rgba(241,199,107,0.22)';

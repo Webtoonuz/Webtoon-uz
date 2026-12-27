@@ -121,6 +121,35 @@ window.WT_WORKS = [
   "lessonLabel": "⚛️ Saboq:"
  },
  {
+  "id": "boy-ota",
+  "kind": "kitob",
+  "title": "BOY OTA, KAMBAG'AL OTA",
+  "genre": "📚 Kitoblar · Moliya",
+  "genreColor": "#34d399",
+  "meta": "6 qism · 30 sahna · Moliyaviy savodxonlik",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "Boy ota va kambag'al ota — ikki xil fikrlash, ikki xil hayot yo'li. 100% original o'zbekcha webtoon: pul qanday ishlashini o'rganayotgan Azamatning hikoyasi.",
+  "tags": [
+   "📚 Kitoblar",
+   "Moliya",
+   "6 qism · 30 sahna"
+  ],
+  "accent": "#34d399",
+  "cover": "images/boy-ota/cover.jpg",
+  "thumb": "images/boy-ota/cover.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–6 · 30 sahna)"
+  },
+  "reader": "panel",
+  "theme": "boyota",
+  "collection": "boy-ota",
+  "lessonLabel": "💰 Saboq:"
+ },
+ {
   "id": "olcha-ostidagi-sir",
   "kind": "hikoya",
   "title": "OLCHA OSTIDAGI SIR",

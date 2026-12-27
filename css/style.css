@@ -706,6 +706,52 @@
   #viewBookReader[data-theme="atom"] .mdx-ep .b-next { background: linear-gradient(135deg, #5eead4, #14b8a6); color: #07111f; }
 
   /* ============================================================
+     BOY OTA, KAMBAG'AL OTA — boyota temasi (kitob #4): zumrad + oltin →
+     ============================================================ */
+  #viewBookDetail[data-theme="boyota"], #viewBookReader[data-theme="boyota"] { background: #0b1a16; }
+  #viewBookDetail[data-theme="boyota"] .detail-hero { background: #0b1a16; border-bottom-color: rgba(52,211,153,0.22); }
+  #viewBookDetail[data-theme="boyota"] .detail-hero img { background: #0b1a16; }
+  #viewBookDetail[data-theme="boyota"] .detail-info { background: #10251f; border-bottom-color: rgba(250,204,21,0.12); }
+  #viewBookDetail[data-theme="boyota"] .detail-desc { color: #dcefe5; }
+  #viewBookDetail[data-theme="boyota"] .ep-row { background: #143028; border-color: rgba(250,204,21,0.16); }
+  #viewBookDetail[data-theme="boyota"] .ep-row:active { background: #17382e; }
+  #viewBookDetail[data-theme="boyota"] .ep-row-num { color: #34d399; }
+  #viewBookDetail[data-theme="boyota"] .ep-row-title { color: #f0fdf4; }
+  #viewBookDetail[data-theme="boyota"] .ep-row-sub { color: #9dbfb0; }
+  #viewBookDetail[data-theme="boyota"] .ep-list-title { color: #34d399; }
+  #viewBookDetail[data-theme="boyota"] .dtag { background: rgba(52,211,153,0.14); color: #6ee7b7; }
+
+  #viewBookReader[data-theme="boyota"] .b-tab { border-color: rgba(52,211,153,0.3); background: rgba(255,255,255,0.05); color: #a7f3d0; }
+  #viewBookReader[data-theme="boyota"] .b-tab.active { background: #34d399; color: #07130f; border-color: #6ee7b7; }
+  #viewBookReader[data-theme="boyota"] .rb-back { border-color: rgba(52,211,153,0.4); color: #a7f3d0; }
+
+  #viewBookReader[data-theme="boyota"] .mdx-ep { background: #0b1a16; color: #eef7f1; }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .book-cover {
+    background: radial-gradient(circle at 50% 0%, rgba(250,204,21,0.18), transparent 68%);
+    border-bottom: 1px solid rgba(52,211,153,0.18);
+  }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .book-kicker { color: #34d399; }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .book-cover h1 { color: #ffffff; }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .book-cover .bsub { color: #d1fae5; font-weight: 500; }
+  #viewBookReader[data-theme="boyota"] .mdx-panel {
+    background: #10251f;
+    border-color: rgba(250,204,21,0.16);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+  #viewBookReader[data-theme="boyota"] .mdx-img-wrap { background: #08130f; }
+  #viewBookReader[data-theme="boyota"] .mdx-num { background: linear-gradient(135deg, #fde047, #f59e0b); color: #1c1400; }
+  #viewBookReader[data-theme="boyota"] .mdx-tag { background: rgba(11,26,22,0.86); color: #6ee7b7; border-color: rgba(52,211,153,0.45); }
+  #viewBookReader[data-theme="boyota"] .mdx-text { color: #dcefe5; }
+  #viewBookReader[data-theme="boyota"] .mdx-lesson { background: rgba(250,204,21,0.10); border-left-color: #facc15; color: #fefce8; }
+  #viewBookReader[data-theme="boyota"] .mdx-lesson b { color: #fde047; }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .book-end { background: linear-gradient(160deg, #143028, #10251f); border-color: rgba(52,211,153,0.28); }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .book-end h2 { color: #fde047; }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .book-end p { color: #b9d3c5; }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .b-like { border-color: rgba(52,211,153,0.45); background: #143028; color: #a7f3d0; }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .b-like.liked { background: #b91c1c; color: #fff; border-color: #ef4444; }
+  #viewBookReader[data-theme="boyota"] .mdx-ep .b-next { background: linear-gradient(135deg, #fde047, #f59e0b); color: #1c1400; }
+
+  /* ============================================================
      OLCHA OSTIDAGI SIR — romantika (pushti) uslubi
      ============================================================ */
   .cover-head.romance-glow { background: radial-gradient(circle at 50% 0%, rgba(255,143,171,0.26), transparent 66%); }
