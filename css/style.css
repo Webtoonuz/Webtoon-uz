@@ -660,6 +660,52 @@
   .mdx-ep .b-next { background: linear-gradient(135deg, #fbbf24, #d97706); color: #0b1120; }
 
   /* ============================================================
+     ATOM ODATLAR — atom temasi (kitob #3): ko'k-yashil (teal) →
+     ============================================================ */
+  #viewBookDetail[data-theme="atom"], #viewBookReader[data-theme="atom"] { background: #07111f; }
+  #viewBookDetail[data-theme="atom"] .detail-hero { background: #07111f; border-bottom-color: rgba(45,212,191,0.22); }
+  #viewBookDetail[data-theme="atom"] .detail-hero img { background: #07111f; }
+  #viewBookDetail[data-theme="atom"] .detail-info { background: #0b1a2e; border-bottom-color: rgba(125,211,252,0.12); }
+  #viewBookDetail[data-theme="atom"] .detail-desc { color: #cbd5e1; }
+  #viewBookDetail[data-theme="atom"] .ep-row { background: #0f223a; border-color: rgba(125,211,252,0.16); }
+  #viewBookDetail[data-theme="atom"] .ep-row:active { background: #142b47; }
+  #viewBookDetail[data-theme="atom"] .ep-row-num { color: #5eead4; }
+  #viewBookDetail[data-theme="atom"] .ep-row-title { color: #f0f9ff; }
+  #viewBookDetail[data-theme="atom"] .ep-row-sub { color: #93a9c2; }
+  #viewBookDetail[data-theme="atom"] .ep-list-title { color: #5eead4; }
+  #viewBookDetail[data-theme="atom"] .dtag { background: rgba(45,212,191,0.14); color: #5eead4; }
+
+  #viewBookReader[data-theme="atom"] .b-tab { border-color: rgba(45,212,191,0.3); background: rgba(255,255,255,0.05); color: #99f6e4; }
+  #viewBookReader[data-theme="atom"] .b-tab.active { background: #2dd4bf; color: #07111f; border-color: #5eead4; }
+  #viewBookReader[data-theme="atom"] .rb-back { border-color: rgba(45,212,191,0.4); color: #99f6e4; }
+
+  #viewBookReader[data-theme="atom"] .mdx-ep { background: #07111f; color: #eef7ff; }
+  #viewBookReader[data-theme="atom"] .mdx-ep .book-cover {
+    background: radial-gradient(circle at 50% 0%, rgba(45,212,191,0.2), transparent 68%);
+    border-bottom: 1px solid rgba(45,212,191,0.18);
+  }
+  #viewBookReader[data-theme="atom"] .mdx-ep .book-kicker { color: #5eead4; }
+  #viewBookReader[data-theme="atom"] .mdx-ep .book-cover h1 { color: #ffffff; }
+  #viewBookReader[data-theme="atom"] .mdx-ep .book-cover .bsub { color: #bfdbfe; font-weight: 500; }
+  #viewBookReader[data-theme="atom"] .mdx-panel {
+    background: #0b1a2e;
+    border-color: rgba(125,211,252,0.16);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+  #viewBookReader[data-theme="atom"] .mdx-img-wrap { background: #06101d; }
+  #viewBookReader[data-theme="atom"] .mdx-num { background: linear-gradient(135deg, #5eead4, #2dd4bf); color: #07111f; }
+  #viewBookReader[data-theme="atom"] .mdx-tag { background: rgba(7,17,31,0.86); color: #93c5fd; border-color: rgba(96,165,250,0.45); }
+  #viewBookReader[data-theme="atom"] .mdx-text { color: #e2e8f0; }
+  #viewBookReader[data-theme="atom"] .mdx-lesson { background: rgba(45,212,191,0.1); border-left-color: #2dd4bf; color: #ccfbf1; }
+  #viewBookReader[data-theme="atom"] .mdx-lesson b { color: #5eead4; }
+  #viewBookReader[data-theme="atom"] .mdx-ep .book-end { background: linear-gradient(160deg, #0f223a, #0b1a2e); border-color: rgba(45,212,191,0.28); }
+  #viewBookReader[data-theme="atom"] .mdx-ep .book-end h2 { color: #5eead4; }
+  #viewBookReader[data-theme="atom"] .mdx-ep .book-end p { color: #cbd5e1; }
+  #viewBookReader[data-theme="atom"] .mdx-ep .b-like { border-color: rgba(45,212,191,0.45); background: #0f223a; color: #99f6e4; }
+  #viewBookReader[data-theme="atom"] .mdx-ep .b-like.liked { background: #b91c1c; color: #fff; border-color: #ef4444; }
+  #viewBookReader[data-theme="atom"] .mdx-ep .b-next { background: linear-gradient(135deg, #5eead4, #14b8a6); color: #07111f; }
+
+  /* ============================================================
      OLCHA OSTIDAGI SIR — romantika (pushti) uslubi
      ============================================================ */
   .cover-head.romance-glow { background: radial-gradient(circle at 50% 0%, rgba(255,143,171,0.26), transparent 66%); }

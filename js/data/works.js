@@ -92,6 +92,35 @@ window.WT_WORKS = [
   "collection": "million-xatolar"
  },
  {
+  "id": "atom-odatlar",
+  "kind": "kitob",
+  "title": "ATOM ODATLAR",
+  "genre": "📚 Kitoblar · Psixologiya",
+  "genreColor": "#5eead4",
+  "meta": "6 qism · 30 sahna · 4 qoida",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "Ilmiy psixologiya asosidagi 100% original o'zbekcha webtoon: odatlarni o'zgartirishning 4 qoidasi va Jasurning yangi hayotga yo'li.",
+  "tags": [
+   "📚 Kitoblar",
+   "Psixologiya",
+   "6 qism · 30 sahna"
+  ],
+  "accent": "#5eead4",
+  "cover": "images/atom-odatlar/cover.jpg",
+  "thumb": "images/atom-odatlar/cover.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–6 · 30 sahna)"
+  },
+  "reader": "panel",
+  "theme": "atom",
+  "collection": "atom-odatlar",
+  "lessonLabel": "⚛️ Saboq:"
+ },
+ {
   "id": "olcha-ostidagi-sir",
   "kind": "hikoya",
   "title": "OLCHA OSTIDAGI SIR",

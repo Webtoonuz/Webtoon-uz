@@ -372,19 +372,20 @@
   function mdxEpisodeHtml(work, ep) {
     var liked = WTStore.isLiked(likeKey(work, ep.num));
     var panels = ep.panels || [];
+    var lessonLabel = work.lessonLabel || 'Saboq:';
     var panelsHtml = '';
     for (var i = 0; i < panels.length; i++) {
       var p = panels[i];
       panelsHtml += '<article class="mdx-panel">'
         + '<div class="mdx-img-wrap">'
-        + '<img src="' + p.img + '" alt="' + esc(p.tag) + '" loading="lazy">'
+        + '<img src="' + p.img + '" alt="' + esc(p.alt || p.tag) + '" loading="lazy">'
         + '<span class="mdx-num">#' + p.n + '</span>'
         + '<span class="mdx-tag">' + esc(p.tag) + '</span>'
         + '</div>'
         + '<div class="mdx-body">'
-        + '<h3 class="mdx-head">' + p.head + '</h3>'
+        + (p.head ? '<h3 class="mdx-head">' + p.head + '</h3>' : '')
         + '<p class="mdx-text">' + p.text + '</p>'
-        + '<div class="mdx-lesson"><b>Saboq:</b> ' + p.lesson + '</div>'
+        + '<div class="mdx-lesson"><b>' + esc(lessonLabel) + '</b> ' + p.lesson + '</div>'
         + '</div></article>';
     }
 
@@ -428,6 +429,9 @@
     if (work.theme === 'mdx') {
       bar.style.background = 'rgba(11,17,32,0.96)';
       bar.style.borderBottomColor = 'rgba(245,158,11,0.25)';
+    } else if (work.theme === 'atom') {
+      bar.style.background = 'rgba(7,17,31,0.96)';
+      bar.style.borderBottomColor = 'rgba(45,212,191,0.25)';
     } else {
       bar.style.background = 'rgba(22,17,12,0.96)';
       bar.style.borderBottomColor = 'rgba(241,199,107,0.22)';
