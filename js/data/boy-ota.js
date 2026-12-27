@@ -59,7 +59,7 @@
    ],
    "end": {
     "title": "1-qism tugadi",
-    "text": "Keyingi qism: «Aktiv va passiv» — Pul sizga keladimi yoki sizdan ketadimi?.",
+    "text": "Keyingi qism: «Aktiv va passiv» — Pul sizga keladimi yoki sizdan ketadimi?",
     "nextNum": 2,
     "nextLabel": "2-qism →"
    }
