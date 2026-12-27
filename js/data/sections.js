@@ -30,6 +30,13 @@ window.WT_SECTIONS = [
   "filter": "romantika"
  },
  {
+  "id": "oila",
+  "emoji": "💌",
+  "title": "Oila / Drama",
+  "sub": "Oila, mehr va uyga qaytish haqidagi iliq dramalar",
+  "filter": "oila"
+ },
+ {
   "id": "fantaziya",
   "emoji": "✨",
   "title": "Fantaziya / Sarguzasht",

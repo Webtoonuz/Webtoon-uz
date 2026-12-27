@@ -691,6 +691,24 @@
   }
   .btn-pink { background: linear-gradient(135deg, #ff8fab, #c084fc); color: #1a1020; }
 
+  /* ============================================================
+     UYGA QAYTISH — oila / drama (oltin-amber) uslubi
+     ============================================================ */
+  .cover-head.family-glow { background: radial-gradient(circle at 50% 0%, rgba(242,180,92,0.26), transparent 66%); }
+  .cover-head.family-glow .ep-sub { color: #f2b45c; }
+  .narration.amber { background: #fff6e4; color: #241a10; border: 2px solid #e0a34c; }
+  .bubble.amber-warm { background: #fff8ee; color: #241914; border: 2px solid #c98e4b; }
+  .bubble.amber-warm .bubble-who {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #a8661a;
+    margin-bottom: 3px;
+  }
+  .bubble.amber-warm .bubble-line { font-size: 15px; line-height: 1.45; font-weight: 600; }
+  .panel-wrap .panel-num.amber { background: rgba(24,14,6,0.72); color: #ffe2b0; border-color: rgba(242,180,92,0.5); }
+
   /* Sticky sarlavhalar (back-bar, reader-bar) to'g'ri ishlashi uchun:
      overflow-x: hidden html/body'ni scroll konteynerga aylantirib, position: sticky'ni buzadi. */
   @supports (overflow: clip) {

@@ -120,6 +120,34 @@ window.WT_WORKS = [
   "collection": "olcha-ostidagi-sir"
  },
  {
+  "id": "uyga-qaytish",
+  "kind": "hikoya",
+  "title": "UYGA QAYTISH",
+  "genre": "💌 Oila · Drama",
+  "genreColor": "#f2b45c",
+  "meta": "5 qism · 25 sahna · To'liq 1-mavsum",
+  "filters": [
+   "hikoya",
+   "oila"
+  ],
+  "desc": "Seulda og'ir mehnatda kun kechirayotgan Sardor uyga — O'zbekistondagi oilasi oldiga qaytishga qaror qiladi. Ona mehri, otaning yashirgan siri va uyga qaytish yo'li haqidagi iliq oilaviy drama.",
+  "tags": [
+   "💌 Oila / Drama",
+   "5 qism · 25 sahna",
+   "1-mavsum to'liq"
+  ],
+  "accent": "#f2b45c",
+  "cover": "images/uyga-qaytish/cover.jpg",
+  "thumb": "images/uyga-qaytish/thumb.jpg",
+  "detail": {
+   "barTitle": "Hikoyalar · Qismlar",
+   "listTitle": null
+  },
+  "reader": "episode",
+  "theme": "amber",
+  "collection": "uyga-qaytish"
+ },
+ {
   "id": "bulutli-kompas",
   "soon": true,
   "title": "BULUTLI KOMPAS",
