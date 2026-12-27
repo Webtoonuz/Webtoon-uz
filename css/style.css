@@ -760,3 +760,133 @@
   @supports (overflow: clip) {
     html, body { overflow-x: clip; }
   }
+
+  /* ============================================================
+     TANISHUV OYNACHASI — bir martalik (jinsi + yosh guruhi)
+     ============================================================ */
+  .wuz-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+  }
+  .wuz-sheet.wuz-mounted { display: block; }
+  .wuz-sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4,6,10,0.72);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+  .wuz-sheet.wuz-open .wuz-sheet-backdrop { opacity: 1; }
+  .wuz-sheet-card {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 680px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #1b2234 0%, #111623 100%);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-bottom: none;
+    border-radius: 22px 22px 0 0;
+    padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -14px 40px rgba(0,0,0,0.55);
+    transform: translateY(105%);
+    transition: transform 0.32s cubic-bezier(0.22, 0.9, 0.3, 1);
+  }
+  .wuz-sheet.wuz-open .wuz-sheet-card { transform: translateY(0); }
+  .wuz-sheet-grip {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.22);
+    margin: 0 auto 14px;
+  }
+  .wuz-sheet-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+  .wuz-sheet-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    text-align: center;
+    margin: 4px 0 16px;
+  }
+  .wuz-sheet-field { margin-bottom: 14px; }
+  .wuz-sheet-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(92,225,255,0.85);
+    margin-bottom: 8px;
+  }
+  .wuz-sheet-opts {
+    display: flex;
+    gap: 8px;
+  }
+  .wuz-opt {
+    flex: 1 1 0;
+    min-height: 46px;
+    padding: 0 6px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+  }
+  .wuz-opt:active { transform: scale(0.96); }
+  .wuz-opt.selected {
+    background: rgba(92,225,255,0.18);
+    border-color: var(--cyan);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(92,225,255,0.35) inset;
+  }
+  .wuz-sheet-opts-4 .wuz-opt { font-size: 13.5px; }
+  .wuz-sheet-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .wuz-sheet-btn {
+    min-height: 48px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.16s ease;
+  }
+  .wuz-sheet-btn:active { transform: scale(0.96); }
+  .wuz-sheet-skip {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #cbd5e1;
+  }
+  .wuz-sheet-save {
+    background: linear-gradient(135deg, var(--cyan), #2db8e6);
+    border: none;
+    color: #07131a;
+    font-size: 15px;
+    font-weight: 900;
+  }
+  .wuz-sheet-save:active { filter: brightness(0.94); }
+  @media (max-width: 360px) {
+    .wuz-sheet-opts-4 { gap: 5px; }
+    .wuz-sheet-opts-4 .wuz-opt { font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wuz-sheet-backdrop,
+    .wuz-sheet-card { transition: none; }
+  }

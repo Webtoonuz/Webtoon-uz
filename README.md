@@ -22,6 +22,8 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 - **Saqlangan** — barcha asarlarning yoqtirilgan (`♥ Yoqdi`) qismlari bitta ro'yxatda.
 - Layk soni faqat haqiqiy: `0` yoki `1` (soxta raqamlar yo'q).
 - Layklar Telegram ichida `Telegram.WebApp.CloudStorage` da, brauzerda `localStorage` da saqlanadi.
+- **Analitika:** Telegram foydalanuvchisi uchun `visit`, `profile`, `ep_open`, `like`/`unlike` hodisalari Google Apps Script orqali Google Sheets jadvaliga yuboriladi (oddiy brauzerda hech narsa yuborilmaydi).
+- **Tanishuv oynachasi:** Mini App birinchi marta ochilganda `👋 Xush kelibsiz!` kartasi (jinsi + yosh guruhi) chiqadi; `Saqlash` yoki `O'tkazib yuborish` bosilgach `wuz_profile_done = '1'` saqlanadi va boshqa so'ralmaydi.
 
 ## Tuzilish
 
@@ -29,6 +31,7 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 index.html            — sahifa skeleti (barcha ko'rinishlar)
 css/style.css         — dizayn (v6 uslubi + kitob detallari va mdx temasi)
 js/store.js           — layk saqlash yordamchisi (CloudStorage + localStorage)
+js/analytics.js       — analitika (Google Sheets, no-cors POST) + bir martalik tanishuv oynachasi
 js/app.js             — ilova mantig'i (ko'rinishlar, o'qish, layk UI)
 js/data/works.js      — asarlar katalogi (sarlavha, janr, muqova, filtrlar)
 js/data/sections.js   — Bo'limlar katalogi

@@ -24,6 +24,15 @@
     }
   } catch (e) {}
 
+  /* ---------- Analitika (js/analytics.js) ---------- */
+  function trackEvent(type, data) {
+    try {
+      if (window.WUZAnalytics && typeof window.WUZAnalytics.track === 'function') {
+        window.WUZAnalytics.track(type, data);
+      }
+    } catch (e) {}
+  }
+
   /* ---------- Yordamchilar ---------- */
   function esc(s) {
     return String(s === null || s === undefined ? '' : s)
@@ -304,6 +313,7 @@
       if (eps[i].num === num) { ep = eps[i]; break; }
     }
     state.epNum = ep.num;
+    trackEvent('ep_open', { work: work.title, ep: ep.num });
 
     var tabs = document.getElementById('epTabs');
     var tabsHtml = '';
@@ -421,6 +431,7 @@
       if (eps[i].num === num) { ep = eps[i]; break; }
     }
     state.epNum = ep.num;
+    trackEvent('ep_open', { work: work.title, ep: ep.num });
 
     var section = document.getElementById('viewBookReader');
     section.setAttribute('data-theme', work.theme || 'gold');
@@ -586,7 +597,11 @@
     el = t.closest('[data-like-work]');
     if (el) {
       var lw = workById(el.getAttribute('data-like-work'));
-      if (lw) WTStore.toggle(likeKey(lw, el.getAttribute('data-like-num')));
+      if (lw) {
+        var likeNum = el.getAttribute('data-like-num');
+        var likedNow = WTStore.toggle(likeKey(lw, likeNum));
+        trackEvent(likedNow ? 'like' : 'unlike', { work: lw.title, ep: parseInt(likeNum, 10) });
+      }
       return;
     }
 
@@ -714,6 +729,13 @@
     if (p && typeof p.then === 'function') {
       p.then(function () { refreshAll(); }).catch(function () {});
     }
+
+    /* Analitika: visit + bir martalik tanishuv oynachasi */
+    try {
+      if (window.WUZAnalytics && typeof window.WUZAnalytics.init === 'function') {
+        window.WUZAnalytics.init();
+      }
+    } catch (e) {}
   }
 
   if (document.readyState === 'loading') {
