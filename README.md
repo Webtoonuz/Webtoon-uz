@@ -10,13 +10,14 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 | Asar | Bo'lim | Qism | Sahna |
 |---|---|---|---|
 | **OXIRGI BEKAT: 00:00** | Hikoyalar · Sirli / Triller | 8 qism (1–2-mavsum, to'liq) | 40 sahna |
+| **OLCHA OSTIDAGI SIR** | 🌸 Romantika · Hikoyalar | 5 qism (1-mavsum, to'liq) | 25 sahna |
 | **SAVDOGARLAR USTOZI** | Kitoblar | 9 qism | 46 sahna |
 | **MILLION DOLLARLIK XATOLAR** | Kitoblar | 8 qism | 40 xato (`#1`–`#40`, har birida `Saboq:` qutisi) |
 | BULUTLI KOMPAS | Fantaziya | — | tez kunda |
 
 - Pastki navigatsiya: **Bosh**, **Bo'limlar**, **Saqlangan**.
-- `Bosh` sahifada filtrlar: 🔥 Hammasi, 📚 Kitoblar, 📖 Hikoyalar, 🕵️ Sirli / Triller, ✨ Fantaziya.
-- **Saqlangan** — uchala asarning yoqtirilgan (`♥ Yoqdi`) qismlari bitta ro'yxatda.
+- `Bosh` sahifada filtrlar: 🔥 Hammasi, 📚 Kitoblar, 📖 Hikoyalar, 🕵️ Sirli / Triller, 🌸 Romantika, ✨ Fantaziya.
+- **Saqlangan** — to'rtala asarning yoqtirilgan (`♥ Yoqdi`) qismlari bitta ro'yxatda.
 - Layk soni faqat haqiqiy: `0` yoki `1` (soxta raqamlar yo'q).
 - Layklar Telegram ichida `Telegram.WebApp.CloudStorage` da, brauzerda `localStorage` da saqlanadi.
 
@@ -30,9 +31,11 @@ js/app.js             — ilova mantig'i (ko'rinishlar, o'qish, layk UI)
 js/data/works.js      — asarlar katalogi (sarlavha, janr, muqova, filtrlar)
 js/data/sections.js   — Bo'limlar katalogi
 js/data/oxirgi-bekat.js    — OXIRGI BEKAT qismlari va sahnalari
+js/data/olcha-ostidagi-sir.js — OLCHA OSTIDAGI SIR (5 qism · 25 sahna, 1-mavsum)
 js/data/savdogarlar.js     — SAVDOGARLAR USTOZI qismlari va sahnalari
 js/data/million-xatolar.js — MILLION DOLLARLIK XATOLAR (8 qism, 40 xato)
 images/oxirgi-bekat/  — 51 rasm
+images/olcha-ostidagi-sir/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
 images/savdogarlar/   — 57 rasm
 images/million-xatolar/ — 41 rasm
 .nojekyll             — GitHub Pages Jekyll'siz, to'g'ridan-to'g'ri xizmat qiladi

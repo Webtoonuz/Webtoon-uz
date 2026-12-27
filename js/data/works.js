@@ -92,6 +92,34 @@ window.WT_WORKS = [
   "collection": "million-xatolar"
  },
  {
+  "id": "olcha-ostidagi-sir",
+  "kind": "hikoya",
+  "title": "OLCHA OSTIDAGI SIR",
+  "genre": "🌸 Romantika",
+  "genreColor": "#ff8fab",
+  "meta": "5 qism · 25 sahna · To'liq 1-mavsum",
+  "filters": [
+   "hikoya",
+   "romantika"
+  ],
+  "desc": "Maktab romantik-komediya animesi. Kamronning maxfiy daftari shamolda uchib, Zilolaning qo'liga tushadi — endi ikkisi maktab gazetasi uchun birga komiks chizishi shart. Olcha gullari ostida boshlangan kulgili va iliq hikoya.",
+  "tags": [
+   "🌸 Romantika",
+   "5 qism · 25 sahna",
+   "1-mavsum to'liq"
+  ],
+  "accent": "#ff8fab",
+  "cover": "images/olcha-ostidagi-sir/cover.jpg",
+  "thumb": "images/olcha-ostidagi-sir/thumb.jpg",
+  "detail": {
+   "barTitle": "Hikoyalar · Qismlar",
+   "listTitle": null
+  },
+  "reader": "episode",
+  "theme": "pink",
+  "collection": "olcha-ostidagi-sir"
+ },
+ {
   "id": "bulutli-kompas",
   "soon": true,
   "title": "BULUTLI KOMPAS",

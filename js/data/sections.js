@@ -23,6 +23,13 @@ window.WT_SECTIONS = [
   "filter": "triller"
  },
  {
+  "id": "romantika",
+  "emoji": "🌸",
+  "title": "Romantika",
+  "sub": "Maktab romantik-komediyasi va iliq hikoyalar",
+  "filter": "romantika"
+ },
+ {
   "id": "fantaziya",
   "emoji": "✨",
   "title": "Fantaziya / Sarguzasht",

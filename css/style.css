@@ -659,6 +659,38 @@
   .mdx-ep .b-like.liked { background: #b91c1c; color: #fff; border-color: #ef4444; }
   .mdx-ep .b-next { background: linear-gradient(135deg, #fbbf24, #d97706); color: #0b1120; }
 
+  /* ============================================================
+     OLCHA OSTIDAGI SIR — romantika (pushti) uslubi
+     ============================================================ */
+  .cover-head.romance-glow { background: radial-gradient(circle at 50% 0%, rgba(255,143,171,0.26), transparent 66%); }
+  .cover-head.romance-glow .ep-sub { color: #ff9bb5; }
+  .narration.rose { background: #fff2f6; color: #2a1620; border: 2px solid #ff8fab; }
+  .bubble.rose { background: #fff0f5; color: #241520; border: 2px solid #ff8fab; }
+  .bubble.rose .bubble-who {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #d64d75;
+    margin-bottom: 3px;
+  }
+  .bubble.rose .bubble-line { font-size: 15px; line-height: 1.45; font-weight: 600; }
+  .panel-wrap .panel-num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(20,10,18,0.68);
+    color: #ffd1dc;
+    border: 1px solid rgba(255,155,181,0.45);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 800;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .btn-pink { background: linear-gradient(135deg, #ff8fab, #c084fc); color: #1a1020; }
+
   /* Sticky sarlavhalar (back-bar, reader-bar) to'g'ri ishlashi uchun:
      overflow-x: hidden html/body'ni scroll konteynerga aylantirib, position: sticky'ni buzadi. */
   @supports (overflow: clip) {
