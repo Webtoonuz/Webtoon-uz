@@ -182,8 +182,11 @@
 
     return '<section class="mk-ep" id="mkEp" data-ep="' + e.num + '" style="--c:' + esc(e.color) + '">'
       + '<div class="mk-ep-head">'
+      + '<div class="mk-ep-head-text">'
       + '<h2><span class="mk-badge">' + e.num + '-qism</span>' + esc(e.title) + '</h2>'
       + '<p class="mk-ep-sub">' + esc(subTxt) + '</p>'
+      + '</div>'
+      + '<button class="mk-btn mk-btn--dl mk-btn--sm" data-mk-act="pdf" type="button" aria-label="Shu qismni PDF qilib yuklab olish">📥 PDF</button>'
       + '</div>'
       + '<div class="mk-grid">' + cards + '</div>'
       + '<div class="mk-ans-panel" id="mkAns" hidden>'

@@ -367,7 +367,8 @@ html[data-theme="dark"] .hub-saved-num { color: #55d6ab; }
 .mk-tab.active .mk-tab-num { background: #fff; color: var(--c, #129a6e); }
 
 .mk-main { max-width: 680px; margin: 0 auto; padding: 10px 14px 44px; }
-.mk-ep-head { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin: 6px 2px 12px; }
+.mk-ep-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin: 6px 2px 12px; }
+.mk-ep-head-text { flex: 1 1 200px; min-width: 0; }
 .mk-ep-head h2 { margin: 0; font-size: 21px; font-weight: 900; color: var(--c, #129a6e); filter: brightness(.88); line-height: 1.25; }
 html[data-theme="dark"] .mk-ep-head h2 { filter: brightness(1.3); }
 .mk-badge { display: inline-block; background: var(--c, #129a6e); color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 10px; vertical-align: middle; margin-right: 7px; filter: none; }
@@ -381,8 +382,9 @@ html[data-theme="dark"] .mk-ep-head h2 { filter: brightness(1.3); }
 .mk-card img { display: block; width: 100%; height: auto; background: #fff; }
 .mk-zoom {
   position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%;
-  background: rgba(22, 35, 29, .7); color: #fff; display: flex; align-items: center;
-  justify-content: center; font-size: 15px; line-height: 1; pointer-events: none;
+  background: rgba(255, 255, 255, .92); color: #16231d; border: 1px solid rgba(0, 0, 0, .1);
+  display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1;
+  pointer-events: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
 }
 .mk-card figcaption {
   display: flex; justify-content: space-between; align-items: center; padding: 6px 10px;
@@ -407,6 +409,7 @@ html[data-theme="dark"] .mk-ans-card h4 { filter: brightness(1.3); }
 .mk-btn--ghost { background: var(--h-card); color: var(--h-ink); border: 1.5px solid var(--h-line); box-shadow: var(--h-shadow); }
 .mk-btn--dl { background: var(--h-green-2); color: #fff; box-shadow: 0 4px 14px rgba(18, 154, 110, .25); }
 .mk-btn--dl:disabled { opacity: .7; cursor: progress; }
+.mk-btn--sm { padding: 8px 12px; font-size: 12.5px; border-radius: 12px; }
 .mk-btn--like { background: var(--h-card); color: #c0392b; border: 1.5px solid #f3b8b0; box-shadow: var(--h-shadow); }
 .mk-btn--like.liked { background: #ffe3e0; border-color: #e8736a; }
 html[data-theme="dark"] .mk-btn--like { background: #2a1a1a; color: #ff9c92; border-color: #6d3a35; }
