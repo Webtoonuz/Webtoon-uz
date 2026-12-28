@@ -5,11 +5,12 @@
  *  - 2-ekran  viewWebtoon  — Webtoon Uz ichi (Kitoblar, Hikoyalar, janrlar, Saqlangan, Qidiruv)
  *  - 3-ekran  viewMaktab   — Maktab Uz fanlari (js/maktab.js)
  *  - 4-ekran  viewSubject  — fan ichi: 1–11-sinflar (js/maktab.js)
- *  - 5-ekran  viewMath     — 1-sinf Matematika o'quvchisi (js/maktab.js)
+ *  - 5-ekran  viewMath     — 1–4-sinf Matematika o'quvchisi (js/maktab.js)
  *  - Katalog / Qidiruv / Saqlangan, hamda mavjud kitob va hikoya o'quvchilari.
  *
  *  Fayllar: js/data/works.js (WT_WORKS), js/data/<asar>.js (WT_COLLECTIONS),
- *           js/data/maktab-1sinf-matematika.js (WT_MAKTAB), js/store.js (WTStore),
+ *           js/data/maktab-1sinf-matematika.js (WT_MAKTAB), js/data/maktab-{2,3,4}sinf-matematika.js,
+ *           js/store.js (WTStore),
  *           js/analytics.js (WUZAnalytics), js/maktab.js (WTMaktab).
  */
 (function () {
@@ -197,7 +198,7 @@
     } else if (name === 'subject') {
       if (window.WTMaktab) window.WTMaktab.renderSubject(state.args.subject || 'matematika');
     } else if (name === 'math') {
-      if (window.WTMaktab) window.WTMaktab.openMath(state.args.ep);
+      if (window.WTMaktab) window.WTMaktab.openMath(state.args.grade || 1, state.args.ep);
     } else if (name === 'catalog') {
       renderCatalog(state.args.filter || 'kind-kitob', state.args.title || '');
     } else if (name === 'search') {
@@ -774,10 +775,10 @@
       return;
     }
 
-    /* Saqlangan: 1-sinf Matematika qismi */
+    /* Saqlangan: Matematika (1–4-sinf) qismi */
     el = t.closest('[data-saved-math]');
     if (el) {
-      navigate('math', { ep: parseInt(el.getAttribute('data-saved-math'), 10) });
+      navigate('math', { grade: parseInt(el.getAttribute('data-saved-math-grade'), 10) || 1, ep: parseInt(el.getAttribute('data-saved-math'), 10) });
       return;
     }
 
@@ -798,10 +799,10 @@
       return;
     }
 
-    /* 1-sinf Matematika o'quvchisi */
+    /* Matematika o'quvchisi (bosh karta -> 1-sinf) */
     el = t.closest('[data-open-math]');
     if (el) {
-      navigate('math', { ep: 1 });
+      navigate('math', { grade: 1, ep: 1 });
       return;
     }
 
@@ -816,7 +817,7 @@
     el = t.closest('[data-grade]');
     if (el) {
       if (el.getAttribute('data-grade-ready') === '1') {
-        navigate('math', { ep: 1 });
+        navigate('math', { grade: parseInt(el.getAttribute('data-grade'), 10) || 1, ep: 1 });
       } else {
         var subjId = el.getAttribute('data-grade-subject') || '';
         var grade = el.getAttribute('data-grade') || '';

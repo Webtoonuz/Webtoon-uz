@@ -264,6 +264,22 @@ html[data-theme="dark"] .hub-featured-tag { color: #55d6ab; }
 .hub-featured-meta { font-size: 12px; color: var(--h-soft); font-weight: 700; }
 .hub-featured-cta { align-self: flex-start; margin-top: 4px; font-size: 12px; font-weight: 800; background: var(--h-green-2); color: #fff; padding: 6px 12px; border-radius: 999px; }
 
+/* 4-ekran: Matematika 1–4-sinf featured karta (4 ta muqova + sarlavha) */
+.hub-featured--set { display: block; padding: 10px; cursor: default; }
+.hub-featured--set:active { transform: none; }
+.hub-featured-covers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 10px; }
+.hub-featured-cover {
+  position: relative; display: block; padding: 0; border: 1px solid var(--h-line); border-radius: 10px;
+  overflow: hidden; background: #fff; cursor: pointer; font-family: inherit;
+}
+.hub-featured-cover:active { transform: scale(.97); }
+.hub-featured-cover img { width: 100%; aspect-ratio: 760 / 1014; object-fit: cover; display: block; }
+.hub-featured-cover-tag {
+  position: absolute; left: 4px; bottom: 4px; font-size: 10.5px; font-weight: 800; line-height: 1;
+  padding: 3px 6px; border-radius: 999px; background: rgba(15, 30, 24, .72); color: #fff;
+}
+.hub-featured--set .hub-featured-body { padding: 0 2px 2px; }
+
 .hub-soon-hero {
   display: flex; gap: 12px; align-items: center; background: var(--h-card);
   border: 1.5px dashed var(--h-line); border-radius: 18px; padding: 14px; margin-bottom: 4px;
@@ -362,7 +378,7 @@ html[data-theme="dark"] .hub-saved-num { color: #55d6ab; }
 }
 
 /* ============================================================
-   MAKTAB UZ — 1-sinf Matematika o'quvchisi
+   MAKTAB UZ — Matematika (1–4-sinf) o'quvchisi
    ============================================================ */
 .mk-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 4px; max-width: 680px; margin: 0 auto; scrollbar-width: none; }
 .mk-tabs::-webkit-scrollbar { display: none; }

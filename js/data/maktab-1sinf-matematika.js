@@ -22,7 +22,7 @@ window.WT_MAKTAB = {
    "emoji": "🧮",
    "color": "#129a6e",
    "tint": "#e3f5ee",
-   "sub": "1-sinf tayyor",
+   "sub": "1–4-sinf tayyor",
    "ready": true
   },
   {
@@ -120,10 +120,12 @@ window.WT_MAKTAB = {
   "id": "1sinf-matematika",
   "title": "1-sinf Matematika",
   "subtitle": "10 qism · 100 ta varaq · tayyor A4 PDF",
+  "grade": 1,
   "base": "images/maktab/1sinf-matematika/",
   "pdfBase": "pdf/maktab/1sinf-matematika/",
   "likePrefix": "maktab_1sinf_ep",
   "likeSuffix": "_liked",
+  "pdfPrefix": "1sinf_matematika_",
   "episodes": [
    {
     "num": 1,

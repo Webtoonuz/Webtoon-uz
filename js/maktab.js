@@ -1,9 +1,10 @@
 /* Webtoon & Maktab — Maktab Uz moduli.
  *
  * - 3-ekran: fanlar plitalari (window.WT_MAKTAB.subjects)
- * - 4-ekran: fan ichi — featured karta + 1..11-sinf tugmalari
- * - 5-ekran: 1-sinf Matematika o'quvchisi: 1..10 qism tablari, 10 varaq (lazy),
- *   javob kalitlari, layk (WTStore: CloudStorage + localStorage, maktab_1sinf_epN_liked),
+ * - 4-ekran: fan ichi — 1–4-sinf Matematika featured karta + 1..11-sinf tugmalari
+ * - 5-ekran: Matematika o'quvchisi (1-sinf, 2-sinf, 3-sinf, 4-sinf — har biri o'z 10 qismi bilan):
+ *   1..10 qism tablari, 10 varaq (lazy), javob kalitlari,
+ *   layk (WTStore: CloudStorage + localStorage, maktab_{N}sinf_epM_liked),
  *   pure-JS JPEG -> A4 PDF (/DCTDecode), to'liq ekran lightbox (swipe, 1x/2x zoom, klaviatura).
  */
 (function (global) {
@@ -13,7 +14,28 @@
   if (!D) return;
   var MATH = D.math || { episodes: [] };
   var SUBJECTS = D.subjects || [];
-  var state = { subject: 'matematika', ep: 1 };
+
+  /* Sinf -> ma'lumot: 1-sinf WT_MAKTAB.math, 2..4-sinf WT_MAKTAB.mathByGrade[N] */
+  var BY_GRADE = { 1: MATH };
+  (function () {
+    var extra = D.mathByGrade || {};
+    for (var k in extra) {
+      if (Object.prototype.hasOwnProperty.call(extra, k)) BY_GRADE[k] = extra[k];
+    }
+  })();
+
+  function mathFor(g) {
+    var m = BY_GRADE[Number(g)];
+    return (m && m.episodes && m.episodes.length) ? m : null;
+  }
+
+  function readyGrades() {
+    var out = [];
+    for (var g = 1; g <= 4; g++) if (mathFor(g)) out.push(g);
+    return out;
+  }
+
+  var state = { subject: 'matematika', grade: 1, ep: 1 };
 
   /* ---------- Yordamchilar ---------- */
   function esc(s) {
@@ -40,8 +62,10 @@
     return SUBJECTS[0];
   }
 
-  function episodeByNum(n) {
-    var eps = MATH.episodes || [];
+  function episodeByNum(g, n) {
+    var m = mathFor(g);
+    if (!m) return null;
+    var eps = m.episodes || [];
     for (var i = 0; i < eps.length; i++) {
       if (eps[i].num === Number(n)) return eps[i];
     }
@@ -61,15 +85,16 @@
   }
 
   /* ---------- Layklar (WTStore orqali) ---------- */
-  function likeKey(n) {
-    return MATH.likePrefix + n + (MATH.likeSuffix || '');
+  function likeKey(g, n) {
+    var m = mathFor(g) || MATH;
+    return m.likePrefix + n + (m.likeSuffix || '');
   }
-  function isLiked(n) {
-    try { return !!(global.WTStore && global.WTStore.isLiked(likeKey(n))); } catch (e) { return false; }
+  function isLiked(g, n) {
+    try { return !!(global.WTStore && global.WTStore.isLiked(likeKey(g, n))); } catch (e) { return false; }
   }
-  function toggleLike(n) {
+  function toggleLike(g, n) {
     try {
-      if (global.WTStore && typeof global.WTStore.toggle === 'function') return global.WTStore.toggle(likeKey(n));
+      if (global.WTStore && typeof global.WTStore.toggle === 'function') return global.WTStore.toggle(likeKey(g, n));
     } catch (e) {}
     return false;
   }
@@ -96,26 +121,40 @@
   /* ============================================================
      4-EKRAN: FAN ICHI — 1..11-SINFLAR
      ============================================================ */
+  function mathFeatureHtml(s) {
+    var html = '<div class="hub-featured hub-featured--set">';
+    html += '<div class="hub-featured-covers">';
+    var gs = readyGrades();
+    for (var i = 0; i < gs.length; i++) {
+      var g = gs[i];
+      var m = mathFor(g);
+      html += '<button class="hub-featured-cover" data-grade="' + g + '" data-grade-ready="1" data-grade-subject="' + esc(s.id) + '" type="button" aria-label="' + esc(m.title) + '">'
+        + '<img src="' + esc(m.base + 'ep1_p1.jpg') + '" alt="' + esc(m.title) + '" loading="lazy">'
+        + '<span class="hub-featured-cover-tag">' + g + '-sinf</span>'
+        + '</button>';
+    }
+    html += '</div>'
+      + '<div class="hub-featured-body">'
+      + '<span class="hub-featured-tag">TAYYOR · PDF</span>'
+      + '<span class="hub-featured-title">1–4-sinf Matematika</span>'
+      + '<span class="hub-featured-meta">40 qism · 400 ta varaq · PDF</span>'
+      + '</div></div>';
+    return html;
+  }
+
   function renderSubject(id) {
     var s = subjectById(id || 'matematika');
     state.subject = s.id;
     var titleEl = document.getElementById('subjectTitle');
     var subEl = document.getElementById('subjectSub');
     if (titleEl) titleEl.textContent = s.name;
-    if (subEl) subEl.textContent = s.ready ? '1-sinf tayyor · 2–11-sinf tez kunda' : 'Tez kunda qo\'shiladi';
+    if (subEl) subEl.textContent = s.ready ? '1–4-sinf tayyor · 5–11-sinf tez kunda' : 'Tez kunda qo\'shiladi';
     var box = document.getElementById('subjectBody');
     if (!box) return;
 
     var html = '';
     if (s.id === 'matematika') {
-      html += '<button class="hub-featured" data-open-math type="button">'
-        + '<span class="hub-featured-thumb"><img src="' + esc(MATH.base + 'ep1_p1.jpg') + '" alt="1-sinf Matematika 1-varaq" loading="lazy"></span>'
-        + '<span class="hub-featured-body">'
-        + '<span class="hub-featured-tag">TAYYOR · PDF</span>'
-        + '<span class="hub-featured-title">1-sinf Matematika</span>'
-        + '<span class="hub-featured-meta">10 qism · 100 ta varaq · PDF</span>'
-        + '<span class="hub-featured-cta">Ochish ›</span>'
-        + '</span></button>';
+      html += mathFeatureHtml(s);
     } else {
       html += '<div class="hub-soon-hero"><span class="hub-tile-icon" aria-hidden="true">' + subjectIconHtml(s) + '</span>'
         + '<span><b>' + esc(s.name) + ' — tez kunda!</b><br><small>Bu fan hozircha tayyor emas. @Xushnudbeki ga taklif yuborishingiz mumkin.</small></span></div>';
@@ -123,11 +162,11 @@
 
     html += '<h2 class="hub-section-title">Barcha sinflar (1–11)</h2><div class="hub-grades">';
     for (var g = 1; g <= 11; g++) {
-      var ready = (s.id === 'matematika' && g === 1);
+      var ready = (s.id === 'matematika' && !!mathFor(g));
       if (ready) {
-        html += '<button class="hub-grade hub-grade--ready" data-grade="1" data-grade-ready="1" data-grade-subject="' + esc(s.id) + '" type="button" style="--c:' + esc(s.color) + '">'
-          + '<span class="hub-grade-num">1</span>'
-          + '<span class="hub-grade-name">1-sinf</span>'
+        html += '<button class="hub-grade hub-grade--ready" data-grade="' + g + '" data-grade-ready="1" data-grade-subject="' + esc(s.id) + '" type="button" style="--c:' + esc(s.color) + '">'
+          + '<span class="hub-grade-num">' + g + '</span>'
+          + '<span class="hub-grade-name">' + g + '-sinf</span>'
           + '<span class="hub-grade-sub">100 PDF</span>'
           + '<span class="hub-badge hub-badge--ready">TAYYOR</span>'
           + '</button>';
@@ -152,12 +191,13 @@
   }
 
   /* ============================================================
-     5-EKRAN: 1-sinf Matematika o'quvchisi
+     5-EKRAN: MATEMATIKA O'QUVCHISI (1–4-SINF)
      ============================================================ */
   function renderTabs() {
     var tabs = document.getElementById('mkTabs');
     if (!tabs) return;
-    var eps = MATH.episodes || [];
+    var m = mathFor(state.grade) || MATH;
+    var eps = m.episodes || [];
     var html = '';
     for (var i = 0; i < eps.length; i++) {
       var e = eps[i];
@@ -168,12 +208,12 @@
     tabs.innerHTML = html;
   }
 
-  function episodeBodyHtml(e) {
+  function episodeBodyHtml(e, m) {
     var cards = '';
     var ans = '';
     var pages = e.pages || 10;
     for (var p = 1; p <= pages; p++) {
-      var src = MATH.base + 'ep' + e.num + '_p' + p + '.jpg';
+      var src = m.base + 'ep' + e.num + '_p' + p + '.jpg';
       cards += '<figure class="mk-card" data-mk-page="' + (p - 1) + '" role="button" tabindex="0" aria-label="Kattalashtirish: ' + e.num + '-qism ' + p + '-varaq">'
         + '<img src="' + esc(src) + '" alt="' + e.num + '-qism ' + p + '-varaq" width="760" height="1014" loading="lazy">'
         + '<span class="mk-zoom" aria-hidden="true">🔍</span>'
@@ -189,8 +229,9 @@
       }
     }
 
-    var liked = isLiked(e.num);
-    var subTxt = e.sub + (e.num === 10 ? ' · 10-varaq: 🏅 Yutuq varag\'i' : ' · 10 varaq');
+    var lastNum = (m.episodes && m.episodes.length) ? m.episodes[m.episodes.length - 1].num : 10;
+    var liked = isLiked(state.grade, e.num);
+    var subTxt = e.sub + (e.num === lastNum ? ' · 10-varaq: 🏅 Yutuq varag\'i' : ' · 10 varaq');
 
     return '<section class="mk-ep" id="mkEp" data-ep="' + e.num + '" style="--c:' + esc(e.color) + '">'
       + '<div class="mk-ep-head">'
@@ -202,7 +243,7 @@
       + '</div>'
       + '<div class="mk-grid">' + cards + '</div>'
       + '<div class="mk-ans-panel" id="mkAns" hidden>'
-      + '<h3>✅ Javoblar — ' + e.num + '-qism (ota-ona tekshirishi uchun)</h3>'
+      + '<h3>✅ Javoblar — ' + esc(m.title) + ' · ' + e.num + '-qism (ota-ona tekshirishi uchun)</h3>'
       + '<div class="mk-ans-grid">' + ans + '</div>'
       + '</div>'
       + '<div class="mk-actions">'
@@ -217,19 +258,27 @@
   function paintLikeBtn() {
     var btn = document.getElementById('mkLikeBtn');
     if (!btn) return;
-    var on = isLiked(state.ep);
+    var on = isLiked(state.grade, state.ep);
     btn.textContent = on ? '♥ Yoqdi (1)' : '♡ Yoqdi (0)';
     btn.classList.toggle('liked', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
 
+  function setMathHeader(m) {
+    var titleEl = document.getElementById('mathTitle');
+    var subEl = document.getElementById('mathSub');
+    if (titleEl) titleEl.textContent = m.title;
+    if (subEl) subEl.textContent = m.subtitle || '10 qism · 100 ta varaq · Webtoon Uz PDF';
+  }
+
   function showEpisode(n) {
-    var e = episodeByNum(n) || (MATH.episodes && MATH.episodes[0]);
+    var m = mathFor(state.grade) || MATH;
+    var e = episodeByNum(state.grade, n) || (m.episodes && m.episodes[0]);
     if (!e) return;
     state.ep = e.num;
     renderTabs();
     var body = document.getElementById('mkBody');
-    if (body) body.innerHTML = episodeBodyHtml(e);
+    if (body) body.innerHTML = episodeBodyHtml(e, m);
     try {
       var tabs = document.getElementById('mkTabs');
       if (tabs) {
@@ -237,14 +286,19 @@
         if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center' });
       }
     } catch (err) {}
-    track('ep_open', { work: MATH.title, ep: e.num });
+    track('ep_open', { work: m.title, ep: e.num });
   }
 
-  function openMath(ep) {
+  function openMath(grade, ep) {
+    var g = parseInt(grade, 10);
+    if (!mathFor(g)) g = 1;
+    var sameGrade = (g === state.grade);
+    state.grade = g;
     var n;
-    if (ep === undefined || ep === null || ep === '') n = state.ep || 1;
+    if (ep === undefined || ep === null || ep === '') n = sameGrade ? (state.ep || 1) : 1;
     else n = parseInt(ep, 10);
-    if (!episodeByNum(n)) n = 1;
+    if (!episodeByNum(g, n)) n = 1;
+    setMathHeader(mathFor(g));
     showEpisode(n);
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -253,32 +307,38 @@
     paintLikeBtn();
   }
 
-  /* Saqlangan (layklar) bo'limi uchun: 1-sinf Matematika yoqtirilgan qismlari */
+  /* Saqlangan (layklar) bo'limi uchun: 1–4-sinf Matematika yoqtirilgan qismlari */
   function savedHtml() {
-    var liked = [];
-    var eps = MATH.episodes || [];
-    for (var i = 0; i < eps.length; i++) {
-      if (isLiked(eps[i].num)) liked.push(eps[i]);
+    var html = '';
+    var gs = readyGrades();
+    for (var gi = 0; gi < gs.length; gi++) {
+      var g = gs[gi];
+      var m = mathFor(g);
+      var liked = [];
+      var eps = m.episodes || [];
+      for (var i = 0; i < eps.length; i++) {
+        if (isLiked(g, eps[i].num)) liked.push(eps[i]);
+      }
+      if (!liked.length) continue;
+      html += '<div class="hub-saved-group">'
+        + '<div class="hub-saved-head">'
+        + '<span class="hub-saved-thumb"><img src="' + esc(m.base + 'ep' + liked[0].num + '_p1.jpg') + '" alt="" loading="lazy"></span>'
+        + '<span><b>' + esc(m.title) + '</b><small>🧮 Maktab Uz</small></span>'
+        + '</div><div class="hub-saved-list">';
+      for (var j = 0; j < liked.length; j++) {
+        var e = liked[j];
+        html += '<button class="hub-saved-row" data-saved-math="' + e.num + '" data-saved-math-grade="' + g + '" type="button">'
+          + '<span class="hub-saved-thumb"><img src="' + esc(m.base + 'ep' + e.num + '_p1.jpg') + '" alt="" loading="lazy"></span>'
+          + '<span class="hub-saved-text">'
+          + '<span class="hub-saved-num">' + esc(m.title) + ' · ' + e.num + '-QISM</span>'
+          + '<span class="hub-saved-title">' + esc(e.title) + '</span>'
+          + '<span class="hub-saved-sub">♥ Saqlangan</span>'
+          + '</span>'
+          + '<span class="hub-saved-like">♥ 1</span>'
+          + '</button>';
+      }
+      html += '</div></div>';
     }
-    if (!liked.length) return '';
-    var html = '<div class="hub-saved-group">'
-      + '<div class="hub-saved-head">'
-      + '<span class="hub-saved-thumb"><img src="' + esc(MATH.base + 'ep' + liked[0].num + '_p1.jpg') + '" alt="" loading="lazy"></span>'
-      + '<span><b>1-sinf Matematika</b><small>🧮 Maktab Uz</small></span>'
-      + '</div><div class="hub-saved-list">';
-    for (var j = 0; j < liked.length; j++) {
-      var e = liked[j];
-      html += '<button class="hub-saved-row" data-saved-math="' + e.num + '" type="button">'
-        + '<span class="hub-saved-thumb"><img src="' + esc(MATH.base + 'ep' + e.num + '_p1.jpg') + '" alt="" loading="lazy"></span>'
-        + '<span class="hub-saved-text">'
-        + '<span class="hub-saved-num">1-sinf Matematika · ' + e.num + '-QISM</span>'
-        + '<span class="hub-saved-title">' + esc(e.title) + '</span>'
-        + '<span class="hub-saved-sub">♥ Saqlangan</span>'
-        + '</span>'
-        + '<span class="hub-saved-like">♥ 1</span>'
-        + '</button>';
-    }
-    html += '</div></div>';
     return html;
   }
 
@@ -367,17 +427,25 @@
     });
   }
 
-  function directPdfDownload(n) {
+  function pdfFileName(m, n) {
+    return (m.pdfPrefix || ((m.grade || 1) + 'sinf_matematika_')) + n + '_qism.pdf';
+  }
+
+  function directPdfDownload(g, n) {
+    var m = mathFor(g) || MATH;
+    var name = pdfFileName(m, n);
     var a = document.createElement('a');
-    a.href = MATH.pdfBase + '1sinf_matematika_' + n + '_qism.pdf';
-    a.download = '1sinf_matematika_' + n + '_qism.pdf';
+    a.href = m.pdfBase + name;
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     window.setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} }, 1500);
   }
 
   function downloadEpisodePdf(n, btn) {
-    var e = episodeByNum(n);
+    var g = state.grade;
+    var m = mathFor(g) || MATH;
+    var e = episodeByNum(g, n);
     if (!e) return;
     var label = btn.textContent;
     btn.disabled = true;
@@ -387,7 +455,7 @@
     var sizes = [];
     var imgs = document.querySelectorAll('#mkEp .mk-card img');
     for (var i = 0; i < (e.pages || 10); i++) {
-      urls.push(MATH.base + 'ep' + n + '_p' + (i + 1) + '.jpg');
+      urls.push(m.base + 'ep' + n + '_p' + (i + 1) + '.jpg');
       var im = imgs[i];
       sizes.push({ w: (im && im.naturalWidth) || 760, h: (im && im.naturalHeight) || 1014 });
     }
@@ -398,7 +466,7 @@
     }
 
     if (typeof fetch !== 'function') {
-      try { directPdfDownload(n); finish('✅ Yuklandi!'); } catch (err) { finish('⚠️ Xato — qayta urinib ko\'ring'); }
+      try { directPdfDownload(g, n); finish('✅ Yuklandi!'); } catch (err) { finish('⚠️ Xato — qayta urinib ko\'ring'); }
       return;
     }
 
@@ -406,11 +474,11 @@
       Promise.all(urls.map(fetchBytes)).then(function (arrs) {
         var pages = [];
         for (var k = 0; k < arrs.length; k++) pages.push({ bytes: arrs[k], w: sizes[k].w, h: sizes[k].h });
-        saveBlob(buildPdf(pages), '1sinf_matematika_' + n + '_qism.pdf');
+        saveBlob(buildPdf(pages), pdfFileName(m, n));
         finish('✅ Yuklandi!');
       }).catch(function (err) {
         try { if (global.console) global.console.warn('[Maktab] PDF fetch xatosi, tayyor PDF yuklanadi:', err); } catch (e) {}
-        try { directPdfDownload(n); finish('✅ Yuklandi!'); } catch (e2) { finish('⚠️ Xato — qayta urinib ko\'ring'); }
+        try { directPdfDownload(g, n); finish('✅ Yuklandi!'); } catch (e2) { finish('⚠️ Xato — qayta urinib ko\'ring'); }
       });
     }, 30);
   }
@@ -428,6 +496,7 @@
   var lbZoom = document.getElementById('mkLbZoom');
   var lbPdf = document.getElementById('mkLbPdf');
   var lbCards = [];
+  var lbGrade = 1;
   var lbEp = 1;
   var lbIdx = 0;
   var lbZoomed = false;
@@ -464,18 +533,19 @@
     if (!card) return;
     var img = card.querySelector('img');
     if (img) { lbImg.src = img.src; lbImg.alt = img.alt || ''; }
-    lbTitle.textContent = lbEp + '-qism · ' + (lbIdx + 1) + '-varaq (' + (lbIdx + 1) + '/' + lbCards.length + ')';
+    lbTitle.textContent = (lbGrade || 1) + '-sinf · ' + lbEp + '-qism · ' + (lbIdx + 1) + '-varaq (' + (lbIdx + 1) + '/' + lbCards.length + ')';
     lbPrev.disabled = lbIdx === 0;
     lbNext.disabled = lbIdx === lbCards.length - 1;
     lbSetZoom(false);
   }
 
-  function lbOpen(n, i) {
+  function lbOpen(g, n, i) {
     var sec = document.getElementById('mkEp');
     if (!sec || !lb) return;
     lbCards = Array.prototype.slice.call(sec.querySelectorAll('.mk-card'));
     if (!lbCards.length) return;
     lbOpener = document.activeElement;
+    lbGrade = g || state.grade;
     lbEp = n;
     lbIdx = Math.min(Math.max(0, i), lbCards.length - 1);
     lb.hidden = false;
@@ -515,6 +585,8 @@
       if (!im) return;
       var pageNo = lbIdx + 1;
       var epNo = lbEp;
+      var g = lbGrade;
+      var m = mathFor(g) || MATH;
       var label = '📥 PDF';
       lbPdf.disabled = true;
       lbPdf.textContent = '⏳...';
@@ -525,9 +597,10 @@
       }
       function fallback() {
         try {
+          var name = pdfFileName(m, epNo);
           var a = document.createElement('a');
-          a.href = MATH.pdfBase + '1sinf_matematika_' + epNo + '_qism.pdf';
-          a.download = '1sinf_matematika_' + epNo + '_qism.pdf';
+          a.href = m.pdfBase + name;
+          a.download = name;
           document.body.appendChild(a);
           a.click();
           window.setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} }, 1500);
@@ -540,7 +613,7 @@
         fetchBytes(im.src).then(function (bytes) {
           var w = im.naturalWidth || 760;
           var h = im.naturalHeight || 1014;
-          saveBlob(buildPdf([{ bytes: bytes, w: w, h: h }]), '1sinf_matematika_' + epNo + '_qism_' + pageNo + '_varaq.pdf');
+          saveBlob(buildPdf([{ bytes: bytes, w: w, h: h }]), (m.pdfPrefix || ((m.grade || 1) + 'sinf_matematika_')) + epNo + '_qism_' + pageNo + '_varaq.pdf');
           finish('✅');
         }).catch(function () { fallback(); });
       }, 20);
@@ -623,7 +696,7 @@
     el = t.closest('[data-mk-page]');
     if (el) {
       var pageIdx = parseInt(el.getAttribute('data-mk-page'), 10) || 0;
-      lbOpen(state.ep, pageIdx);
+      lbOpen(state.grade, state.ep, pageIdx);
       return;
     }
 
@@ -640,9 +713,10 @@
         el.textContent = willOpen ? '🙈 Javoblarni yashirish' : '👁 Javoblarni ko\'rsatish';
         el.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
       } else if (act === 'like') {
-        var nowLiked = toggleLike(state.ep);
+        var m = mathFor(state.grade) || MATH;
+        var nowLiked = toggleLike(state.grade, state.ep);
         paintLikeBtn();
-        track(nowLiked ? 'like' : 'unlike', { work: MATH.title, ep: state.ep });
+        track(nowLiked ? 'like' : 'unlike', { work: m.title, ep: state.ep });
       } else if (act === 'pdf') {
         downloadEpisodePdf(state.ep, el);
       }
@@ -658,7 +732,7 @@
     var card = t.closest('.mk-card[data-mk-page]');
     if (!card) return;
     e.preventDefault();
-    lbOpen(state.ep, parseInt(card.getAttribute('data-mk-page'), 10) || 0);
+    lbOpen(state.grade, state.ep, parseInt(card.getAttribute('data-mk-page'), 10) || 0);
   });
 
   /* ============================================================
