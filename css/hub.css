@@ -207,6 +207,14 @@ html[data-theme="dark"] .hub-big-card--maktab .hub-big-title { color: #4fd1a5; }
 }
 .hub-tile-name { font-size: 13px; font-weight: 800; line-height: 1.2; }
 .hub-tile-sub { font-size: 11px; font-weight: 700; color: var(--h-soft); }
+
+/* Til bayroqlari (Windows'da ham bayroq ko'rinishi uchun inline SVG) */
+.hub-tile-emoji { font-size: 25px; line-height: 1; }
+.hub-flag { display: inline-block; width: 28px; height: 20px; border-radius: 4px; background-size: 100% 100%; background-repeat: no-repeat; box-shadow: 0 1px 4px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(0, 0, 0, .06); }
+.hub-flag--ru { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMCAyMCc+PHJlY3Qgd2lkdGg9JzMwJyBoZWlnaHQ9JzIwJyBmaWxsPScjZmZmZmZmJy8+PHJlY3QgeT0nNi42Nycgd2lkdGg9JzMwJyBoZWlnaHQ9JzYuNjYnIGZpbGw9JyMwMDM5YTYnLz48cmVjdCB5PScxMy4zMycgd2lkdGg9JzMwJyBoZWlnaHQ9JzYuNjcnIGZpbGw9JyNkNTJiMWUnLz48L3N2Zz4='); }
+.hub-flag--gb { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2MCA0MCc+PHJlY3Qgd2lkdGg9JzYwJyBoZWlnaHQ9JzQwJyBmaWxsPScjMDEyMTY5Jy8+PHBhdGggZD0nTTAsMCBMNjAsNDAgTTYwLDAgTDAsNDAnIHN0cm9rZT0nI2ZmZmZmZicgc3Ryb2tlLXdpZHRoPSc4Jy8+PHBhdGggZD0nTTAsMCBMNjAsNDAgTTYwLDAgTDAsNDAnIHN0cm9rZT0nI0M4MTAyRScgc3Ryb2tlLXdpZHRoPSc0Jy8+PHBhdGggZD0nTTMwLDAgVjQwIE0wLDIwIEg2MCcgc3Ryb2tlPScjZmZmZmZmJyBzdHJva2Utd2lkdGg9JzE0Jy8+PHBhdGggZD0nTTMwLDAgVjQwIE0wLDIwIEg2MCcgc3Ryb2tlPScjQzgxMDJFJyBzdHJva2Utd2lkdGg9JzgnLz48L3N2Zz4='); }
+.hub-flag--kr { background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2MCA0MCc+PHJlY3Qgd2lkdGg9JzYwJyBoZWlnaHQ9JzQwJyBmaWxsPScjZmZmZmZmJy8+PGcgc3Ryb2tlPScjMTgxODE4JyBzdHJva2Utd2lkdGg9JzIuNicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBmaWxsPSdub25lJz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxMC41LDEwKSByb3RhdGUoLTMzKSc+PHBhdGggZD0nTS02LC0zIEg2IE0tNiwwIEg2IE0tNiwzIEg2Jy8+PC9nPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDQ5LjUsMzApIHJvdGF0ZSgtMzMpJz48cGF0aCBkPSdNLTYsLTMgSDYgTS02LDAgSDYgTS02LDMgSDYnLz48L2c+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoNDkuNSwxMCkgcm90YXRlKDMzKSc+PHBhdGggZD0nTS02LC0zIEg2IE0tNiwwIEg2IE0tNiwzIEg2Jy8+PC9nPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDEwLjUsMzApIHJvdGF0ZSgzMyknPjxwYXRoIGQ9J00tNiwtMyBINiBNLTYsMCBINiBNLTYsMyBINicvPjwvZz48L2c+PHBhdGggZD0nTTIxLDIwIEE5LDkgMCAwIDEgMzksMjAgWicgZmlsbD0nI2NkMmUzYScvPjxwYXRoIGQ9J00yMSwyMCBBOSw5IDAgMCAwIDM5LDIwIFonIGZpbGw9JyMwMDQ3YTAnLz48L3N2Zz4='); }
+
 .hub-badge {
   position: absolute; top: 5px; right: 5px; font-size: 8.5px; font-weight: 900;
   letter-spacing: .06em; padding: 2px 6px; border-radius: 999px; line-height: 1.3;
@@ -261,6 +269,7 @@ html[data-theme="dark"] .hub-featured-tag { color: #55d6ab; }
   border: 1.5px dashed var(--h-line); border-radius: 18px; padding: 14px; margin-bottom: 4px;
 }
 .hub-soon-hero-ico { font-size: 32px; line-height: 1; }
+.hub-soon-hero .hub-tile-icon { flex: 0 0 auto; }
 .hub-soon-hero b { font-size: 15px; font-weight: 800; }
 .hub-soon-hero small { font-size: 12.5px; color: var(--h-soft); font-weight: 600; }
 

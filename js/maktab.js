@@ -48,6 +48,18 @@
     return null;
   }
 
+  /* Fan ikonkasi: til fanlari uchun inline SVG bayroq (Windows'da ham bayroq bo'lib ko'rinadi), boshqalari — emoji */
+  function subjectIconHtml(s) {
+    var flag = '';
+    if (s.id === 'rus-tili') flag = 'ru';
+    else if (s.id === 'koreys-tili') flag = 'kr';
+    else if (s.id === 'ingliz-tili') flag = 'gb';
+    if (flag) {
+      return '<span class="hub-flag hub-flag--' + flag + '" role="img" aria-label="' + esc(s.name) + ' bayrog\'i"></span>';
+    }
+    return '<span class="hub-tile-emoji" aria-hidden="true">' + s.emoji + '</span>';
+  }
+
   /* ---------- Layklar (WTStore orqali) ---------- */
   function likeKey(n) {
     return MATH.likePrefix + n + (MATH.likeSuffix || '');
@@ -72,7 +84,7 @@
     for (var i = 0; i < SUBJECTS.length; i++) {
       var s = SUBJECTS[i];
       html += '<button class="hub-tile hub-tile--subject' + (s.ready ? ' is-ready' : '') + '" data-subject="' + esc(s.id) + '" type="button" style="--tint:' + esc(s.tint) + ';--c:' + esc(s.color) + '">'
-        + '<span class="hub-tile-icon" aria-hidden="true">' + s.emoji + '</span>'
+        + '<span class="hub-tile-icon" aria-hidden="true">' + subjectIconHtml(s) + '</span>'
         + '<span class="hub-tile-name">' + esc(s.name) + '</span>'
         + '<span class="hub-tile-sub">' + esc(s.sub) + '</span>'
         + (s.ready ? '<span class="hub-badge hub-badge--ready">TAYYOR</span>' : '<span class="hub-badge hub-badge--soon">TEZ</span>')
@@ -89,7 +101,7 @@
     state.subject = s.id;
     var titleEl = document.getElementById('subjectTitle');
     var subEl = document.getElementById('subjectSub');
-    if (titleEl) titleEl.textContent = s.emoji + ' ' + s.name;
+    if (titleEl) titleEl.textContent = s.name;
     if (subEl) subEl.textContent = s.ready ? '1-sinf tayyor · 2–11-sinf tez kunda' : 'Tez kunda qo\'shiladi';
     var box = document.getElementById('subjectBody');
     if (!box) return;
@@ -105,7 +117,7 @@
         + '<span class="hub-featured-cta">Ochish ›</span>'
         + '</span></button>';
     } else {
-      html += '<div class="hub-soon-hero"><span class="hub-soon-hero-ico" aria-hidden="true">' + s.emoji + '</span>'
+      html += '<div class="hub-soon-hero"><span class="hub-tile-icon" aria-hidden="true">' + subjectIconHtml(s) + '</span>'
         + '<span><b>' + esc(s.name) + ' — tez kunda!</b><br><small>Bu fan hozircha tayyor emas. @Xushnudbeki ga taklif yuborishingiz mumkin.</small></span></div>';
     }
 
