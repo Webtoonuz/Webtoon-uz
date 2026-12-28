@@ -16,6 +16,8 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 | **MILLION DOLLARLIK XATOLAR** | Kitoblar | 8 qism | 40 xato (`#1`–`#40`, har birida `Saboq:` qutisi) |
 | **ATOM ODATLAR** | 📚 Kitoblar · Psixologiya | 6 qism | 30 sahna (har birida `⚛️ Saboq:` qutisi) |
 | **BOY OTA, KAMBAG'AL OTA** | 📚 Kitoblar · Moliya | 6 qism | 30 sahna (har birida `💰 Saboq:` qutisi) |
+| **O'TKAN KUNLAR** | 📚 Kitoblar · Klassika | 6 qism | 30 sahna (har birida `💛 Saboq:` qutisi va dialog satrlari) |
+| **IKKI ESHIK ORASIDA** | 📚 Kitoblar · Badiiy sharh | 6 qism | 30 sahna (4 tasi keng kadr, har birida `🕊️ Saboq:` qutisi) |
 | BULUTLI KOMPAS | Fantaziya | — | tez kunda |
 
 - Pastki navigatsiya: **Bosh**, **Bo'limlar**, **Saqlangan**.
@@ -43,6 +45,8 @@ js/data/savdogarlar.js     — SAVDOGARLAR USTOZI qismlari va sahnalari
 js/data/million-xatolar.js — MILLION DOLLARLIK XATOLAR (8 qism, 40 xato)
 js/data/atom-odatlar.js   — ATOM ODATLAR (6 qism · 30 sahna, 4 qoida, `⚛️ Saboq:` qutilari)
 js/data/boy-ota.js        — BOY OTA, KAMBAG'AL OTA (6 qism · 30 sahna, `💰 Saboq:` qutilari)
+js/data/otkan-kunlar.js   — O'TKAN KUNLAR (6 qism · 30 sahna, `💛 Saboq:` qutilari va dialoglar)
+js/data/ikki-eshik.js     — IKKI ESHIK ORASIDA (6 qism · 30 sahna, `🕊️ Saboq:` qutilari, 4 keng panel)
 images/oxirgi-bekat/  — 51 rasm
 images/olcha-ostidagi-sir/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
 images/uyga-qaytish/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
@@ -50,6 +54,8 @@ images/savdogarlar/   — 57 rasm
 images/million-xatolar/ — 41 rasm
 images/atom-odatlar/  — 31 rasm (30 sahna + cover)
 images/boy-ota/       — 31 rasm (30 sahna + cover)
+images/otkan-kunlar/  — 31 rasm (30 sahna + cover)
+images/ikki-eshik/    — 31 rasm (30 sahna + cover; 4 tasi 960×540 keng kadr)
 .nojekyll             — GitHub Pages Jekyll'siz, to'g'ridan-to'g'ri xizmat qiladi
 ```
 

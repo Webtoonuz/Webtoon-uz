@@ -150,6 +150,64 @@ window.WT_WORKS = [
   "lessonLabel": "💰 Saboq:"
  },
  {
+  "id": "otkan-kunlar",
+  "kind": "kitob",
+  "title": "O'TKAN KUNLAR",
+  "genre": "📚 Kitoblar · Klassika",
+  "genreColor": "#e9c46a",
+  "meta": "6 qism · 30 sahna · Abdulla Qodiriy",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "Abdulla Qodiriyning o'lmas romani asosida 6 qismli badiiy webtoon: Marg'ilondagi ilk nigohdan mangulik quyoshigacha — Otabek va Kumushning muhabbat dostoni.",
+  "tags": [
+   "📚 Kitoblar",
+   "Klassika",
+   "6 qism · 30 sahna"
+  ],
+  "accent": "#e9c46a",
+  "cover": "images/otkan-kunlar/cover.jpg",
+  "thumb": "images/otkan-kunlar/cover.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–6 · 30 sahna)"
+  },
+  "reader": "panel",
+  "theme": "otkan",
+  "collection": "otkan-kunlar",
+  "lessonLabel": "💛 Saboq:"
+ },
+ {
+  "id": "ikki-eshik",
+  "kind": "kitob",
+  "title": "IKKI ESHIK ORASIDA",
+  "genre": "📚 Kitoblar · Badiiy sharh",
+  "genreColor": "#e8b878",
+  "meta": "6 qism · 30 sahna · O'tkir Hoshimov",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "O'tkir Hoshimovning «Ikki eshik orasida» asari g'oyalariga hurmat bilan yozilgan qisqa badiiy sharh: qishloqning eski o'ymakor darvozasi oldida boshlangan bolalik, urush yillari, onalar matonati va insoniy qadriyat haqidagi hikoya.",
+  "tags": [
+   "📚 Kitoblar",
+   "Badiiy sharh",
+   "6 qism · 30 sahna"
+  ],
+  "accent": "#e8b878",
+  "cover": "images/ikki-eshik/cover.jpg",
+  "thumb": "images/ikki-eshik/cover.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–6 · 30 sahna)"
+  },
+  "reader": "panel",
+  "theme": "ikki",
+  "collection": "ikki-eshik",
+  "lessonLabel": "🕊️ Saboq:"
+ },
+ {
   "id": "olcha-ostidagi-sir",
   "kind": "hikoya",
   "title": "OLCHA OSTIDAGI SIR",

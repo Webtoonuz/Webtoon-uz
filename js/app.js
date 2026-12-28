@@ -387,7 +387,7 @@
     for (var i = 0; i < panels.length; i++) {
       var p = panels[i];
       panelsHtml += '<article class="mdx-panel">'
-        + '<div class="mdx-img-wrap">'
+        + '<div class="mdx-img-wrap' + (p.wide ? ' wide' : '') + '">'
         + '<img src="' + p.img + '" alt="' + esc(p.alt || p.tag) + '" loading="lazy">'
         + '<span class="mdx-num">#' + p.n + '</span>'
         + '<span class="mdx-tag">' + esc(p.tag) + '</span>'
@@ -418,6 +418,7 @@
       + '<section class="book-end">'
       + '<h2>' + (end.title || '') + '</h2>'
       + '<p>' + (end.text || '') + '</p>'
+      + (end.note ? '<p class="end-note">' + end.note + '</p>' : '')
       + '<div class="actions">' + actions + '</div>'
       + '</section>'
       + '</article>';
@@ -446,6 +447,12 @@
     } else if (work.theme === 'boyota') {
       bar.style.background = 'rgba(11,26,22,0.96)';
       bar.style.borderBottomColor = 'rgba(52,211,153,0.25)';
+    } else if (work.theme === 'otkan') {
+      bar.style.background = 'rgba(16,26,44,0.96)';
+      bar.style.borderBottomColor = 'rgba(233,196,106,0.26)';
+    } else if (work.theme === 'ikki') {
+      bar.style.background = 'rgba(21,24,28,0.96)';
+      bar.style.borderBottomColor = 'rgba(232,184,120,0.26)';
     } else {
       bar.style.background = 'rgba(22,17,12,0.96)';
       bar.style.borderBottomColor = 'rgba(241,199,107,0.22)';
