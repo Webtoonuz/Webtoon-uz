@@ -37,11 +37,11 @@ window.WT_SECTIONS = [
   "filter": "oila"
  },
  {
-  "id": "fantaziya",
+  "id": "fantastika",
   "emoji": "✨",
-  "title": "Fantaziya / Sarguzasht",
+  "title": "Fantastika / Sarguzasht",
   "sub": "BULUTLI KOMPAS va yangi olamlar",
-  "filter": "fantaziya",
+  "filter": "fantastika",
   "soon": true
  },
  {

@@ -74,7 +74,7 @@ window.WT_WORKS = [
    "kitob",
    "hikoya"
   ],
-  "desc": "Pavel Annenkovning 40 ta biznes sabog‘i asosida yaratilgan zamonaviy o‘zbekcha manhwa. Bosh qahramon — yosh tadbirkor Aziz.",
+  "desc": "Pavel Annenkovning 40 ta biznes sabog'i asosida yaratilgan zamonaviy o'zbekcha manhwa. Bosh qahramon — yosh tadbirkor Aziz.",
   "tags": [
    "📚 Kitoblar",
    "Biznes",
@@ -267,12 +267,12 @@ window.WT_WORKS = [
   "id": "bulutli-kompas",
   "soon": true,
   "title": "BULUTLI KOMPAS",
-  "genre": "✨ Fantaziya",
+  "genre": "✨ Fantastika",
   "genreColor": null,
   "meta": "Tez kunda qo'shiladi",
   "filters": [
    "hikoya",
-   "fantaziya"
+   "fantastika"
   ],
   "emoji": "🧭"
  }

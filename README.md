@@ -1,6 +1,6 @@
-# Webtoon Uz — Telegram Mini App
+# Webtoon & Maktab — Telegram Mini App
 
-O'zbekcha rasmli webtoonlar va kitoblar uchun statik sayt (Telegram Mini App).
+O'zbekcha rasmli webtoonlar, kitoblar va 1–11-sinf maktab darsliklari uchun statik sayt (Telegram Mini App).
 Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 
 **Sayt manzili (GitHub Pages):** https://webtoonuz.github.io/Webtoon-uz/
@@ -18,10 +18,12 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 | **BOY OTA, KAMBAG'AL OTA** | 📚 Kitoblar · Moliya | 6 qism | 30 sahna (har birida `💰 Saboq:` qutisi) |
 | **O'TKAN KUNLAR** | 📚 Kitoblar · Klassika | 6 qism | 30 sahna (har birida `💛 Saboq:` qutisi va dialog satrlari) |
 | **IKKI ESHIK ORASIDA** | 📚 Kitoblar · Badiiy sharh | 6 qism | 30 sahna (4 tasi keng kadr, har birida `🕊️ Saboq:` qutisi) |
-| BULUTLI KOMPAS | Fantaziya | — | tez kunda |
+| **🧮 1-sinf Matematika** | Maktab Uz · Matematika | 10 qism × 10 varaq (100 varaq) | Tayyor A4 PDF |
+| BULUTLI KOMPAS | Fantastika | — | tez kunda |
 
-- Pastki navigatsiya: **Bosh**, **Bo'limlar**, **Saqlangan**.
-- `Bosh` sahifada filtrlar: 🔥 Hammasi, 📚 Kitoblar, 📖 Hikoyalar, 🕵️ Sirli / Triller, 🌸 Romantika, 💌 Oila / Drama, ✨ Fantaziya.
+- **4 ekranli hub tuzilmasi:** `1-ekran` Asosiy Hub (Webtoon Uz + Maktab Uz) → `2-ekran` Webtoon Uz (Kitoblar, Hikoyalar, janrlar, Saqlangan, Qidiruv, ✨ Fantastika) → `3-ekran` Maktab Uz (11 fan; 🇷🇺 Rus tili, 🇰🇷 Koreys tili ham bor) → `4-ekran` fan ichi (1–11-sinflar) → `5-ekran` 1-sinf Matematika o'quvchisi.
+- **Kun/tun rejimi:** har bir ekran boshidagi `☀️/🌙` tugmasi (tanlov `localStorage`: `wmt_theme` da saqlanadi).
+- **Shikoyat va takliflar:** [@Xushnudbeki](https://t.me/Xushnudbeki).
 - **Saqlangan** — barcha asarlarning yoqtirilgan (`♥ Yoqdi`) qismlari bitta ro'yxatda.
 - Layk soni faqat haqiqiy: `0` yoki `1` (soxta raqamlar yo'q).
 - Layklar Telegram ichida `Telegram.WebApp.CloudStorage` da, brauzerda `localStorage` da saqlanadi.
@@ -31,11 +33,14 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 ## Tuzilish
 
 ```
-index.html            — sahifa skeleti (barcha ko'rinishlar)
-css/style.css         — dizayn (v6 uslubi + kitob detallari va mdx temasi)
+index.html            — 4 ekranli hub + eski o'quvchi ko'rinishlari
+css/style.css         — eski o'quvchilar dizayni (kitob detallari, mdx temasi)
+css/hub.css           — hub, Maktab Uz va 1-sinf Matematika uslublari (yorug'/tun --h-* o'zgaruvchilari)
 js/store.js           — layk saqlash yordamchisi (CloudStorage + localStorage)
 js/analytics.js       — analitika (Google Sheets, no-cors POST) + bir martalik tanishuv oynachasi
-js/app.js             — ilova mantig'i (ko'rinishlar, o'qish, layk UI)
+js/app.js             — ilova mantig'i (hub, katalog, qidiruv, saqlangan, kitob/hikoya o'quvchilari, kun/tun)
+js/maktab.js          — Maktab Uz: fanlar, 1–11-sinflar, 1-sinf Matematika o'quvchisi, javoblar, PDF, lightbox
+js/data/maktab-1sinf-matematika.js — 11 fan va 1-sinf Matematika (10 qism, javob kalitlari, like kalitlari)
 js/data/works.js      — asarlar katalogi (sarlavha, janr, muqova, filtrlar)
 js/data/sections.js   — Bo'limlar katalogi
 js/data/oxirgi-bekat.js    — OXIRGI BEKAT qismlari va sahnalari
@@ -56,6 +61,8 @@ images/atom-odatlar/  — 31 rasm (30 sahna + cover)
 images/boy-ota/       — 31 rasm (30 sahna + cover)
 images/otkan-kunlar/  — 31 rasm (30 sahna + cover)
 images/ikki-eshik/    — 31 rasm (30 sahna + cover; 4 tasi 960×540 keng kadr)
+images/maktab/1sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760×1014, Webtoon Uz suv belgili)
+pdf/maktab/1sinf-matematika/    — 10 ta tayyor A4 PDF (1sinf_matematika_1_qism.pdf … _10_qism.pdf)
 .nojekyll             — GitHub Pages Jekyll'siz, to'g'ridan-to'g'ri xizmat qiladi
 ```
 

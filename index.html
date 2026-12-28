@@ -1,65 +1,299 @@
 <!DOCTYPE html>
-<html lang="uz" data-wide>
+<html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Webtoon Uz</title>
-<meta name="description" content="Webtoon Uz — o'zbekcha rasmli webtoonlar va kitoblar: OXIRGI BEKAT: 00:00, Savdogarlar ustozi, Million dollarlik xatolar, Atom odatlar, Boy ota, Kambag'al ota, O'tkan kunlar, Ikki eshik orasida, OLCHA OSTIDAGI SIR, UYGA QAYTISH.">
-<meta name="theme-color" content="#080a0f">
+<title>Webtoon &amp; Maktab — Bepul o'zbekcha platforma</title>
+<meta name="description" content="Webtoon &amp; Maktab — o'zbek tilidagi rasmli hikoyalar, mashhur kitoblar va 1–11-sinf maktab darsliklari (tayyor A4 PDF). Webtoon Uz va Maktab Uz bitta joyda, hammasi hozircha bepul.">
+<meta name="theme-color" content="#0f7656">
+<script>try{if(localStorage.getItem('wmt_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hub.css">
 </head>
 <body>
 
 <div class="shell">
 
-  <!-- HOME VIEW -->
-  <section class="view active" id="viewHome">
-    <header class="app-header">
-      <div class="brand">Webtoon <span class="brand-dot">Uz</span></div>
-      <div class="badge-uz">O'ZBEKCHA</div>
+  <!-- ============================================================
+       1-EKRAN: ASOSIY HUB
+       ============================================================ -->
+  <section class="view active" id="viewHub">
+    <header class="hub-header hub-header--green">
+      <div class="hub-header-in">
+        <div class="hub-logo" aria-hidden="true">W</div>
+        <div class="hub-head-text">
+          <div class="hub-head-title">Webtoon &amp; Maktab</div>
+          <div class="hub-head-sub">Bepul o'zbekcha platforma</div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
     </header>
 
-    <!-- Hero (featured asar) — JS tomonidan to'ldiriladi -->
-    <div class="hero" id="openFeatured"></div>
+    <main class="hub-main">
+      <section class="hub-card hub-about">
+        <div class="hub-about-head">
+          <h2>ℹ️ Bot haqida ma'lumot</h2>
+          <span class="hub-pill hub-pill--free">Hammasi hozircha bepul</span>
+        </div>
+        <p>Bu yerda o'zbek tilidagi rasmli hikoyalar, mashhur kitoblar va 1–11-sinf maktab darsliklari (tayyor A4 PDF) jamlangan.</p>
+      </section>
 
-    <div class="chips" id="homeChips">
-      <button class="chip active" data-filter="all" type="button">🔥 Hammasi</button>
-      <button class="chip" data-filter="kitob" type="button">📚 Kitoblar</button>
-      <button class="chip" data-filter="hikoya" type="button">📖 Hikoyalar</button>
-      <button class="chip" data-filter="triller" type="button">🕵️ Sirli / Triller</button>
-      <button class="chip" data-filter="romantika" type="button">🌸 Romantika</button>
-      <button class="chip" data-filter="oila" type="button">💌 Oila / Drama</button>
-      <button class="chip" data-filter="fantaziya" type="button">✨ Fantaziya</button>
-    </div>
+      <div class="hub-big-cards">
+        <button class="hub-big-card hub-big-card--webtoon" data-goto="webtoon" type="button">
+          <span class="hub-cover-strip" aria-hidden="true">
+            <img src="images/boy-ota/cover.jpg" alt="">
+            <img src="images/otkan-kunlar/cover.jpg" alt="">
+            <img src="images/olcha-ostidagi-sir/cover.jpg" alt="">
+            <img src="images/atom-odatlar/cover.jpg" alt="">
+          </span>
+          <span class="hub-big-body">
+            <span class="hub-big-kicker">📚 Kitoblar va rasmli hikoyalar (komikslar)</span>
+            <span class="hub-big-title">Webtoon Uz</span>
+            <span class="hub-big-meta">6 kitob · 3 hikoya · bepul o'qish</span>
+            <span class="hub-big-cta">Kirish ›</span>
+          </span>
+        </button>
 
-    <div class="sec-head">
-      <h2>📚 Hikoyalar</h2>
-      <button class="sec-link" id="seeAllSections" data-goto-view="sections" type="button">Bo'limlar →</button>
-    </div>
+        <button class="hub-big-card hub-big-card--maktab" data-goto="maktab" type="button">
+          <span class="hub-badge-new">NEW</span>
+          <span class="hub-maktab-preview" aria-hidden="true"><img src="images/maktab/1sinf-matematika/ep1_p1.jpg" alt=""></span>
+          <span class="hub-big-body">
+            <span class="hub-big-kicker">Fanlar va 1–11-sinflar · Tayyor A4 PDF varaqlar</span>
+            <span class="hub-big-title">Maktab Uz</span>
+            <span class="hub-big-meta">🧮 1-sinf Matematika · 10 qism · 100 varaq</span>
+            <span class="hub-big-cta">Kirish ›</span>
+          </span>
+        </button>
+      </div>
 
-    <div class="grid-2" id="storyGrid"></div>
+      <section class="hub-card hub-contact">
+        <h2>💬 Shikoyat va takliflar</h2>
+        <p>Savol, xato yoki yangi g'oya bo'lsa:</p>
+        <a class="hub-tg-btn" href="https://t.me/Xushnudbeki" target="_blank" rel="noopener">
+          <span class="hub-tg-ico" aria-hidden="true">✈️</span>
+          <span class="hub-tg-text"><b>Telegram: @Xushnudbeki</b><small>https://t.me/Xushnudbeki</small></span>
+        </a>
+      </section>
+
+      <footer class="hub-foot">Webtoon &amp; Maktab · Bepul o'zbekcha platforma</footer>
+    </main>
   </section>
 
-  <!-- SECTIONS VIEW -->
-  <section class="view" id="viewSections">
-    <header class="app-header">
-      <div class="brand">Bo'limlar</div>
-      <div class="badge-uz">KATALOG</div>
+  <!-- ============================================================
+       2-EKRAN: WEBTOON UZ ICHI
+       ============================================================ -->
+  <section class="view" id="viewWebtoon">
+    <header class="hub-header hub-header--pink">
+      <div class="hub-header-in">
+        <button class="hub-back" data-back type="button" aria-label="Orqaga">←</button>
+        <div class="hub-head-text">
+          <div class="hub-head-title">Webtoon Uz</div>
+          <div class="hub-head-sub">Kitoblar va rasmli hikoyalar</div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
     </header>
-    <div class="section-list" id="sectionList"></div>
+
+    <main class="hub-main">
+      <section class="hub-card hub-together">
+        <div class="hub-together-head">
+          <div>
+            <div class="hub-together-title">📚 Hammasi bitta joyda</div>
+            <div class="hub-together-sub">6 kitob · 3 hikoya — barchasi bepul</div>
+          </div>
+          <span class="hub-pill hub-pill--free">Bepul</span>
+        </div>
+        <div class="hub-together-strip" id="webtoonCoverStrip"></div>
+      </section>
+
+      <h2 class="hub-section-title">Bo'limni tanlang</h2>
+      <div class="hub-tiles">
+        <button class="hub-tile" data-open-catalog="kind-kitob" data-catalog-title="📚 Kitoblar" type="button" style="--tint:#fdecef;--c:#e4445e">
+          <span class="hub-tile-icon" aria-hidden="true">📚</span>
+          <span class="hub-tile-name">Kitoblar</span>
+          <span class="hub-tile-sub">6 ta</span>
+        </button>
+        <button class="hub-tile" data-open-catalog="kind-hikoya" data-catalog-title="📖 Hikoyalar" type="button" style="--tint:#e8eefe;--c:#4f7cf7">
+          <span class="hub-tile-icon" aria-hidden="true">📖</span>
+          <span class="hub-tile-name">Hikoyalar</span>
+          <span class="hub-tile-sub">3 ta</span>
+        </button>
+        <button class="hub-tile" data-open-catalog="romantika" data-catalog-title="🌸 Romantika" type="button" style="--tint:#fde9f2;--c:#e64980">
+          <span class="hub-tile-icon" aria-hidden="true">🌸</span>
+          <span class="hub-tile-name">Romantika</span>
+          <span class="hub-tile-sub">Anime</span>
+        </button>
+        <button class="hub-tile" data-open-catalog="oila" data-catalog-title="💌 Oila / Drama" type="button" style="--tint:#fef0e2;--c:#f08a24">
+          <span class="hub-tile-icon" aria-hidden="true">💌</span>
+          <span class="hub-tile-name">Oila / Drama</span>
+          <span class="hub-tile-sub">Ta'sirli</span>
+        </button>
+        <button class="hub-tile" data-open-catalog="triller" data-catalog-title="😱 Triller" type="button" style="--tint:#ece9fe;--c:#6d5df0">
+          <span class="hub-tile-icon" aria-hidden="true">😱</span>
+          <span class="hub-tile-name">Triller</span>
+          <span class="hub-tile-sub">Sirli</span>
+        </button>
+        <button class="hub-tile" data-goto="saved" type="button" style="--tint:#fdeaea;--c:#e5484d">
+          <span class="hub-tile-icon" aria-hidden="true">❤️</span>
+          <span class="hub-tile-name">Saqlangan</span>
+          <span class="hub-tile-sub">Layklar</span>
+        </button>
+        <button class="hub-tile" data-goto="search" type="button" style="--tint:#e3f5ee;--c:#129a6e">
+          <span class="hub-tile-icon" aria-hidden="true">🔍</span>
+          <span class="hub-tile-name">Qidiruv</span>
+          <span class="hub-tile-sub">Tez topish</span>
+        </button>
+        <button class="hub-tile" data-soon="✨ Fantastika" data-soon-text="Fantastika bo'limi tez kunda qo'shiladi — @Xushnudbeki ga taklif yuborishingiz mumkin." type="button" style="--tint:#f3e9f8;--c:#9b59b6">
+          <span class="hub-tile-icon" aria-hidden="true">✨</span>
+          <span class="hub-tile-name">Fantastika</span>
+          <span class="hub-tile-sub">Tez kunda</span>
+        </button>
+        <button class="hub-tile" data-soon="🆕 Yangi" data-soon-text="Yangi asarlar tez kunda qo'shiladi — @Xushnudbeki ga taklif yuborishingiz mumkin." type="button" style="--tint:#e1f1fb;--c:#0e8fd0">
+          <span class="hub-tile-icon" aria-hidden="true">🆕</span>
+          <span class="hub-tile-name">Yangi</span>
+          <span class="hub-tile-sub">Tez kunda</span>
+        </button>
+      </div>
+      <div class="hub-foot">Barcha kitob va hikoyalar o'zbek tilida · Bepul</div>
+    </main>
   </section>
 
-  <!-- SAVED / LIKED VIEW -->
+  <!-- ============================================================
+       3-EKRAN: MAKTAB UZ — FANLAR
+       ============================================================ -->
+  <section class="view" id="viewMaktab">
+    <header class="hub-header hub-header--green">
+      <div class="hub-header-in">
+        <button class="hub-back" data-back type="button" aria-label="Orqaga">←</button>
+        <div class="hub-head-text">
+          <div class="hub-head-title">Maktab Uz</div>
+          <div class="hub-head-sub">Fanlarni tanlang</div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
+    </header>
+
+    <main class="hub-main">
+      <button class="hub-ready-banner" data-open-math type="button">
+        <span class="hub-ready-ico" aria-hidden="true">🧮</span>
+        <span class="hub-ready-text">
+          <b>1-sinf Matematika tayyor!</b>
+          <small>10 qism · 100 ta varaq · Webtoon Uz PDF</small>
+        </span>
+        <span class="hub-ready-cta">Ochish ›</span>
+      </button>
+
+      <h2 class="hub-section-title">Fanlarni tanlang</h2>
+      <div class="hub-tiles" id="maktabSubjects"></div>
+
+      <a class="hub-yellow-banner" href="https://t.me/Xushnudbeki" target="_blank" rel="noopener">
+        <span class="hub-yellow-ico" aria-hidden="true">💬</span>
+        <span><b>Boshqa fan yoki darslik kerakmi?</b><br><small>@Xushnudbeki ga yozing — qo'shib boramiz!</small></span>
+      </a>
+    </main>
+  </section>
+
+  <!-- ============================================================
+       4-EKRAN: FAN ICHI — 1–11-SINFLAR
+       ============================================================ -->
+  <section class="view" id="viewSubject">
+    <header class="hub-header hub-header--green">
+      <div class="hub-header-in">
+        <button class="hub-back" data-back type="button" aria-label="Orqaga">←</button>
+        <div class="hub-head-text">
+          <div class="hub-head-title" id="subjectTitle">Matematika</div>
+          <div class="hub-head-sub" id="subjectSub">Maktab Uz · 1–11-sinf</div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
+    </header>
+    <main class="hub-main" id="subjectBody"></main>
+  </section>
+
+  <!-- ============================================================
+       1-SINF MATEMATIKA O'QUVCHISI (js/maktab.js to'ldiradi)
+       ============================================================ -->
+  <section class="view" id="viewMath">
+    <header class="hub-header hub-header--green">
+      <div class="hub-header-in">
+        <button class="hub-back" data-back type="button" aria-label="Orqaga">←</button>
+        <div class="hub-head-text">
+          <div class="hub-head-title">1-sinf Matematika</div>
+          <div class="hub-head-sub">10 qism · 100 ta varaq · Webtoon Uz PDF</div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
+    </header>
+    <div class="mk-tabs" id="mkTabs" role="tablist" aria-label="Qismlar"></div>
+    <main class="mk-main" id="mkBody"></main>
+  </section>
+
+  <!-- ============================================================
+       KATALOG (Kitoblar / Hikoyalar / janrlar)
+       ============================================================ -->
+  <section class="view" id="viewCatalog">
+    <header class="hub-header hub-header--pink">
+      <div class="hub-header-in">
+        <button class="hub-back" data-back type="button" aria-label="Orqaga">←</button>
+        <div class="hub-head-text">
+          <div class="hub-head-title" id="catalogTitle">Katalog</div>
+          <div class="hub-head-sub" id="catalogSub"></div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
+    </header>
+    <main class="hub-main">
+      <div class="hub-cat-meta" id="catalogMeta"></div>
+      <div class="hub-work-grid" id="catalogGrid"></div>
+    </main>
+  </section>
+
+  <!-- ============================================================
+       QIDIRUV
+       ============================================================ -->
+  <section class="view" id="viewSearch">
+    <header class="hub-header hub-header--pink">
+      <div class="hub-header-in">
+        <button class="hub-back" data-back type="button" aria-label="Orqaga">←</button>
+        <div class="hub-head-text">
+          <div class="hub-head-title">🔍 Qidiruv</div>
+          <div class="hub-head-sub">Kitob va hikoyalar orasidan tez toping</div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
+    </header>
+    <main class="hub-main">
+      <div class="hub-search-box">
+        <span aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="Kitob yoki hikoya nomini yozing..." autocomplete="off" enterkeyhint="search" aria-label="Qidiruv">
+      </div>
+      <div class="hub-cat-meta" id="searchMeta"></div>
+      <div class="hub-work-grid" id="searchGrid"></div>
+      <div class="hub-empty" id="searchEmpty" hidden><span class="e-ico">🔍</span>Hech narsa topilmadi.<br>Boshqacha nom bilan qidirib ko'ring.</div>
+    </main>
+  </section>
+
+  <!-- ============================================================
+       SAQLANGAN (LAYKLAR)
+       ============================================================ -->
   <section class="view" id="viewSaved">
-    <header class="app-header">
-      <div class="brand">Saqlangan</div>
-      <div class="badge-uz">♥ YOQGANLAR</div>
+    <header class="hub-header hub-header--pink">
+      <div class="hub-header-in">
+        <button class="hub-back" data-back type="button" aria-label="Orqaga">←</button>
+        <div class="hub-head-text">
+          <div class="hub-head-title">❤️ Saqlangan</div>
+          <div class="hub-head-sub">Siz yoqtirgan qismlar</div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
     </header>
-    <div id="savedContainer"></div>
+    <main class="hub-main" id="savedContainer"></main>
   </section>
 
-  <!-- HIKOYA DETAIL VIEW (QISMLAR RO'YXATI) -->
+  <!-- ============================================================
+       HIKOYA DETALI (qismlar ro'yxati) — mavjud o'quvchi
+       ============================================================ -->
   <section class="view" id="viewDetail">
     <div class="back-bar">
       <div class="back-bar-inner">
@@ -72,7 +306,9 @@
     <div class="ep-list" id="detailEpList"></div>
   </section>
 
-  <!-- KITOB DETAIL VIEW -->
+  <!-- ============================================================
+       KITOB DETALI — mavjud o'quvchi
+       ============================================================ -->
   <section class="view" id="viewBookDetail" data-theme="gold">
     <div class="detail-hero">
       <img id="bookDetailCover" alt="">
@@ -86,7 +322,9 @@
     <div class="ep-list" id="bookDetailEpList"></div>
   </section>
 
-  <!-- KITOB O'QUVCHI VIEW (barcha kitoblar uchun umumiy) -->
+  <!-- ============================================================
+       KITOB O'QUVCHISI (panel / kitob) — mavjud o'quvchi
+       ============================================================ -->
   <section class="view" id="viewBookReader" data-theme="gold">
     <div class="reader-bar" id="bookReaderBar">
       <div class="reader-bar-inner">
@@ -97,7 +335,9 @@
     <div id="bookReaderBody"></div>
   </section>
 
-  <!-- HIKOYA O'QUVCHI VIEW (OXIRGI BEKAT) -->
+  <!-- ============================================================
+       HIKOYA O'QUVCHISI (scroll webtoon) — mavjud o'quvchi
+       ============================================================ -->
   <section class="view" id="viewReader">
     <div class="back-bar">
       <div class="back-bar-inner">
@@ -111,14 +351,35 @@
 
 </div>
 
-<!-- Bottom Navigation Bar -->
-<nav class="bottom-nav" id="bottomNav">
-  <div class="bottom-nav-inner">
-    <button class="nav-btn active" data-nav="home" type="button"><span class="ico">🏠</span><span>Bosh</span></button>
-    <button class="nav-btn" data-nav="sections" type="button"><span class="ico">📂</span><span>Bo'limlar</span></button>
-    <button class="nav-btn" data-nav="saved" type="button"><span class="ico">🔖</span><span>Saqlangan</span></button>
+<!-- "Tez kunda" oynasi -->
+<div class="hub-modal" id="soonModal" hidden>
+  <div class="hub-modal-backdrop" data-soon-close></div>
+  <div class="hub-modal-card" role="dialog" aria-modal="true" aria-labelledby="soonTitle">
+    <div class="hub-modal-icon" id="soonIcon" aria-hidden="true">⏳</div>
+    <h3 id="soonTitle">Tez kunda</h3>
+    <p id="soonText">Tez kunda qo'shiladi — @Xushnudbeki ga taklif yuborishingiz mumkin.</p>
+    <a class="hub-tg-btn" href="https://t.me/Xushnudbeki" target="_blank" rel="noopener">
+      <span class="hub-tg-ico" aria-hidden="true">✈️</span>
+      <span class="hub-tg-text"><b>Telegram: @Xushnudbeki</b><small>Taklif yuborish</small></span>
+    </a>
+    <button class="hub-modal-close" data-soon-close type="button">Yopish</button>
   </div>
-</nav>
+</div>
+
+<!-- 1-sinf Matematika: to'liq ekran lightbox -->
+<div class="mk-lb" id="mkLb" role="dialog" aria-modal="true" aria-label="Varaqni to'liq ekranda ko'rish" hidden>
+  <div class="mk-lb-bar">
+    <div class="mk-lb-title" id="mkLbTitle">1-qism · 1-varaq (1/10)</div>
+    <button class="mk-lb-pdf" id="mkLbPdf" type="button" aria-label="Shu varaqni PDF qilib yuklab olish">📥 PDF</button>
+    <button class="mk-lb-close" id="mkLbClose" type="button" aria-label="Yopish">✕</button>
+  </div>
+  <div class="mk-lb-stage" id="mkLbStage"><img id="mkLbImg" alt=""></div>
+  <div class="mk-lb-bar mk-lb-bottom">
+    <button class="mk-lb-btn" id="mkLbPrev" type="button">← Oldingi</button>
+    <button class="mk-lb-btn mk-lb-zoom" id="mkLbZoom" type="button" aria-pressed="false" aria-label="Kattalashtirish: 1x yoki 2x">1×</button>
+    <button class="mk-lb-btn" id="mkLbNext" type="button">Keyingi →</button>
+  </div>
+</div>
 
 <!-- Ma'lumot fayllari: yangi asar qo'shish uchun shu yerga yangi data faylini qo'shing -->
 <script src="js/data/works.js"></script>
@@ -132,10 +393,14 @@
 <script src="js/data/ikki-eshik.js"></script>
 <script src="js/data/olcha-ostidagi-sir.js"></script>
 <script src="js/data/uyga-qaytish.js"></script>
+<!-- Maktab Uz: fanlar va 1-sinf Matematika ma'lumotlari -->
+<script src="js/data/maktab-1sinf-matematika.js"></script>
 <!-- Layk saqlash (Telegram CloudStorage + localStorage) -->
 <script src="js/store.js"></script>
 <!-- Analitika (Google Sheets) + bir martalik tanishuv oynachasi -->
 <script src="js/analytics.js"></script>
+<!-- Maktab Uz: 1-sinf Matematika o'quvchisi, javoblar, PDF va lightbox -->
+<script src="js/maktab.js"></script>
 <!-- Ilova mantig'i -->
 <script src="js/app.js"></script>
 </body>

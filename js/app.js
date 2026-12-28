@@ -1,17 +1,21 @@
-/* Webtoon Uz — asosiy ilova mantig'i (vanilla JS, kutubxonasiz).
+/* Webtoon & Maktab — asosiy ilova mantig'i (vanilla JS, kutubxonasiz).
  *
- * Tuzilishi:
- *  - js/data/works.js       — asarlar katalogi (WT_WORKS)
- *  - js/data/sections.js    — Bo'limlar katalogi (WT_SECTIONS)
- *  - js/data/<asar>.js      — qismlar va sahnalar (WT_COLLECTIONS[<collection>])
- *  - js/store.js            — layklar (CloudStorage + localStorage)
- *  - js/app.js              — shu fayl: ko'rinishlar, o'qish, layk UI
+ * Ekranlar:
+ *  - 1-ekran  viewHub      — Asosiy Hub (Webtoon Uz + Maktab Uz + aloqa)
+ *  - 2-ekran  viewWebtoon  — Webtoon Uz ichi (Kitoblar, Hikoyalar, janrlar, Saqlangan, Qidiruv)
+ *  - 3-ekran  viewMaktab   — Maktab Uz fanlari (js/maktab.js)
+ *  - 4-ekran  viewSubject  — fan ichi: 1–11-sinflar (js/maktab.js)
+ *  - 5-ekran  viewMath     — 1-sinf Matematika o'quvchisi (js/maktab.js)
+ *  - Katalog / Qidiruv / Saqlangan, hamda mavjud kitob va hikoya o'quvchilari.
+ *
+ *  Fayllar: js/data/works.js (WT_WORKS), js/data/<asar>.js (WT_COLLECTIONS),
+ *           js/data/maktab-1sinf-matematika.js (WT_MAKTAB), js/store.js (WTStore),
+ *           js/analytics.js (WUZAnalytics), js/maktab.js (WTMaktab).
  */
 (function () {
   'use strict';
 
   var WORKS = window.WT_WORKS || [];
-  var SECTIONS = window.WT_SECTIONS || [];
   var COLLECTIONS = window.WT_COLLECTIONS || {};
 
   /* ---------- Telegram WebApp ---------- */
@@ -71,13 +75,56 @@
       var eps = episodesOf(w);
       for (var j = 0; j < eps.length; j++) keys.push(likeKey(w, eps[j].num));
     }
+    var mk = window.WT_MAKTAB && window.WT_MAKTAB.math;
+    if (mk && mk.episodes) {
+      for (var k = 0; k < mk.episodes.length; k++) {
+        keys.push(mk.likePrefix + mk.episodes[k].num + (mk.likeSuffix || ''));
+      }
+    }
     return keys;
   }
 
-  /* ---------- Ko'rinishlar ---------- */
+  /* ============================================================
+     KUN / TUN REJIMI (localStorage: wmt_theme)
+     ============================================================ */
+  var THEME_KEY = 'wmt_theme';
+
+  function getTheme() {
+    try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+
+  function applyTheme(theme) {
+    var t = theme === 'dark' ? 'dark' : 'light';
+    try { document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    var btns = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < btns.length; i++) {
+      var knob = btns[i].querySelector('.theme-knob');
+      if (knob) knob.textContent = t === 'dark' ? '🌙' : '☀️';
+      btns[i].setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      btns[i].setAttribute('title', t === 'dark' ? 'Tun rejimi — kun rejimiga o\'tish' : 'Kun rejimi — tun rejimiga o\'tish');
+      btns[i].setAttribute('aria-label', t === 'dark' ? 'Tun rejimi — kun rejimiga o\'tish' : 'Kun rejimi — tun rejimiga o\'tish');
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0b1412' : '#0f7656');
+  }
+
+  function toggleTheme() {
+    var next = getTheme() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  }
+
+  /* ============================================================
+     KO'RINISHLAR VA NAVIGATSIYA
+     ============================================================ */
   var VIEW_IDS = {
-    home: 'viewHome',
-    sections: 'viewSections',
+    hub: 'viewHub',
+    webtoon: 'viewWebtoon',
+    maktab: 'viewMaktab',
+    subject: 'viewSubject',
+    math: 'viewMath',
+    catalog: 'viewCatalog',
+    search: 'viewSearch',
     saved: 'viewSaved',
     detail: 'viewDetail',
     bookDetail: 'viewBookDetail',
@@ -90,48 +137,110 @@
     views[k] = document.getElementById(VIEW_IDS[k]);
   });
 
-  var state = { view: 'home', workId: null, epNum: null, homeFilter: 'all' };
-  var viewHistory = [];
-  var FALLBACK_BACK = { detail: 'home', reader: 'detail', bookDetail: 'home', bookReader: 'bookDetail' };
+  var state = { view: 'hub', args: {}, workId: null, epNum: null };
+  var historyStack = [];
+
+  function fallbackPrev() {
+    var v = state.view;
+    if (v === 'math') return { view: 'subject', args: { subject: 'matematika' } };
+    if (v === 'subject') return { view: 'maktab', args: {} };
+    if (v === 'reader') return { view: 'detail', args: {} };
+    if (v === 'bookReader') return { view: 'bookDetail', args: {} };
+    if (v === 'detail' || v === 'bookDetail' || v === 'catalog' || v === 'search' || v === 'saved') return { view: 'webtoon', args: {} };
+    return { view: 'hub', args: {} };
+  }
 
   function syncTgBack() {
     if (!tg || !tg.BackButton || typeof tg.BackButton.show !== 'function') return;
     try {
-      var deep = (state.view === 'detail' || state.view === 'reader' || state.view === 'bookDetail' || state.view === 'bookReader');
-      if (deep) tg.BackButton.show();
-      else tg.BackButton.hide();
+      if (state.view === 'hub') tg.BackButton.hide();
+      else tg.BackButton.show();
     } catch (e) {}
   }
 
   if (tg && tg.BackButton && typeof tg.BackButton.onClick === 'function') {
-    try {
-      tg.BackButton.onClick(function () { handleBack(); });
-    } catch (e) {}
+    try { tg.BackButton.onClick(function () { handleBack(); }); } catch (e) {}
   }
 
-  function showView(name) {
-    if (!views[name]) name = 'home';
+  function trackView(name, args) {
+    if (name === 'webtoon') {
+      trackEvent('webtoon_open', { work: 'Webtoon Uz' });
+    } else if (name === 'maktab') {
+      trackEvent('maktab_open', { work: 'Maktab Uz' });
+    } else if (name === 'subject') {
+      var sname = '';
+      try {
+        var subs = (window.WT_MAKTAB && window.WT_MAKTAB.subjects) || [];
+        for (var i = 0; i < subs.length; i++) {
+          if (subs[i].id === (args && args.subject)) sname = subs[i].name;
+        }
+      } catch (e) {}
+      trackEvent('subject_open', { work: 'Maktab Uz · ' + (sname || '') });
+    }
+  }
+
+  function activate(name, args) {
+    if (!views[name]) name = 'hub';
     state.view = name;
+    state.args = args || {};
     Object.keys(views).forEach(function (k) {
       if (views[k]) views[k].classList.toggle('active', k === name);
     });
-    var hideNav = (name === 'detail' || name === 'reader' || name === 'bookDetail' || name === 'bookReader');
-    var nav = document.getElementById('bottomNav');
-    if (nav) nav.classList.toggle('hidden', hideNav);
-    var navBtns = document.querySelectorAll('.nav-btn');
-    for (var i = 0; i < navBtns.length; i++) {
-      navBtns[i].classList.toggle('active', navBtns[i].getAttribute('data-nav') === name);
+
+    var legacy = (name === 'detail' || name === 'bookDetail' || name === 'bookReader' || name === 'reader');
+    document.body.classList.toggle('legacy-dark', legacy);
+
+    if (name === 'webtoon') {
+      renderWebtoon();
+    } else if (name === 'maktab') {
+      if (window.WTMaktab) window.WTMaktab.renderSubjects();
+    } else if (name === 'subject') {
+      if (window.WTMaktab) window.WTMaktab.renderSubject(state.args.subject || 'matematika');
+    } else if (name === 'math') {
+      if (window.WTMaktab) window.WTMaktab.openMath(state.args.ep);
+    } else if (name === 'catalog') {
+      renderCatalog(state.args.filter || 'kind-kitob', state.args.title || '');
+    } else if (name === 'search') {
+      var inp = document.getElementById('searchInput');
+      if (inp) inp.value = '';
+      renderSearch('');
+      if (inp) { try { inp.focus(); } catch (e) {} }
+    } else if (name === 'saved') {
+      renderSaved();
     }
-    if (name === 'saved') renderSaved();
-    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    try { window.scrollTo(0, 0); } catch (e) {}
     updateProgress();
     syncTgBack();
+    trackView(name, state.args);
+  }
+
+  function navigate(name, args) {
+    if (!views[name]) name = 'hub';
+    if (name !== state.view) historyStack.push({ view: state.view, args: state.args });
+    activate(name, args || {});
   }
 
   function handleBack() {
-    var prev = viewHistory.pop();
-    if (!prev || prev === state.view) prev = FALLBACK_BACK[state.view] || 'home';
-    showView(prev);
+    var prev = historyStack.pop();
+    if (!prev || prev.view === state.view) prev = fallbackPrev();
+    activate(prev.view, prev.args);
+  }
+
+  /* ---------- "Tez kunda" oynasi ---------- */
+  function showSoon(title, text) {
+    var modal = document.getElementById('soonModal');
+    if (!modal) return;
+    var t = document.getElementById('soonTitle');
+    var p = document.getElementById('soonText');
+    if (t) t.textContent = title || 'Tez kunda';
+    if (p) p.textContent = text || 'Tez kunda qo\'shiladi — @Xushnudbeki ga taklif yuborishingiz mumkin.';
+    modal.hidden = false;
+  }
+
+  function hideSoon() {
+    var modal = document.getElementById('soonModal');
+    if (modal) modal.hidden = true;
   }
 
   /* ---------- Progress bar (hikoya o'quvchisi) ---------- */
@@ -147,91 +256,132 @@
   window.addEventListener('scroll', updateProgress, { passive: true });
 
   /* ============================================================
-     BOSH SAHIFA
+     2-EKRAN: WEBTOON UZ ICHI
      ============================================================ */
-  function renderHome() {
-    /* Hero (featured) */
-    var heroWork = null;
-    for (var i = 0; i < WORKS.length; i++) {
-      if (WORKS[i].featured) { heroWork = WORKS[i]; break; }
-    }
-    var heroEl = document.getElementById('openFeatured');
-    if (heroEl && heroWork) {
-      var f = heroWork.featured;
-      heroEl.setAttribute('data-open-work', heroWork.id);
-      heroEl.innerHTML = '<img src="' + f.img + '" alt="' + esc(f.title) + '">'
-        + '<div class="hero-shade">'
-        + '<span class="hero-tag">' + esc(f.tag) + '</span>'
-        + '<div class="hero-title">' + esc(f.title) + '</div>'
-        + '<div class="hero-sub">' + esc(f.sub) + '</div>'
-        + '</div>';
-    }
-
-    /* Asarlar grid */
-    var grid = document.getElementById('storyGrid');
-    var filter = state.homeFilter;
+  function renderWebtoon() {
+    var strip = document.getElementById('webtoonCoverStrip');
+    if (!strip) return;
     var html = '';
-    for (var j = 0; j < WORKS.length; j++) {
-      var w = WORKS[j];
-      var cats = (w.filters || []).join(' ');
-      if (filter !== 'all' && cats.indexOf(filter) === -1) continue;
-      if (w.soon) {
-        html += '<div class="story-card soon" data-cat="' + esc(cats) + '">'
-          + '<div class="story-thumb-placeholder">' + (w.emoji || '✨') + '</div>'
-          + '<div class="story-body">'
-          + '<div class="story-genre">' + esc(w.genre) + '</div>'
-          + '<div class="story-name">' + esc(w.title) + '</div>'
-          + '<div class="story-meta">' + esc(w.meta) + '</div>'
-          + '</div></div>';
-      } else {
-        html += '<div class="story-card" data-open-work="' + esc(w.id) + '" data-cat="' + esc(cats) + '">'
-          + '<img class="story-thumb" src="' + w.thumb + '" alt="' + esc(w.title) + '" loading="lazy">'
-          + '<div class="story-body">'
-          + '<div class="story-genre"' + (w.genreColor ? ' style="color:' + esc(w.genreColor) + '"' : '') + '>' + esc(w.genre) + '</div>'
-          + '<div class="story-name">' + esc(w.title) + '</div>'
-          + '<div class="story-meta">' + esc(w.meta) + '</div>'
-          + '</div></div>';
-      }
+    for (var i = 0; i < WORKS.length; i++) {
+      var w = WORKS[i];
+      if (w.soon) continue;
+      html += '<button class="hub-cover-thumb" data-open-work="' + esc(w.id) + '" type="button" aria-label="' + esc(w.title) + '">'
+        + '<img src="' + esc(w.thumb || w.cover) + '" alt="' + esc(w.title) + '" loading="lazy">'
+        + '</button>';
     }
-    grid.innerHTML = html;
-
-    /* Filtr chiplari */
-    var chips = document.querySelectorAll('#homeChips .chip');
-    for (var k = 0; k < chips.length; k++) {
-      chips[k].classList.toggle('active', chips[k].getAttribute('data-filter') === filter);
-    }
+    strip.innerHTML = html;
   }
 
   /* ============================================================
-     BO'LIMLAR
+     KATALOG / QIDIRUV
      ============================================================ */
-  function renderSections() {
-    var list = document.getElementById('sectionList');
-    if (!list) return;
-    var html = '';
-    for (var i = 0; i < SECTIONS.length; i++) {
-      var s = SECTIONS[i];
-      if (s.soon) {
-        html += '<div class="sec-card" style="opacity:0.7;cursor:default">'
-          + '<div class="sec-emoji">' + s.emoji + '</div>'
-          + '<div><div class="sec-card-title">' + esc(s.title) + '</div>'
-          + '<div class="sec-card-sub">' + esc(s.sub) + '</div></div>'
-          + '<div class="sec-card-count" style="color:var(--muted)">Tez kunda</div></div>';
-      } else {
-        var count = 0;
-        for (var j = 0; j < WORKS.length; j++) {
-          var w = WORKS[j];
-          if (w.soon) continue;
-          if ((w.filters || []).indexOf(s.filter) !== -1) count++;
-        }
-        html += '<button class="sec-card" data-section="' + esc(s.filter) + '" type="button">'
-          + '<div class="sec-emoji">' + s.emoji + '</div>'
-          + '<div><div class="sec-card-title">' + esc(s.title) + '</div>'
-          + '<div class="sec-card-sub">' + esc(s.sub) + '</div></div>'
-          + '<div class="sec-card-count">' + count + ' ta</div></button>';
+  function worksByFilter(filter) {
+    var out = [];
+    for (var i = 0; i < WORKS.length; i++) {
+      var w = WORKS[i];
+      if (w.soon) continue;
+      if (filter === 'kind-kitob') {
+        if (w.kind === 'kitob') out.push(w);
+      } else if (filter === 'kind-hikoya') {
+        if (w.kind === 'hikoya') out.push(w);
+      } else if ((w.filters || []).indexOf(filter) !== -1) {
+        out.push(w);
       }
     }
-    list.innerHTML = html;
+    return out;
+  }
+
+  function workCardsHtml(list) {
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var w = list[i];
+      var gcol = w.genreColor ? ' style="color:' + esc(w.genreColor) + '"' : '';
+      html += '<button class="hub-work" data-open-work="' + esc(w.id) + '" type="button">'
+        + '<span class="hub-work-cover"><img src="' + esc(w.thumb || w.cover) + '" alt="' + esc(w.title) + '" loading="lazy"></span>'
+        + '<span class="hub-work-genre"' + gcol + '>' + esc(w.genre || '') + '</span>'
+        + '<span class="hub-work-title">' + esc(w.title) + '</span>'
+        + '<span class="hub-work-meta">' + esc(w.meta || '') + '</span>'
+        + '</button>';
+    }
+    return html;
+  }
+
+  function renderCatalog(filter, title) {
+    var list = worksByFilter(filter);
+    var titleEl = document.getElementById('catalogTitle');
+    var subEl = document.getElementById('catalogSub');
+    var metaEl = document.getElementById('catalogMeta');
+    var grid = document.getElementById('catalogGrid');
+    if (titleEl) titleEl.textContent = title || 'Katalog';
+    if (subEl) subEl.textContent = list.length + ' ta asar';
+    if (metaEl) metaEl.textContent = list.length + ' ta asar topildi';
+    if (grid) grid.innerHTML = workCardsHtml(list);
+  }
+
+  function renderSearch(q) {
+    var query = String(q || '').trim().toLowerCase();
+    var grid = document.getElementById('searchGrid');
+    var meta = document.getElementById('searchMeta');
+    var empty = document.getElementById('searchEmpty');
+    var list = [];
+    for (var i = 0; i < WORKS.length; i++) {
+      var w = WORKS[i];
+      if (w.soon) continue;
+      if (!query) { list.push(w); continue; }
+      var hay = [w.title, w.genre, w.desc, w.meta, (w.tags || []).join(' ')].join(' ').toLowerCase();
+      if (hay.indexOf(query) !== -1) list.push(w);
+    }
+    if (grid) grid.innerHTML = workCardsHtml(list);
+    if (meta) meta.textContent = query ? (list.length ? list.length + ' ta natija topildi' : '') : 'Barcha asarlar · ' + list.length + ' ta';
+    if (empty) empty.hidden = !(query && !list.length);
+  }
+
+  /* ============================================================
+     SAQLANGAN (LAYKLAR)
+     ============================================================ */
+  function renderSaved() {
+    var box = document.getElementById('savedContainer');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < WORKS.length; i++) {
+      var w = WORKS[i];
+      if (w.soon) continue;
+      var eps = episodesOf(w);
+      var liked = [];
+      for (var j = 0; j < eps.length; j++) {
+        if (WTStore.isLiked(likeKey(w, eps[j].num))) liked.push(eps[j]);
+      }
+      if (!liked.length) continue;
+
+      html += '<div class="hub-saved-group">'
+        + '<div class="hub-saved-head">'
+        + '<span class="hub-saved-thumb"><img src="' + esc(w.thumb || w.cover) + '" alt="" loading="lazy"></span>'
+        + '<span><b>' + esc(w.title) + '</b><small>' + (w.kind === 'kitob' ? '📚 Kitob' : '📖 Hikoya') + '</small></span>'
+        + '</div><div class="hub-saved-list">';
+      for (var k = 0; k < liked.length; k++) {
+        var ep = liked[k];
+        html += '<button class="hub-saved-row" data-saved-work="' + esc(w.id) + '" data-saved-num="' + ep.num + '" type="button">'
+          + '<span class="hub-saved-thumb"><img src="' + esc(ep.rowThumb || w.cover) + '" alt="" loading="lazy"></span>'
+          + '<span class="hub-saved-text">'
+          + '<span class="hub-saved-num">' + esc(w.title) + ' · ' + ep.num + '-QISM</span>'
+          + '<span class="hub-saved-title">' + (ep.rowTitle || ep.heading || '') + '</span>'
+          + '<span class="hub-saved-sub">♥ Saqlangan</span>'
+          + '</span>'
+          + '<span class="hub-saved-like">♥ 1</span>'
+          + '</button>';
+      }
+      html += '</div></div>';
+    }
+
+    if (window.WTMaktab && typeof window.WTMaktab.savedHtml === 'function') {
+      html += window.WTMaktab.savedHtml();
+    }
+
+    if (!html) {
+      box.innerHTML = '<div class="hub-empty"><span class="e-ico">❤️</span>Hali yoqqan qismlar yo\'q.<br>O\'qish paytida <b>♡ Yoqdi</b> tugmasini bossangiz, shu yerda saqlanadi!</div>';
+      return;
+    }
+    box.innerHTML = html;
   }
 
   /* ============================================================
@@ -252,7 +402,7 @@
       + '</button>';
   }
 
-  /* HIKOYA DETALI (OXIRGI BEKAT kabi scroll-webtoonlar) */
+  /* HIKOYA DETALI (scroll-webtoonlar) */
   function renderDetail(work) {
     var barTitle = document.getElementById('detailBarTitle');
     if (barTitle) barTitle.textContent = (work.detail && work.detail.barTitle) || 'Qismlar';
@@ -275,7 +425,7 @@
     document.getElementById('detailEpList').innerHTML = listHtml;
   }
 
-  /* KITOB DETALI (SAVDOGARLAR USTOZI, MILLION DOLLARLIK XATOLAR) */
+  /* KITOB DETALI */
   function renderBookDetail(work) {
     var section = document.getElementById('viewBookDetail');
     section.setAttribute('data-theme', work.theme || 'gold');
@@ -303,7 +453,7 @@
   }
 
   /* ============================================================
-     O'QUVCHI: HIKOYA (OXIRGI BEKAT — scroll webtoon)
+     O'QUVCHI: HIKOYA (scroll webtoon)
      ============================================================ */
   function renderEpisodeReader(work, num) {
     var eps = episodesOf(work);
@@ -475,100 +625,53 @@
   }
 
   /* ============================================================
-     NAVIGATSIYA
+     ASAR / QISM OCHISH
      ============================================================ */
   function openWork(workId) {
     var w = workById(workId);
     if (!w || w.soon) return;
     state.workId = workId;
-    if (state.view === 'saved') viewHistory = ['saved'];
-    else if (state.view === 'sections') viewHistory = ['sections'];
-    else viewHistory = [];
-
     if (w.reader === 'episode') {
       renderDetail(w);
-      showView('detail');
+      navigate('detail', { workId: workId });
     } else {
       renderBookDetail(w);
-      showView('bookDetail');
+      navigate('bookDetail', { workId: workId });
     }
   }
 
-  /* Har qanday qismni ochish: hikoya -> reader, kitob -> bookReader */
-  function openEp(workId, num, keepHistory) {
+  function openEp(workId, num) {
     var w = workById(workId);
     if (!w || w.soon) return;
     var target = w.reader === 'episode' ? 'reader' : 'bookReader';
     state.workId = w.id;
-    if (!keepHistory && state.view !== target) viewHistory.push(state.view);
-
-    if (target === 'reader') {
-      renderEpisodeReader(w, num);
-      showView('reader');
-    } else {
-      renderBookReader(w, num);
-      showView('bookReader');
+    state.epNum = num;
+    if (target === 'reader') renderEpisodeReader(w, num);
+    else renderBookReader(w, num);
+    if (state.view === target) {
+      try { window.scrollTo(0, 0); } catch (e) {}
+      updateProgress();
+      return;
     }
+    navigate(target, { workId: w.id, ep: num });
   }
 
   function openFromSaved(workId, num) {
     var w = workById(workId);
-    if (!w) return;
+    if (!w || w.soon) return;
     state.workId = w.id;
+    state.epNum = num;
+    var detailView = w.reader === 'episode' ? 'detail' : 'bookDetail';
     if (w.reader === 'episode') {
       renderDetail(w);
-      viewHistory = ['saved', 'detail'];
       renderEpisodeReader(w, num);
-      showView('reader');
     } else {
       renderBookDetail(w);
-      viewHistory = ['saved', 'bookDetail'];
       renderBookReader(w, num);
-      showView('bookReader');
     }
-  }
-
-  /* ============================================================
-     SAQLANGAN (barcha asarlar bo'yicha)
-     ============================================================ */
-  function renderSaved() {
-    var box = document.getElementById('savedContainer');
-    if (!box) return;
-    var html = '';
-    for (var i = 0; i < WORKS.length; i++) {
-      var w = WORKS[i];
-      if (w.soon) continue;
-      var eps = episodesOf(w);
-      var liked = [];
-      for (var j = 0; j < eps.length; j++) {
-        if (WTStore.isLiked(likeKey(w, eps[j].num))) liked.push(eps[j]);
-      }
-      if (!liked.length) continue;
-
-      html += '<div class="saved-group">'
-        + '<div class="saved-group-head">' + esc(w.title) + '</div>'
-        + '<div class="saved-list">';
-      for (var k = 0; k < liked.length; k++) {
-        var ep = liked[k];
-        html += '<button class="ep-row" data-saved-work="' + esc(w.id) + '" data-saved-num="' + ep.num + '" type="button">'
-          + '<img src="' + ep.rowThumb + '" alt="" loading="lazy">'
-          + '<div class="ep-row-text">'
-          + '<div class="ep-row-num"' + (w.accent ? ' style="color:' + esc(w.accent) + '"' : '') + '>'
-          + esc(w.title) + ' · ' + ep.num + '-QISM</div>'
-          + '<div class="ep-row-title">' + (ep.rowTitle || ep.heading || '') + '</div>'
-          + '<div class="ep-row-sub">Saqlangan</div>'
-          + '</div>'
-          + '<div class="ep-row-like liked">♥ 1</div>'
-          + '</button>';
-      }
-      html += '</div></div>';
-    }
-
-    if (!html) {
-      box.innerHTML = '<div class="empty"><div class="e-icon">🔖</div><p>Hali yoqgan qismlar yo&#39;q.<br>O&#39;qish paytida <strong>♡ Yoqdi</strong> tugmasini bossangiz, shu yerda saqlanadi!</p></div>';
-      return;
-    }
-    box.innerHTML = html;
+    historyStack.push({ view: 'saved', args: {} });
+    historyStack.push({ view: detailView, args: { workId: w.id } });
+    activate(w.reader === 'episode' ? 'reader' : 'bookReader', { workId: w.id, ep: num });
   }
 
   /* ============================================================
@@ -603,7 +706,21 @@
     if (!t || typeof t.closest !== 'function') return;
     var el;
 
-    /* Layk tugmasi */
+    /* Kun/tun rejimi */
+    el = t.closest('[data-theme-toggle]');
+    if (el) { toggleTheme(); return; }
+
+    /* "Tez kunda" oynasi */
+    el = t.closest('[data-soon-close]');
+    if (el) { hideSoon(); return; }
+
+    el = t.closest('[data-soon]');
+    if (el) {
+      showSoon(el.getAttribute('data-soon'), el.getAttribute('data-soon-text'));
+      return;
+    }
+
+    /* Layk tugmasi (asar qismi) */
     el = t.closest('[data-like-work]');
     if (el) {
       var lw = workById(el.getAttribute('data-like-work'));
@@ -629,7 +746,7 @@
       return;
     }
 
-    /* Asar kartasi / hero */
+    /* Asar kartasi / muqova */
     el = t.closest('[data-open-work]');
     if (el) {
       openWork(el.getAttribute('data-open-work'));
@@ -650,49 +767,70 @@
       return;
     }
 
-    /* Saqlangan bo'limidagi qator */
+    /* Saqlangan: asar qismi */
     el = t.closest('[data-saved-work]');
     if (el) {
       openFromSaved(el.getAttribute('data-saved-work'), parseInt(el.getAttribute('data-saved-num'), 10));
       return;
     }
 
-    /* Pastki navigatsiya */
-    el = t.closest('[data-nav]');
+    /* Saqlangan: 1-sinf Matematika qismi */
+    el = t.closest('[data-saved-math]');
     if (el) {
-      var nav = el.getAttribute('data-nav');
-      viewHistory = [];
-      if (nav === 'home' && state.homeFilter !== 'all') {
-        state.homeFilter = 'all';
-        renderHome();
+      navigate('math', { ep: parseInt(el.getAttribute('data-saved-math'), 10) });
+      return;
+    }
+
+    /* Ekranlar orasida o'tish */
+    el = t.closest('[data-goto]');
+    if (el) {
+      navigate(el.getAttribute('data-goto'), {});
+      return;
+    }
+
+    /* Katalog (Kitoblar / Hikoyalar / janr) */
+    el = t.closest('[data-open-catalog]');
+    if (el) {
+      navigate('catalog', {
+        filter: el.getAttribute('data-open-catalog') || 'kind-kitob',
+        title: el.getAttribute('data-catalog-title') || 'Katalog'
+      });
+      return;
+    }
+
+    /* 1-sinf Matematika o'quvchisi */
+    el = t.closest('[data-open-math]');
+    if (el) {
+      navigate('math', { ep: 1 });
+      return;
+    }
+
+    /* Fan plitasi (3-ekran) */
+    el = t.closest('[data-subject]');
+    if (el) {
+      navigate('subject', { subject: el.getAttribute('data-subject') || 'matematika' });
+      return;
+    }
+
+    /* Sinf tugmasi (4-ekran) */
+    el = t.closest('[data-grade]');
+    if (el) {
+      if (el.getAttribute('data-grade-ready') === '1') {
+        navigate('math', { ep: 1 });
+      } else {
+        var subjId = el.getAttribute('data-grade-subject') || '';
+        var grade = el.getAttribute('data-grade') || '';
+        var sname = '';
+        try {
+          var subs = (window.WT_MAKTAB && window.WT_MAKTAB.subjects) || [];
+          for (var si = 0; si < subs.length; si++) {
+            if (subs[si].id === subjId) sname = subs[si].name;
+          }
+        } catch (e2) {}
+        if (!sname) sname = el.getAttribute('data-grade-name') || '';
+        showSoon('⏳ ' + sname + ' · ' + grade + '-sinf',
+          grade + '-sinf ' + sname + ' tez kunda qo\'shiladi — @Xushnudbeki ga taklif yuborishingiz mumkin.');
       }
-      showView(nav);
-      return;
-    }
-
-    /* Bosh sahifadagi filtr chiplari */
-    el = t.closest('#homeChips .chip');
-    if (el) {
-      state.homeFilter = el.getAttribute('data-filter') || 'all';
-      renderHome();
-      return;
-    }
-
-    /* Bo'limlar kartasi -> Bosh sahifani filtrlab ochadi */
-    el = t.closest('[data-section]');
-    if (el) {
-      state.homeFilter = el.getAttribute('data-section') || 'all';
-      viewHistory = [];
-      renderHome();
-      showView('home');
-      return;
-    }
-
-    /* Ko'rinishga o'tish tugmasi (Bo'limlar →) */
-    el = t.closest('[data-goto-view]');
-    if (el) {
-      viewHistory = [];
-      showView(el.getAttribute('data-goto-view'));
       return;
     }
 
@@ -708,14 +846,19 @@
     if (el) {
       var act = el.getAttribute('data-action');
       if (act === 'home') {
-        viewHistory = [];
-        state.homeFilter = 'all';
-        renderHome();
-        showView('home');
+        historyStack = [];
+        activate('hub', {});
       } else if (act === 'saved') {
-        viewHistory = [];
-        showView('saved');
+        navigate('saved', {});
       }
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc')) {
+      var m = document.getElementById('soonModal');
+      if (m && !m.hidden) hideSoon();
     }
   });
 
@@ -724,14 +867,17 @@
      ============================================================ */
   function refreshAll() {
     refreshLikeUI();
+    if (window.WTMaktab && typeof window.WTMaktab.refreshLikes === 'function') {
+      window.WTMaktab.refreshLikes();
+    }
     if (state.view === 'saved') renderSaved();
   }
 
   function init() {
-    renderHome();
-    renderSections();
+    applyTheme(getTheme());
+    renderWebtoon();
     refreshLikeUI();
-    showView('home');
+    activate('hub', {});
 
     WTStore.onChange(function () { refreshAll(); });
 
@@ -746,6 +892,11 @@
         window.WUZAnalytics.init();
       }
     } catch (e) {}
+
+    var inp = document.getElementById('searchInput');
+    if (inp) {
+      inp.addEventListener('input', function () { renderSearch(inp.value); });
+    }
   }
 
   if (document.readyState === 'loading') {
