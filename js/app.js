@@ -3,6 +3,7 @@
  * Ekranlar:
  *  - 1-ekran  viewHub      — Asosiy Hub (Webtoon Uz + Maktab Uz + aloqa)
  *  - 2-ekran  viewWebtoon  — Webtoon Uz ichi (Kitoblar, Hikoyalar, janrlar, Saqlangan, Qidiruv)
+ *  - 2b-ekran viewKitoblar — «Kitoblar» bo'limlari: 3 ta rangli karta (Moliya va biznes, Shaxsiy rivojlanish, Adabiyot va asarlar)
  *  - 3-ekran  viewMaktab   — Maktab Uz fanlari (js/maktab.js)
  *  - 4-ekran  viewSubject  — fan ichi: 1–11-sinflar (js/maktab.js)
  *  - 5-ekran  viewMath     — 1–4-sinf Matematika o'quvchisi (js/maktab.js)
@@ -127,6 +128,7 @@
   var VIEW_IDS = {
     hub: 'viewHub',
     webtoon: 'viewWebtoon',
+    kitoblar: 'viewKitoblar',
     maktab: 'viewMaktab',
     subject: 'viewSubject',
     math: 'viewMath',
@@ -153,6 +155,8 @@
     if (v === 'subject') return { view: 'maktab', args: {} };
     if (v === 'reader') return { view: 'detail', args: {} };
     if (v === 'bookReader') return { view: 'bookDetail', args: {} };
+    if (v === 'catalog' && state.args && state.args.group) return { view: 'kitoblar', args: {} };
+    if (v === 'kitoblar') return { view: 'webtoon', args: {} };
     if (v === 'detail' || v === 'bookDetail' || v === 'catalog' || v === 'search' || v === 'saved') return { view: 'webtoon', args: {} };
     return { view: 'hub', args: {} };
   }
@@ -172,6 +176,8 @@
   function trackView(name, args) {
     if (name === 'webtoon') {
       trackEvent('webtoon_open', { work: 'Webtoon Uz' });
+    } else if (name === 'kitoblar') {
+      trackEvent('webtoon_open', { work: 'Kitoblar' });
     } else if (name === 'maktab') {
       trackEvent('maktab_open', { work: 'Maktab Uz' });
     } else if (name === 'subject') {
@@ -199,6 +205,8 @@
 
     if (name === 'webtoon') {
       renderWebtoon();
+    } else if (name === 'kitoblar') {
+      renderKitobFolders();
     } else if (name === 'maktab') {
       if (window.WTMaktab) window.WTMaktab.renderSubjects();
     } else if (name === 'subject') {
@@ -209,7 +217,7 @@
         else window.WTMaktab.openMath(state.args.grade || 1, state.args.ep);
       }
     } else if (name === 'catalog') {
-      renderCatalog(state.args.filter || 'kind-kitob', state.args.title || '');
+      renderCatalog(state.args.filter || 'kind-kitob', state.args.title || '', state.args.group || '');
     } else if (name === 'search') {
       var inp = document.getElementById('searchInput');
       if (inp) inp.value = '';
@@ -316,15 +324,66 @@
     return html;
   }
 
-  function renderCatalog(filter, title) {
-    var list = worksByFilter(filter);
+  /* ============================================================
+     KITOBLAR — 3 TA BO'LIM KARTASI (js/data/kitob-bolimlari.js)
+     ============================================================ */
+  function bookGroups() {
+    return window.WT_BOOK_GROUPS || [];
+  }
+
+  function bookGroupById(id) {
+    var gs = bookGroups();
+    for (var i = 0; i < gs.length; i++) {
+      if (gs[i].id === id) return gs[i];
+    }
+    return null;
+  }
+
+  function groupWorks(group) {
+    var out = [];
+    var ids = group && group.ids ? group.ids : [];
+    for (var i = 0; i < ids.length; i++) {
+      var w = workById(ids[i]);
+      if (w && !w.soon && w.kind === 'kitob') out.push(w);
+    }
+    return out;
+  }
+
+  function renderKitobFolders() {
+    var box = document.getElementById('kitobFolders');
+    var gs = bookGroups();
+    var html = '';
+    var total = 0;
+    for (var i = 0; i < gs.length; i++) {
+      var g = gs[i];
+      var list = groupWorks(g);
+      total += list.length;
+      html += '<button class="kb-folder kb-folder--' + esc(g.id) + '" data-open-group="' + esc(g.id) + '" type="button" aria-label="' + esc(g.title + ' — ' + list.length + ' ta kitob') + '">'
+        + '<span class="kb-folder-icon" aria-hidden="true">' + esc(g.emoji) + '</span>'
+        + '<span class="kb-folder-info">'
+        + '<span class="kb-folder-title">' + esc(g.title) + '</span>'
+        + '<span class="kb-folder-sub"><b>' + list.length + ' ta kitob</b> · ' + esc(g.example) + '</span>'
+        + '</span>'
+        + '<span class="kb-folder-chev" aria-hidden="true">›</span>'
+        + '</button>';
+    }
+    if (box) box.innerHTML = html;
+    var sub = document.getElementById('kitobFoldersSub');
+    if (sub) sub.textContent = gs.length + ' ta bo\'lim · ' + total + ' ta kitob';
+  }
+
+  function renderCatalog(filter, title, groupId) {
+    var list;
+    var group = groupId ? bookGroupById(groupId) : null;
+    if (group) list = groupWorks(group);
+    else list = worksByFilter(filter);
     var titleEl = document.getElementById('catalogTitle');
     var subEl = document.getElementById('catalogSub');
     var metaEl = document.getElementById('catalogMeta');
     var grid = document.getElementById('catalogGrid');
-    if (titleEl) titleEl.textContent = title || 'Katalog';
-    if (subEl) subEl.textContent = list.length + ' ta asar';
-    if (metaEl) metaEl.textContent = list.length + ' ta asar topildi';
+    if (titleEl) titleEl.textContent = title || (group ? group.emoji + ' ' + group.title : 'Katalog');
+    if (subEl) subEl.textContent = list.length + (group ? ' ta kitob' : ' ta asar');
+    if (metaEl) metaEl.textContent = group ? 'Bu bo\'limda ' + list.length + ' ta kitob bor' : list.length + ' ta asar topildi';
     if (grid) grid.innerHTML = workCardsHtml(list);
   }
 
@@ -844,6 +903,21 @@
     el = t.closest('[data-goto]');
     if (el) {
       navigate(el.getAttribute('data-goto'), {});
+      return;
+    }
+
+    /* Kitoblar bo'limi kartasi (Moliya va biznes, Shaxsiy rivojlanish, Adabiyot va asarlar) */
+    el = t.closest('[data-open-group]');
+    if (el) {
+      var gid = el.getAttribute('data-open-group');
+      var grp = bookGroupById(gid);
+      if (grp) {
+        navigate('catalog', {
+          filter: 'bolim-' + gid,
+          title: grp.emoji + ' ' + grp.title,
+          group: gid
+        });
+      }
       return;
     }
 

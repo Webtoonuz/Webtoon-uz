@@ -109,7 +109,7 @@
 
       <h2 class="hub-section-title">Bo'limni tanlang</h2>
       <div class="hub-tiles">
-        <button class="hub-tile" data-open-catalog="kind-kitob" data-catalog-title="📚 Kitoblar" type="button" style="--tint:#fdecef;--c:#e4445e">
+        <button class="hub-tile" data-goto="kitoblar" type="button" style="--tint:#fdecef;--c:#e4445e">
           <span class="hub-tile-icon" aria-hidden="true">📚</span>
           <span class="hub-tile-name">Kitoblar</span>
           <span class="hub-tile-sub">8 ta</span>
@@ -156,6 +156,27 @@
         </button>
       </div>
       <div class="hub-foot">Barcha kitob va hikoyalar o'zbek tilida · Bepul</div>
+    </main>
+  </section>
+
+  <!-- ============================================================
+       KITOBLAR — 3 TA BO'LIM KARTASI (js/app.js to'ldiradi)
+       ============================================================ -->
+  <section class="view" id="viewKitoblar">
+    <header class="hub-header hub-header--pink">
+      <div class="hub-header-in">
+        <button class="hub-back" data-back type="button" aria-label="Orqaga">←</button>
+        <div class="hub-head-text">
+          <div class="hub-head-title">📚 Kitoblar</div>
+          <div class="hub-head-sub" id="kitobFoldersSub">3 ta bo'lim · 8 ta kitob</div>
+        </div>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Kun/tun rejimi"><span class="theme-knob">☀️</span></button>
+      </div>
+    </header>
+    <main class="hub-main">
+      <div class="kb-folders" id="kitobFolders"></div>
+      <div class="kb-note">Har bo'limga kirganda faqat o'sha bo'limning kitoblari ochiladi.</div>
+      <div class="hub-foot">Barcha kitoblar o'zbek tilida · Bepul</div>
     </main>
   </section>
 
@@ -230,7 +251,7 @@
   </section>
 
   <!-- ============================================================
-       KATALOG (Kitoblar / Hikoyalar / janrlar)
+       KATALOG (Kitoblar bo'limi kitoblari / Hikoyalar / janrlar)
        ============================================================ -->
   <section class="view" id="viewCatalog">
     <header class="hub-header hub-header--pink">
@@ -385,6 +406,7 @@
 <!-- Ma'lumot fayllari: yangi asar qo'shish uchun shu yerga yangi data faylini qo'shing -->
 <script src="js/data/works.js"></script>
 <script src="js/data/sections.js"></script>
+<script src="js/data/kitob-bolimlari.js"></script>
 <script src="js/data/oxirgi-bekat.js"></script>
 <script src="js/data/savdogarlar.js"></script>
 <script src="js/data/million-xatolar.js"></script>

@@ -25,7 +25,7 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 | **🇰🇷 Koreys tili 1A** | Maktab Uz · Koreys tili | 2 bo'lim × 10 sahifa (20 sahifa) | Tayyor A4 PDF |
 | BULUTLI KOMPAS | Fantastika | — | tez kunda |
 
-- **4 ekranli hub tuzilmasi:** `1-ekran` Asosiy Hub (Webtoon Uz + Maktab Uz) → `2-ekran` Webtoon Uz (Kitoblar, Hikoyalar, janrlar, Saqlangan, Qidiruv, ✨ Fantastika) → `3-ekran` Maktab Uz (11 fan; 🇷🇺 Rus tili, 🇰🇷 Koreys tili ham bor) → `4-ekran` fan ichi (Matematikada 1–11-sinf, 1–4-sinf tayyor; Koreys tilida 1A · 1–2-bo'lim) → `5-ekran` o'quvchi (Matematika: 1-, 2-, 3-, 4-sinf — har biri 10 qism / 100 varaq; Koreys tili 1A: 1-bo'lim «인사» va 2-bo'lim «교실과 방» — har biri 10 sahifa).
+- **4 ekranli hub tuzilmasi:** `1-ekran` Asosiy Hub (Webtoon Uz + Maktab Uz) → `2-ekran` Webtoon Uz (Kitoblar, Hikoyalar, janrlar, Saqlangan, Qidiruv, ✨ Fantastika) → `2b-ekran` **Kitoblar bo'limlari** (💰 Moliya va biznes · 🧠 Shaxsiy rivojlanish · 📖 Adabiyot va asarlar — har bir karta bosilganda faqat o'sha bo'lim kitoblari ochiladi) → `3-ekran` Maktab Uz (11 fan; 🇷🇺 Rus tili, 🇰🇷 Koreys tili ham bor) → `4-ekran` fan ichi (Matematikada 1–11-sinf, 1–4-sinf tayyor; Koreys tilida 1A · 1–2-bo'lim) → `5-ekran` o'quvchi (Matematika: 1-, 2-, 3-, 4-sinf — har biri 10 qism / 100 varaq; Koreys tili 1A: 1-bo'lim «인사» va 2-bo'lim «교실과 방» — har biri 10 sahifa).
 - **Kun/tun rejimi:** har bir ekran boshidagi `☀️/🌙` tugmasi (tanlov `localStorage`: `wmt_theme` da saqlanadi).
 - **Shikoyat va takliflar:** [@Xushnudbeki](https://t.me/Xushnudbeki).
 - **Saqlangan** — barcha asarlarning yoqtirilgan (`♥ Yoqdi`) qismlari bitta ro'yxatda.
@@ -51,6 +51,7 @@ js/data/maktab-4sinf-matematika.js — 4-sinf Matematika (10 qism, 100 varaq, ja
 js/data/maktab-koreys-1a.js — Koreys tili 1A: 1-bo'lim «인사», 2-bo'lim «교실과 방» (10 sahifadan, like kalitlari `koreys_1a_u1_liked`, `koreys_1a_u2_liked`)
 js/data/works.js      — asarlar katalogi (sarlavha, janr, muqova, filtrlar)
 js/data/sections.js   — Bo'limlar katalogi
+js/data/kitob-bolimlari.js — «Kitoblar» bo'limi: 3 ta rangli bo'lim kartasi (`WT_BOOK_GROUPS` — Moliya va biznes, Shaxsiy rivojlanish, Adabiyot va asarlar; har biri kitob `id` lari ro'yxati bilan)
 js/data/oxirgi-bekat.js    — OXIRGI BEKAT qismlari va sahnalari
 js/data/olcha-ostidagi-sir.js — OLCHA OSTIDAGI SIR (5 qism · 25 sahna, 1-mavsum)
 js/data/uyga-qaytish.js  — UYGA QAYTISH (5 qism · 25 sahna, 1-mavsum, Oila / Drama)
@@ -101,7 +102,7 @@ pdf/maktab/koreys-1a/          — 2 ta tayyor A4 PDF (koreys_1a_1_bolim.pdf, ko
    ```
    `reader` turi: `"episode"` (scroll webtoon, `body` HTML), `"book"` (kitob uslubi, `body` HTML)
    yoki `"panel"` (rasm + matn kartalari, `panels` massivi).
-3. `js/data/works.js` ga asar yozuvini qo'shing (`collection: "yangi-asar"`). Hikoya detalida «Qahramonlar» bloki kerak bo'lsa, asar yozuviga `characters` massivini qo'shing (`name`, `role`, `desc`, `ava`, `cls`).
+3. `js/data/works.js` ga asar yozuvini qo'shing (`collection: "yangi-asar"`). Hikoya detalida «Qahramonlar» bloki kerak bo'lsa, asar yozuviga `characters` massivini qo'shing (`name`, `role`, `desc`, `ava`, `cls`). Kitob bo'lsa, `js/data/kitob-bolimlari.js` dagi tegishli bo'limning `ids` ro'yxatiga kitob `id` sini qo'shing.
 4. `index.html` oxiridagi `<script>` ro'yxatiga yangi data faylini qo'shing.
 
 ## BotFather uchun havola
