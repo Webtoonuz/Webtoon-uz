@@ -655,6 +655,21 @@
     line-height: 1.48;
   }
   .mdx-lesson b { color: #fbbf24; }
+  /* Qism yakunidagi katta «Saboq» bloki (masalan, «7 KO'NIKMA») */
+  .mdx-saboq {
+    margin: 18px 12px 0;
+    padding: 16px 16px 15px;
+    border-radius: 16px;
+    background: rgba(245,158,11,0.10);
+    border: 1px solid rgba(245,158,11,0.34);
+    border-left: 4px solid #f59e0b;
+  }
+  .mdx-saboq-label { font-size: 14px; font-weight: 900; letter-spacing: 0.02em; color: #fbbf24; margin-bottom: 7px; }
+  .mdx-saboq-text { font-size: 14px; line-height: 1.6; color: #fef3c7; margin: 0 0 10px; }
+  .mdx-saboq-step {
+    font-size: 12.5px; line-height: 1.55; color: #fde68a;
+    background: rgba(0,0,0,0.22); border-radius: 10px; padding: 9px 11px;
+  }
   .mdx-ep .book-end { background: linear-gradient(160deg, #16213a, #0e1629); border-color: rgba(245,158,11,0.3); }
   .mdx-ep .book-end h2 { color: #fbbf24; }
   .mdx-ep .book-end p { color: #cbd5e1; }
@@ -854,6 +869,63 @@
   #viewBookReader[data-theme="ikki"] .mdx-ep .b-like { border-color: rgba(232,184,120,0.5); background: rgba(232,184,120,0.11); color: #fbe9cd; }
   #viewBookReader[data-theme="ikki"] .mdx-ep .b-like.liked { background: linear-gradient(135deg, #e8b878, #d08a44); color: #241a0c; border-color: transparent; }
   #viewBookReader[data-theme="ikki"] .mdx-ep .b-next { background: linear-gradient(135deg, #e8b878, #c98f4a); color: #241a0c; }
+
+  /* ============================================================
+     «7 KO'NIKMA» — yetti temasi (kitob #7): tilla + ko'k (shaxsiy o'sish) →
+     ============================================================ */
+  #viewBookDetail[data-theme="yetti"], #viewBookReader[data-theme="yetti"] { background: #0b1220; }
+  #viewBookDetail[data-theme="yetti"] .detail-hero { background: #0b1220; border-bottom-color: rgba(245,158,11,0.22); }
+  #viewBookDetail[data-theme="yetti"] .detail-hero img { background: #0b1220; }
+  #viewBookDetail[data-theme="yetti"] .detail-info { background: #111827; border-bottom-color: rgba(245,158,11,0.14); }
+  #viewBookDetail[data-theme="yetti"] .detail-desc { color: #cbd5e1; }
+  #viewBookDetail[data-theme="yetti"] .ep-row { background: #172033; border-color: rgba(245,158,11,0.16); }
+  #viewBookDetail[data-theme="yetti"] .ep-row:active { background: #1e293b; }
+  #viewBookDetail[data-theme="yetti"] .ep-row-num { color: #fbbf24; }
+  #viewBookDetail[data-theme="yetti"] .ep-row-title { color: #f8fafc; }
+  #viewBookDetail[data-theme="yetti"] .ep-row-sub { color: #9fb0c8; }
+  #viewBookDetail[data-theme="yetti"] .ep-list-title { color: #fbbf24; }
+  #viewBookDetail[data-theme="yetti"] .dtag { background: rgba(245,158,11,0.14); color: #fcd34d; }
+
+  #viewBookReader[data-theme="yetti"] .b-tab { border-color: rgba(245,158,11,0.3); background: rgba(255,255,255,0.05); color: #fde68a; }
+  #viewBookReader[data-theme="yetti"] .b-tab.active { background: #f59e0b; color: #0b1220; border-color: #fbbf24; }
+  #viewBookReader[data-theme="yetti"] .rb-back { border-color: rgba(245,158,11,0.4); color: #fde68a; }
+
+  #viewBookReader[data-theme="yetti"] .mdx-ep { background: #0b1220; color: #f1f5f9; }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-cover {
+    background: radial-gradient(circle at 50% 0%, rgba(245,158,11,0.22), transparent 68%);
+    border-bottom: 1px solid rgba(245,158,11,0.18);
+  }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-kicker { color: #fbbf24; }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-cover h1 { color: #ffffff; }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-cover .bsub { color: #fde68a; font-weight: 500; }
+  #viewBookReader[data-theme="yetti"] .mdx-panel {
+    background: #172033;
+    border-color: rgba(245,158,11,0.16);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+  #viewBookReader[data-theme="yetti"] .mdx-img-wrap { background: #0a101d; }
+  #viewBookReader[data-theme="yetti"] .mdx-num { background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #1c1400; }
+  #viewBookReader[data-theme="yetti"] .mdx-tag { background: rgba(11,18,32,0.86); color: #93c5fd; border-color: rgba(96,165,250,0.45); }
+  #viewBookReader[data-theme="yetti"] .mdx-head { color: #fef3c7; }
+  #viewBookReader[data-theme="yetti"] .mdx-text { color: #e2e8f0; }
+  #viewBookReader[data-theme="yetti"] .mdx-who { color: #fcd34d; }
+  #viewBookReader[data-theme="yetti"] .mdx-lesson { background: rgba(245,158,11,0.10); border-left-color: #f59e0b; color: #fef3c7; }
+  #viewBookReader[data-theme="yetti"] .mdx-lesson b { color: #fcd34d; }
+  #viewBookReader[data-theme="yetti"] .mdx-saboq { background: linear-gradient(150deg, rgba(245,158,11,0.14), rgba(96,165,250,0.08)); border-color: rgba(245,158,11,0.34); border-left-color: #f59e0b; }
+  #viewBookReader[data-theme="yetti"] .mdx-saboq-label { color: #fcd34d; }
+  #viewBookReader[data-theme="yetti"] .mdx-saboq-text { color: #fef3c7; }
+  #viewBookReader[data-theme="yetti"] .mdx-saboq-step { color: #bfdbfe; background: rgba(11,18,32,0.55); }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-end { background: linear-gradient(160deg, #172033, #111827); border-color: rgba(245,158,11,0.3); }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-end h2 { color: #fcd34d; }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-end p { color: #cbd5e1; }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-end .end-note {
+    text-align: left; font-size: 12.5px; line-height: 1.6; padding: 10px 12px;
+    border-radius: 10px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.22);
+  }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .book-end .end-note b { color: #fcd34d; }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .b-like { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.11); color: #fde68a; }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .b-like.liked { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1c1400; border-color: transparent; }
+  #viewBookReader[data-theme="yetti"] .mdx-ep .b-next { background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #1c1400; }
 
   /* ============================================================
      OLCHA OSTIDAGI SIR — romantika (pushti) uslubi

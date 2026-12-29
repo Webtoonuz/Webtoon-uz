@@ -565,8 +565,17 @@
         + '<div class="mdx-body">'
         + (p.head ? '<h3 class="mdx-head">' + p.head + '</h3>' : '')
         + '<p class="mdx-text">' + p.text + '</p>'
-        + '<div class="mdx-lesson"><b>' + esc(lessonLabel) + '</b> ' + p.lesson + '</div>'
+        + (p.lesson ? '<div class="mdx-lesson"><b>' + esc(lessonLabel) + '</b> ' + p.lesson + '</div>' : '')
         + '</div></article>';
+    }
+
+    var saboqHtml = '';
+    if (ep.saboq) {
+      saboqHtml = '<section class="mdx-saboq">'
+        + '<div class="mdx-saboq-label">' + esc(lessonLabel) + '</div>'
+        + '<p class="mdx-saboq-text">' + ep.saboq + '</p>'
+        + (ep.saboqStep ? '<div class="mdx-saboq-step">' + ep.saboqStep + '</div>' : '')
+        + '</section>';
     }
 
     var end = ep.end || {};
@@ -585,6 +594,7 @@
       + '<div class="bsub">' + ep.sub + '</div>'
       + '</header>'
       + '<div class="mdx-list">' + panelsHtml + '</div>'
+      + saboqHtml
       + '<section class="book-end">'
       + '<h2>' + (end.title || '') + '</h2>'
       + '<p>' + (end.text || '') + '</p>'
@@ -623,6 +633,9 @@
     } else if (work.theme === 'ikki') {
       bar.style.background = 'rgba(21,24,28,0.96)';
       bar.style.borderBottomColor = 'rgba(232,184,120,0.26)';
+    } else if (work.theme === 'yetti') {
+      bar.style.background = 'rgba(11,18,32,0.96)';
+      bar.style.borderBottomColor = 'rgba(245,158,11,0.25)';
     } else {
       bar.style.background = 'rgba(22,17,12,0.96)';
       bar.style.borderBottomColor = 'rgba(241,199,107,0.22)';

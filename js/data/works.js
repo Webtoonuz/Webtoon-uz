@@ -208,6 +208,35 @@ window.WT_WORKS = [
   "lessonLabel": "🕊️ Saboq:"
  },
  {
+  "id": "yetti-konikma",
+  "kind": "kitob",
+  "title": "7 KO'NIKMA",
+  "genre": "📚 Kitoblar · Shaxsiy o'sish",
+  "genreColor": "#fbbf24",
+  "meta": "7 qism · 35 sahna · 7 ko'nikma",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "Toshkentda yashovchi 26 yoshli Farrux qo'shnisi — donishmand oqsoqol Karim ota bilan suhbatlashgandan so'ng hayotiga yangicha qaray boshlaydi. Stiven Kovining «Muvaffaqiyatli insonlarning 7 ko'nikmasi» g'oyalari asosida 100% original o'zbekcha webtoon: 7 qism, 35 sahna, har bir qismda bitta hayotiy ko'nikma va bitta aniq saboq.",
+  "tags": [
+   "📚 Kitoblar",
+   "Shaxsiy o'sish",
+   "7 qism · 35 sahna"
+  ],
+  "accent": "#fbbf24",
+  "cover": "images/yetti-konikma/cover.jpg",
+  "thumb": "images/yetti-konikma/cover.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–7 · 35 sahna)"
+  },
+  "reader": "panel",
+  "theme": "yetti",
+  "collection": "yetti-konikma",
+  "lessonLabel": "🎯 Saboq:"
+ },
+ {
   "id": "olcha-ostidagi-sir",
   "kind": "hikoya",
   "title": "OLCHA OSTIDAGI SIR",
