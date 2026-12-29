@@ -89,6 +89,12 @@
         keys.push(kr.likePrefix + kr.episodes[q].num + (kr.likeSuffix || ''));
       }
     }
+    var kwb = window.WT_MAKTAB && window.WT_MAKTAB.koreys1aWb;
+    if (kwb && kwb.episodes) {
+      for (var wq = 0; wq < kwb.episodes.length; wq++) {
+        keys.push(kwb.likePrefix + kwb.episodes[wq].num + (kwb.likeSuffix || ''));
+      }
+    }
     return keys;
   }
 
@@ -213,7 +219,7 @@
       if (window.WTMaktab) window.WTMaktab.renderSubject(state.args.subject || 'matematika');
     } else if (name === 'math') {
       if (window.WTMaktab) {
-        if (state.args.koreys) window.WTMaktab.openKoreys(state.args.unit || 1, state.args.ep);
+        if (state.args.koreys) window.WTMaktab.openKoreys(state.args.unit || 1, state.args.ep, state.args.wb);
         else window.WTMaktab.openMath(state.args.grade || 1, state.args.ep);
       }
     } else if (name === 'catalog') {
@@ -885,17 +891,31 @@
       return;
     }
 
-    /* Saqlangan: Koreys tili 1A bo'limi */
+    /* Saqlangan: Koreys tili 1A Darslik bo'limi */
     el = t.closest('[data-saved-koreys]');
     if (el) {
       navigate('math', { koreys: 1, unit: parseInt(el.getAttribute('data-saved-koreys'), 10) || 1 });
       return;
     }
 
-    /* Koreys tili 1A bo'limi (4-ekran) */
+    /* Saqlangan: Koreys tili 1A Amaliy daftar bo'limi */
+    el = t.closest('[data-saved-koreys-wb]');
+    if (el) {
+      navigate('math', { koreys: 1, wb: 1, unit: parseInt(el.getAttribute('data-saved-koreys-wb'), 10) || 1 });
+      return;
+    }
+
+    /* Koreys tili 1A Darslik bo'limi (4-ekran) */
     el = t.closest('[data-koreys-unit]');
     if (el) {
       navigate('math', { koreys: 1, unit: parseInt(el.getAttribute('data-koreys-unit'), 10) || 1 });
+      return;
+    }
+
+    /* Koreys tili 1A Amaliy daftar bo'limi (4-ekran) */
+    el = t.closest('[data-koreys-wb-unit]');
+    if (el) {
+      navigate('math', { koreys: 1, wb: 1, unit: parseInt(el.getAttribute('data-koreys-wb-unit'), 10) || 1 });
       return;
     }
 

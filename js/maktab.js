@@ -2,9 +2,11 @@
  *
  * - 3-ekran: fanlar plitalari (window.WT_MAKTAB.subjects)
  * - 4-ekran: fan ichi — 1–4-sinf Matematika yoki Koreys tili 1A bo'limlari ro'yxati
- * - 5-ekran: o'quvchi — Matematika (1–4-sinf, har biri 10 qism) yoki Koreys tili 1A (1–2-bo'lim):
- *   tablar, 10 varaq (lazy), javob kalitlari (Matematika),
- *   layk (WTStore: CloudStorage + localStorage, maktab_{N}sinf_epM_liked / koreys_1a_uN_liked),
+ *   (Koreys tili 1A: har bo'limda 2 ta tugma — 📘 Darslik 10 sahifa va ✍️ Amaliy daftar 8 sahifa · 30 ball)
+ * - 5-ekran: o'quvchi — Matematika (1–4-sinf, har biri 10 qism), Koreys tili 1A Darslik (1–2-bo'lim)
+ *   yoki Koreys tili 1A Amaliy daftar (1–2-bo'lim, 8 sahifa):
+ *   tablar, varaqlar (lazy), javob kalitlari (Matematika),
+ *   layk (WTStore: CloudStorage + localStorage, maktab_{N}sinf_epM_liked / koreys_1a_uN_liked / koreys_1a_wbN_liked),
  *   pure-JS JPEG -> A4 PDF (/DCTDecode), to'liq ekran lightbox (swipe, 1x/2x zoom, klaviatura).
  */
 (function (global) {
@@ -15,6 +17,7 @@
   var MATH = D.math || { episodes: [] };
   var SUBJECTS = D.subjects || [];
   var KOREYS = (D.koreys1a && D.koreys1a.episodes && D.koreys1a.episodes.length) ? D.koreys1a : null;
+  var KOREYS_WB = (D.koreys1aWb && D.koreys1aWb.episodes && D.koreys1aWb.episodes.length) ? D.koreys1aWb : null;
 
   /* Sinf -> ma'lumot: 1-sinf WT_MAKTAB.math, 2..4-sinf WT_MAKTAB.mathByGrade[N] */
   var BY_GRADE = { 1: MATH };
@@ -38,10 +41,16 @@
 
   var state = { subject: 'matematika', book: 'math', grade: 1, ep: 1 };
 
-  /* Kitob — o'quvchi manbasi: Matematika sinfi (book='math') yoki Koreys tili 1A (book='koreys') */
+  /* Kitob — o'quvchi manbasi: Matematika sinfi (book='math'), Koreys tili 1A Darslik (book='koreys')
+     yoki Koreys tili 1A Amaliy daftar (book='koreys-wb') */
   function currentBook() {
+    if (state.book === 'koreys-wb' && KOREYS_WB) return KOREYS_WB;
     if (state.book === 'koreys' && KOREYS) return KOREYS;
     return mathFor(state.grade) || MATH;
+  }
+  function wbEpisode(num) {
+    if (!KOREYS_WB) return null;
+    return episodeIn(KOREYS_WB, num);
   }
   function episodeIn(book, n) {
     var eps = (book && book.episodes) || [];
@@ -162,16 +171,16 @@
     for (var i = 0; i < KOREYS.episodes.length; i++) {
       var e = KOREYS.episodes[i];
       var tag = e.num + "-bo'lim";
-      html += '<button class="hub-featured-cover" data-koreys-unit="' + e.num + '" type="button" aria-label="' + esc(tag + ' ' + e.label) + '">'
+      html += '<button class="hub-featured-cover" data-koreys-unit="' + e.num + '" type="button" aria-label="' + esc(tag + ' ' + e.label + ' — Darslik') + '">'
         + '<img src="' + esc(pageSrc(KOREYS, e, 1)) + '" alt="' + esc(tag + ' ' + e.label) + '" loading="lazy">'
-        + '<span class="hub-featured-cover-tag">' + esc(tag) + '</span>'
+        + '<span class="hub-featured-cover-tag">' + esc(tag + ' · Darslik') + '</span>'
         + '</button>';
     }
     html += '</div>'
       + '<div class="hub-featured-body">'
       + '<span class="hub-featured-tag">TAYYOR · PDF</span>'
-      + '<span class="hub-featured-title">Koreys tili 1A — 1–2-bo\'lim</span>'
-      + '<span class="hub-featured-meta">2 bo\'lim · 20 sahifa · tayyor A4 PDF</span>'
+      + '<span class="hub-featured-title">Koreys tili 1A — 1–2-bo\'lim · Darslik + Workbook</span>'
+      + '<span class="hub-featured-meta">2 bo\'lim · 📘 Darslik 10 sahifa + ✍️ Amaliy daftar 8 sahifa · 30 ball</span>'
       + '</div></div>';
     return html;
   }
@@ -180,7 +189,9 @@
     var html = '<div class="kr-units">';
     for (var i = 0; i < KOREYS.episodes.length; i++) {
       var e = KOREYS.episodes[i];
-      html += '<button class="kr-unit" data-koreys-unit="' + e.num + '" type="button" style="--c:' + esc(e.color) + '">'
+      var w = wbEpisode(e.num);
+      html += '<div class="kr-unit" style="--c:' + esc(e.color) + '">'
+        + '<div class="kr-unit-top">'
         + '<span class="kr-unit-cover"><img src="' + esc(pageSrc(KOREYS, e, 1)) + '" alt="" loading="lazy"></span>'
         + '<span class="kr-unit-body">'
         + '<span class="kr-unit-kicker">' + e.num + "-bo'lim</span>"
@@ -188,8 +199,19 @@
         + '<span class="kr-unit-sub">' + esc(e.sub) + '</span>'
         + '<span class="kr-unit-desc">' + esc(e.desc || '') + '</span>'
         + '</span>'
-        + '<span class="kr-unit-cta">Ochish ›</span>'
+        + '</div>'
+        + '<div class="kr-unit-actions">'
+        + '<button class="kr-unit-act kr-unit-act--book" data-koreys-unit="' + e.num + '" type="button" aria-label="' + esc(e.num + "-bo'lim Darslik — " + (e.pages || 10) + ' sahifa') + '">'
+        + '<span class="kr-unit-act-ico" aria-hidden="true">📘</span>'
+        + '<span class="kr-unit-act-txt"><b>Darslik</b><small>' + (e.pages || 10) + ' sahifa</small></span>'
         + '</button>';
+      if (w) {
+        html += '<button class="kr-unit-act kr-unit-act--wb" data-koreys-wb-unit="' + e.num + '" type="button" aria-label="' + esc(e.num + "-bo'lim Amaliy daftar — " + (w.pages || 8) + ' sahifa · 30 ball') + '">'
+          + '<span class="kr-unit-act-ico" aria-hidden="true">✍️</span>'
+          + '<span class="kr-unit-act-txt"><b>Amaliy daftar</b><small>' + (w.pages || 8) + ' sahifa · 30 ball</small></span>'
+          + '</button>';
+      }
+      html += '</div></div>';
     }
     html += '</div>';
     return html;
@@ -219,7 +241,7 @@
 
     if (isKoreys) {
       html += '<h2 class="hub-section-title">Koreys tili 1A bo\'limlari</h2>' + koreysUnitsHtml();
-      html += '<div class="hub-footnote">📥 Har bir bo\'limning 10 sahifasi bitta A4 PDF fayl qilib yuklab olinadi.</div>';
+      html += '<div class="hub-footnote">📥 Har bir bo\'lim alohida yuklab olinadi: 📘 Darslik (10 sahifa) yoki ✍️ Amaliy daftar (8 sahifa · 30 ball) — bitta A4 PDF.</div>';
     } else {
       html += '<h2 class="hub-section-title">Barcha sinflar (1–11)</h2><div class="hub-grades">';
       for (var g = 1; g <= 11; g++) {
@@ -375,15 +397,16 @@
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
-  function openKoreys(unit, ep) {
-    if (!KOREYS) return;
+  function openKoreys(unit, ep, wb) {
+    var book = (wb && KOREYS_WB) ? KOREYS_WB : KOREYS;
+    if (!book) return;
     var n = parseInt(unit, 10);
-    if (!episodeIn(KOREYS, n)) n = (KOREYS.episodes[0] || {}).num || 1;
+    if (!episodeIn(book, n)) n = (book.episodes[0] || {}).num || 1;
     var pn = parseInt(ep, 10);
-    if (episodeIn(KOREYS, pn)) n = pn;
-    state.book = 'koreys';
+    if (episodeIn(book, pn)) n = pn;
+    state.book = (book === KOREYS_WB) ? 'koreys-wb' : 'koreys';
     state.subject = 'koreys-tili';
-    setMathHeader(KOREYS);
+    setMathHeader(book);
     showEpisode(n);
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -434,15 +457,42 @@
         html += '<div class="hub-saved-group">'
           + '<div class="hub-saved-head">'
           + '<span class="hub-saved-thumb"><img src="' + esc(pageSrc(KOREYS, likedK[0], 1)) + '" alt="" loading="lazy"></span>'
-          + '<span><b>' + esc(KOREYS.title) + '</b><small>🇰🇷 Maktab Uz · Koreys tili</small></span>'
+          + '<span><b>' + esc(KOREYS.title) + '</b><small>🇰🇷 Maktab Uz · Koreys tili · 📘 Darslik</small></span>'
           + '</div><div class="hub-saved-list">';
         for (var kj = 0; kj < likedK.length; kj++) {
           var ek = likedK[kj];
           html += '<button class="hub-saved-row" data-saved-koreys="' + ek.num + '" type="button">'
             + '<span class="hub-saved-thumb"><img src="' + esc(pageSrc(KOREYS, ek, 1)) + '" alt="" loading="lazy"></span>'
             + '<span class="hub-saved-text">'
-            + '<span class="hub-saved-num">' + esc(KOREYS.title) + ' · ' + ek.num + "-BO'LIM</span>"
+            + '<span class="hub-saved-num">' + esc(KOREYS.title) + ' · 📘 Darslik · ' + ek.num + "-BO'LIM</span>"
             + '<span class="hub-saved-title">' + esc(ek.label) + '</span>'
+            + '<span class="hub-saved-sub">♥ Saqlangan</span>'
+            + '</span>'
+            + '<span class="hub-saved-like">♥ 1</span>'
+            + '</button>';
+        }
+        html += '</div></div>';
+      }
+    }
+
+    if (KOREYS_WB) {
+      var likedW = [];
+      for (var wi = 0; wi < KOREYS_WB.episodes.length; wi++) {
+        if (isLiked(KOREYS_WB, KOREYS_WB.episodes[wi].num)) likedW.push(KOREYS_WB.episodes[wi]);
+      }
+      if (likedW.length) {
+        html += '<div class="hub-saved-group">'
+          + '<div class="hub-saved-head">'
+          + '<span class="hub-saved-thumb"><img src="' + esc(pageSrc(KOREYS_WB, likedW[0], 1)) + '" alt="" loading="lazy"></span>'
+          + '<span><b>' + esc(KOREYS_WB.title) + '</b><small>✍️ Maktab Uz · Koreys tili · Workbook</small></span>'
+          + '</div><div class="hub-saved-list">';
+        for (var wj = 0; wj < likedW.length; wj++) {
+          var ew = likedW[wj];
+          html += '<button class="hub-saved-row" data-saved-koreys-wb="' + ew.num + '" type="button">'
+            + '<span class="hub-saved-thumb"><img src="' + esc(pageSrc(KOREYS_WB, ew, 1)) + '" alt="" loading="lazy"></span>'
+            + '<span class="hub-saved-text">'
+            + '<span class="hub-saved-num">' + esc(KOREYS_WB.title) + ' · ' + ew.num + "-BO'LIM</span>"
+            + '<span class="hub-saved-title">' + esc(ew.label) + '</span>'
             + '<span class="hub-saved-sub">♥ Saqlangan</span>'
             + '</span>'
             + '<span class="hub-saved-like">♥ 1</span>'

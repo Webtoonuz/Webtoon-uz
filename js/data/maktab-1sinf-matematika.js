@@ -67,9 +67,9 @@ window.WT_MAKTAB = {
    "emoji": "🇰🇷",
    "color": "#0ea5a4",
    "tint": "#e0f5f4",
-   "sub": "1A · 1–2-bo'lim tayyor",
+   "sub": "1–2-bo'lim · Darslik + Workbook",
    "ready": true,
-   "headSub": "Koreys tili 1A · 1–2-bo'lim tayyor"
+   "headSub": "Koreys tili 1A · 1–2-bo'lim · Darslik + Workbook"
   },
   {
    "id": "tarix",
