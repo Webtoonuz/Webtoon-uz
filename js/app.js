@@ -636,6 +636,9 @@
     } else if (work.theme === 'yetti') {
       bar.style.background = 'rgba(11,18,32,0.96)';
       bar.style.borderBottomColor = 'rgba(245,158,11,0.25)';
+    } else if (work.theme === 'mehrob') {
+      bar.style.background = 'rgba(16,23,37,0.96)';
+      bar.style.borderBottomColor = 'rgba(232,192,105,0.26)';
     } else {
       bar.style.background = 'rgba(22,17,12,0.96)';
       bar.style.borderBottomColor = 'rgba(241,199,107,0.22)';

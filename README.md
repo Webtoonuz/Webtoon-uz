@@ -20,6 +20,7 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 | **O'TKAN KUNLAR** | 📚 Kitoblar · Klassika | 6 qism | 30 sahna (har birida `💛 Saboq:` qutisi va dialog satrlari) |
 | **IKKI ESHIK ORASIDA** | 📚 Kitoblar · Badiiy sharh | 6 qism | 30 sahna (4 tasi keng kadr, har birida `🕊️ Saboq:` qutisi) |
 | **7 KO'NIKMA** | 📚 Kitoblar · Shaxsiy o'sish | 7 qism | 35 sahna (har qismda dialoglar, alohida `🎯 Saboq:` bloki; 7-qismda `📖 Kitobga chaqiruv`) |
+| **MEHROBDAN CHAYON** | 📚 Kitoblar · Klassika | 6 qism | 30 sahna (Abdulla Qodiriy, har sahnada `📖 Saboq:` qutisi va dialoglar; 6-qismda `📖 Kitobga chaqiruv`) |
 | **🧮 1–4-sinf Matematika** | Maktab Uz · Matematika | 4 sinf × 10 qism × 10 varaq (400 varaq) | Tayyor A4 PDF |
 | BULUTLI KOMPAS | Fantastika | — | tez kunda |
 
@@ -59,6 +60,7 @@ js/data/boy-ota.js        — BOY OTA, KAMBAG'AL OTA (6 qism · 30 sahna, `💰 
 js/data/otkan-kunlar.js   — O'TKAN KUNLAR (6 qism · 30 sahna, `💛 Saboq:` qutilari va dialoglar)
 js/data/ikki-eshik.js     — IKKI ESHIK ORASIDA (6 qism · 30 sahna, `🕊️ Saboq:` qutilari, 4 keng panel)
 js/data/yetti-konikma.js  — 7 KO'NIKMA (7 qism · 35 sahna, `🎯 Saboq:` bloki, dialoglar, 7-qismda kitobga chaqiruv)
+js/data/mehrobdan-chayon.js — MEHROBDAN CHAYON (6 qism · 30 sahna, Abdulla Qodiriy, `📖 Saboq:` qutilari, 48 dialog, 6-qismda kitobga chaqiruv)
 images/oxirgi-bekat/  — 51 rasm
 images/olcha-ostidagi-sir/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
 images/uyga-qaytish/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
@@ -70,6 +72,7 @@ images/boy-ota/       — 31 rasm (30 sahna + cover)
 images/otkan-kunlar/  — 31 rasm (30 sahna + cover)
 images/ikki-eshik/    — 31 rasm (30 sahna + cover; 4 tasi 960×540 keng kadr)
 images/yetti-konikma/ — 36 rasm (35 sahna + cover, 756×1344)
+images/mehrobdan-chayon/ — 31 rasm (30 sahna + cover, 756×1344)
 images/maktab/1sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760×1014, Webtoon Uz suv belgili)
 images/maktab/2sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760×1014, Webtoon Uz suv belgili)
 images/maktab/3sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760×1014, Webtoon Uz suv belgili)

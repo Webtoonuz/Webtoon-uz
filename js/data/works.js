@@ -237,6 +237,35 @@ window.WT_WORKS = [
   "lessonLabel": "🎯 Saboq:"
  },
  {
+  "id": "mehrobdan-chayon",
+  "kind": "kitob",
+  "title": "MEHROBDAN CHAYON",
+  "genre": "📚 Kitoblar · Klassika",
+  "genreColor": "#e8c069",
+  "meta": "6 qism · 30 sahna · Abdulla Qodiriy",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "Abdulla Qodiriyning o'lmas romani asosida 6 qismli badiiy webtoon: Qo'qonning naqshinkor hovlilaridan xon saroyi va ozodlik tongigacha davom etgan muhabbat, jasorat va kurash dostoni. Anvar va Ra'no — hasad, fitna va zulmga qarshi turgan muhabbat ramzi.",
+  "tags": [
+   "📚 Kitoblar",
+   "Klassika",
+   "6 qism · 30 sahna"
+  ],
+  "accent": "#e8c069",
+  "cover": "images/mehrobdan-chayon/cover.jpg",
+  "thumb": "images/mehrobdan-chayon/cover.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–6 · 30 sahna)"
+  },
+  "reader": "panel",
+  "theme": "mehrob",
+  "collection": "mehrobdan-chayon",
+  "lessonLabel": "📖 Saboq:"
+ },
+ {
   "id": "olcha-ostidagi-sir",
   "kind": "hikoya",
   "title": "OLCHA OSTIDAGI SIR",

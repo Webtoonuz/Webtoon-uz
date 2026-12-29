@@ -928,6 +928,64 @@
   #viewBookReader[data-theme="yetti"] .mdx-ep .b-next { background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #1c1400; }
 
   /* ============================================================
+     «MEHROBDAN CHAYON» — mehrob temasi (kitob #8): tilla + zumrad +
+     lojuvard (Qo'qon klassikasi) →
+     ============================================================ */
+  #viewBookDetail[data-theme="mehrob"], #viewBookReader[data-theme="mehrob"] { background: #101725; }
+  #viewBookDetail[data-theme="mehrob"] .detail-hero { background: #101725; border-bottom-color: rgba(232,192,105,0.24); }
+  #viewBookDetail[data-theme="mehrob"] .detail-hero img { background: #101725; }
+  #viewBookDetail[data-theme="mehrob"] .detail-info { background: #16202f; border-bottom-color: rgba(63,191,143,0.16); }
+  #viewBookDetail[data-theme="mehrob"] .detail-desc { color: #cbd5e1; }
+  #viewBookDetail[data-theme="mehrob"] .ep-row { background: #1b2839; border-color: rgba(232,192,105,0.16); }
+  #viewBookDetail[data-theme="mehrob"] .ep-row:active { background: #22334a; }
+  #viewBookDetail[data-theme="mehrob"] .ep-row-num { color: #e8c069; }
+  #viewBookDetail[data-theme="mehrob"] .ep-row-title { color: #f8fafc; }
+  #viewBookDetail[data-theme="mehrob"] .ep-row-sub { color: #9fb0c8; }
+  #viewBookDetail[data-theme="mehrob"] .ep-list-title { color: #e8c069; }
+  #viewBookDetail[data-theme="mehrob"] .dtag { background: rgba(63,191,143,0.16); color: #7fe0b8; }
+
+  #viewBookReader[data-theme="mehrob"] .b-tab { border-color: rgba(232,192,105,0.3); background: rgba(255,255,255,0.05); color: #ffe9b8; }
+  #viewBookReader[data-theme="mehrob"] .b-tab.active { background: #e8c069; color: #1d1407; border-color: #ffe9b8; }
+  #viewBookReader[data-theme="mehrob"] .rb-back { border-color: rgba(232,192,105,0.4); color: #ffe9b8; }
+
+  #viewBookReader[data-theme="mehrob"] .mdx-ep { background: #101725; color: #f1f5f9; }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-cover {
+    background: radial-gradient(circle at 50% 0%, rgba(232,192,105,0.22), transparent 68%);
+    border-bottom: 1px solid rgba(232,192,105,0.2);
+  }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-kicker { color: #e8c069; }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-cover h1 { color: #ffffff; }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-cover .bsub { color: #ffe9b8; font-weight: 500; }
+  #viewBookReader[data-theme="mehrob"] .mdx-panel {
+    background: #1b2839;
+    border-color: rgba(232,192,105,0.18);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+  #viewBookReader[data-theme="mehrob"] .mdx-img-wrap { background: #0d1320; }
+  #viewBookReader[data-theme="mehrob"] .mdx-num { background: linear-gradient(135deg, #f7d489, #e8c069); color: #1d1407; }
+  #viewBookReader[data-theme="mehrob"] .mdx-tag { background: rgba(16,23,37,0.86); color: #8fe6c1; border-color: rgba(63,191,143,0.5); }
+  #viewBookReader[data-theme="mehrob"] .mdx-head { color: #fff3d6; }
+  #viewBookReader[data-theme="mehrob"] .mdx-text { color: #e2e8f0; }
+  #viewBookReader[data-theme="mehrob"] .mdx-who { color: #f7d489; }
+  #viewBookReader[data-theme="mehrob"] .mdx-lesson { background: rgba(63,191,143,0.10); border-left-color: #3fbf8f; color: #d7f7e8; }
+  #viewBookReader[data-theme="mehrob"] .mdx-lesson b { color: #7fe0b8; }
+  #viewBookReader[data-theme="mehrob"] .mdx-saboq { background: linear-gradient(150deg, rgba(63,191,143,0.16), rgba(232,192,105,0.08)); border-color: rgba(63,191,143,0.34); border-left-color: #3fbf8f; }
+  #viewBookReader[data-theme="mehrob"] .mdx-saboq-label { color: #7fe0b8; }
+  #viewBookReader[data-theme="mehrob"] .mdx-saboq-text { color: #e6fff2; }
+  #viewBookReader[data-theme="mehrob"] .mdx-saboq-step { color: #ffe9b8; background: rgba(16,23,37,0.55); }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-end { background: linear-gradient(160deg, #1b2839, #16202f); border-color: rgba(232,192,105,0.3); }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-end h2 { color: #e8c069; }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-end p { color: #cbd5e1; }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-end .end-note {
+    text-align: left; font-size: 12.5px; line-height: 1.6; padding: 10px 12px;
+    border-radius: 10px; background: rgba(232,192,105,0.08); border: 1px solid rgba(232,192,105,0.22);
+  }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .book-end .end-note b { color: #f7d489; }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .b-like { border-color: rgba(232,192,105,0.5); background: rgba(232,192,105,0.11); color: #ffe9b8; }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .b-like.liked { background: linear-gradient(135deg, #3fbf8f, #2a9d75); color: #07130f; border-color: transparent; }
+  #viewBookReader[data-theme="mehrob"] .mdx-ep .b-next { background: linear-gradient(135deg, #f7d489, #e8c069); color: #1d1407; }
+
+  /* ============================================================
      OLCHA OSTIDAGI SIR — romantika (pushti) uslubi
      ============================================================ */
   .cover-head.romance-glow { background: radial-gradient(circle at 50% 0%, rgba(255,143,171,0.26), transparent 66%); }
