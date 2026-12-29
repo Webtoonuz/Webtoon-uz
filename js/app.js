@@ -82,6 +82,12 @@
         keys.push(mk.likePrefix + mk.episodes[k].num + (mk.likeSuffix || ''));
       }
     }
+    var kr = window.WT_MAKTAB && window.WT_MAKTAB.koreys1a;
+    if (kr && kr.episodes) {
+      for (var q = 0; q < kr.episodes.length; q++) {
+        keys.push(kr.likePrefix + kr.episodes[q].num + (kr.likeSuffix || ''));
+      }
+    }
     return keys;
   }
 
@@ -143,7 +149,7 @@
 
   function fallbackPrev() {
     var v = state.view;
-    if (v === 'math') return { view: 'subject', args: { subject: 'matematika' } };
+    if (v === 'math') return { view: 'subject', args: { subject: (state.args && state.args.koreys) ? 'koreys-tili' : 'matematika' } };
     if (v === 'subject') return { view: 'maktab', args: {} };
     if (v === 'reader') return { view: 'detail', args: {} };
     if (v === 'bookReader') return { view: 'bookDetail', args: {} };
@@ -198,7 +204,10 @@
     } else if (name === 'subject') {
       if (window.WTMaktab) window.WTMaktab.renderSubject(state.args.subject || 'matematika');
     } else if (name === 'math') {
-      if (window.WTMaktab) window.WTMaktab.openMath(state.args.grade || 1, state.args.ep);
+      if (window.WTMaktab) {
+        if (state.args.koreys) window.WTMaktab.openKoreys(state.args.unit || 1, state.args.ep);
+        else window.WTMaktab.openMath(state.args.grade || 1, state.args.ep);
+      }
     } else if (name === 'catalog') {
       renderCatalog(state.args.filter || 'kind-kitob', state.args.title || '');
     } else if (name === 'search') {
@@ -814,6 +823,20 @@
     el = t.closest('[data-saved-math]');
     if (el) {
       navigate('math', { grade: parseInt(el.getAttribute('data-saved-math-grade'), 10) || 1, ep: parseInt(el.getAttribute('data-saved-math'), 10) });
+      return;
+    }
+
+    /* Saqlangan: Koreys tili 1A bo'limi */
+    el = t.closest('[data-saved-koreys]');
+    if (el) {
+      navigate('math', { koreys: 1, unit: parseInt(el.getAttribute('data-saved-koreys'), 10) || 1 });
+      return;
+    }
+
+    /* Koreys tili 1A bo'limi (4-ekran) */
+    el = t.closest('[data-koreys-unit]');
+    if (el) {
+      navigate('math', { koreys: 1, unit: parseInt(el.getAttribute('data-koreys-unit'), 10) || 1 });
       return;
     }
 

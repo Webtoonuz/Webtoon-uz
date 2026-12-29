@@ -1,10 +1,10 @@
 /* Webtoon & Maktab — Maktab Uz moduli.
  *
  * - 3-ekran: fanlar plitalari (window.WT_MAKTAB.subjects)
- * - 4-ekran: fan ichi — 1–4-sinf Matematika featured karta + 1..11-sinf tugmalari
- * - 5-ekran: Matematika o'quvchisi (1-sinf, 2-sinf, 3-sinf, 4-sinf — har biri o'z 10 qismi bilan):
- *   1..10 qism tablari, 10 varaq (lazy), javob kalitlari,
- *   layk (WTStore: CloudStorage + localStorage, maktab_{N}sinf_epM_liked),
+ * - 4-ekran: fan ichi — 1–4-sinf Matematika yoki Koreys tili 1A bo'limlari ro'yxati
+ * - 5-ekran: o'quvchi — Matematika (1–4-sinf, har biri 10 qism) yoki Koreys tili 1A (1–2-bo'lim):
+ *   tablar, 10 varaq (lazy), javob kalitlari (Matematika),
+ *   layk (WTStore: CloudStorage + localStorage, maktab_{N}sinf_epM_liked / koreys_1a_uN_liked),
  *   pure-JS JPEG -> A4 PDF (/DCTDecode), to'liq ekran lightbox (swipe, 1x/2x zoom, klaviatura).
  */
 (function (global) {
@@ -14,6 +14,7 @@
   if (!D) return;
   var MATH = D.math || { episodes: [] };
   var SUBJECTS = D.subjects || [];
+  var KOREYS = (D.koreys1a && D.koreys1a.episodes && D.koreys1a.episodes.length) ? D.koreys1a : null;
 
   /* Sinf -> ma'lumot: 1-sinf WT_MAKTAB.math, 2..4-sinf WT_MAKTAB.mathByGrade[N] */
   var BY_GRADE = { 1: MATH };
@@ -35,7 +36,29 @@
     return out;
   }
 
-  var state = { subject: 'matematika', grade: 1, ep: 1 };
+  var state = { subject: 'matematika', book: 'math', grade: 1, ep: 1 };
+
+  /* Kitob — o'quvchi manbasi: Matematika sinfi (book='math') yoki Koreys tili 1A (book='koreys') */
+  function currentBook() {
+    if (state.book === 'koreys' && KOREYS) return KOREYS;
+    return mathFor(state.grade) || MATH;
+  }
+  function episodeIn(book, n) {
+    var eps = (book && book.episodes) || [];
+    for (var i = 0; i < eps.length; i++) {
+      if (eps[i].num === Number(n)) return eps[i];
+    }
+    return null;
+  }
+  function unitWord(book) { return (book && book.unitWord) || 'qism'; }
+  function pageWord(book) { return (book && book.pageWord) || 'varaq'; }
+  function pageSrc(book, e, p) {
+    if (e && e.dir) return e.dir + 'p' + p + '.jpg';
+    return book.base + 'ep' + e.num + '_p' + p + '.jpg';
+  }
+  function pdfNameOf(book, n) {
+    return (book.pdfPrefix || ((book.grade || 1) + 'sinf_matematika_')) + n + (book.pdfSuffix || '_qism.pdf');
+  }
 
   /* ---------- Yordamchilar ---------- */
   function esc(s) {
@@ -62,16 +85,6 @@
     return SUBJECTS[0];
   }
 
-  function episodeByNum(g, n) {
-    var m = mathFor(g);
-    if (!m) return null;
-    var eps = m.episodes || [];
-    for (var i = 0; i < eps.length; i++) {
-      if (eps[i].num === Number(n)) return eps[i];
-    }
-    return null;
-  }
-
   /* Fan ikonkasi: til fanlari uchun inline SVG bayroq (Windows'da ham bayroq bo'lib ko'rinadi), boshqalari — emoji */
   function subjectIconHtml(s) {
     var flag = '';
@@ -85,16 +98,16 @@
   }
 
   /* ---------- Layklar (WTStore orqali) ---------- */
-  function likeKey(g, n) {
-    var m = mathFor(g) || MATH;
-    return m.likePrefix + n + (m.likeSuffix || '');
+  function likeKey(book, n) {
+    var b = book || MATH;
+    return b.likePrefix + n + (b.likeSuffix || '');
   }
-  function isLiked(g, n) {
-    try { return !!(global.WTStore && global.WTStore.isLiked(likeKey(g, n))); } catch (e) { return false; }
+  function isLiked(book, n) {
+    try { return !!(global.WTStore && global.WTStore.isLiked(likeKey(book, n))); } catch (e) { return false; }
   }
-  function toggleLike(g, n) {
+  function toggleLike(book, n) {
     try {
-      if (global.WTStore && typeof global.WTStore.toggle === 'function') return global.WTStore.toggle(likeKey(g, n));
+      if (global.WTStore && typeof global.WTStore.toggle === 'function') return global.WTStore.toggle(likeKey(book, n));
     } catch (e) {}
     return false;
   }
@@ -142,50 +155,99 @@
     return html;
   }
 
+  /* Koreys tili 1A (4-ekran): muqovalar + bo'limlar ro'yxati */
+  function koreysFeatureHtml() {
+    var html = '<div class="hub-featured hub-featured--set">';
+    html += '<div class="hub-featured-covers hub-featured-covers--duo">';
+    for (var i = 0; i < KOREYS.episodes.length; i++) {
+      var e = KOREYS.episodes[i];
+      var tag = e.num + "-bo'lim";
+      html += '<button class="hub-featured-cover" data-koreys-unit="' + e.num + '" type="button" aria-label="' + esc(tag + ' ' + e.label) + '">'
+        + '<img src="' + esc(pageSrc(KOREYS, e, 1)) + '" alt="' + esc(tag + ' ' + e.label) + '" loading="lazy">'
+        + '<span class="hub-featured-cover-tag">' + esc(tag) + '</span>'
+        + '</button>';
+    }
+    html += '</div>'
+      + '<div class="hub-featured-body">'
+      + '<span class="hub-featured-tag">TAYYOR · PDF</span>'
+      + '<span class="hub-featured-title">Koreys tili 1A — 1–2-bo\'lim</span>'
+      + '<span class="hub-featured-meta">2 bo\'lim · 20 sahifa · tayyor A4 PDF</span>'
+      + '</div></div>';
+    return html;
+  }
+
+  function koreysUnitsHtml() {
+    var html = '<div class="kr-units">';
+    for (var i = 0; i < KOREYS.episodes.length; i++) {
+      var e = KOREYS.episodes[i];
+      html += '<button class="kr-unit" data-koreys-unit="' + e.num + '" type="button" style="--c:' + esc(e.color) + '">'
+        + '<span class="kr-unit-cover"><img src="' + esc(pageSrc(KOREYS, e, 1)) + '" alt="" loading="lazy"></span>'
+        + '<span class="kr-unit-body">'
+        + '<span class="kr-unit-kicker">' + e.num + "-bo'lim</span>"
+        + '<span class="kr-unit-title">' + esc(e.label) + '</span>'
+        + '<span class="kr-unit-sub">' + esc(e.sub) + '</span>'
+        + '<span class="kr-unit-desc">' + esc(e.desc || '') + '</span>'
+        + '</span>'
+        + '<span class="kr-unit-cta">Ochish ›</span>'
+        + '</button>';
+    }
+    html += '</div>';
+    return html;
+  }
+
   function renderSubject(id) {
     var s = subjectById(id || 'matematika');
     state.subject = s.id;
     var titleEl = document.getElementById('subjectTitle');
     var subEl = document.getElementById('subjectSub');
     if (titleEl) titleEl.textContent = s.name;
-    if (subEl) subEl.textContent = s.ready ? '1–4-sinf tayyor · 5–11-sinf tez kunda' : 'Tez kunda qo\'shiladi';
+    if (subEl) subEl.textContent = s.headSub || (s.ready ? '1–4-sinf tayyor · 5–11-sinf tez kunda' : 'Tez kunda qo\'shiladi');
     var box = document.getElementById('subjectBody');
     if (!box) return;
 
     var html = '';
+    var isKoreys = (s.id === 'koreys-tili' && !!KOREYS);
+
     if (s.id === 'matematika') {
       html += mathFeatureHtml(s);
+    } else if (isKoreys) {
+      html += koreysFeatureHtml(s);
     } else {
       html += '<div class="hub-soon-hero"><span class="hub-tile-icon" aria-hidden="true">' + subjectIconHtml(s) + '</span>'
         + '<span><b>' + esc(s.name) + ' — tez kunda!</b><br><small>Bu fan hozircha tayyor emas. @Xushnudbeki ga taklif yuborishingiz mumkin.</small></span></div>';
     }
 
-    html += '<h2 class="hub-section-title">Barcha sinflar (1–11)</h2><div class="hub-grades">';
-    for (var g = 1; g <= 11; g++) {
-      var ready = (s.id === 'matematika' && !!mathFor(g));
-      if (ready) {
-        html += '<button class="hub-grade hub-grade--ready" data-grade="' + g + '" data-grade-ready="1" data-grade-subject="' + esc(s.id) + '" type="button" style="--c:' + esc(s.color) + '">'
-          + '<span class="hub-grade-num">' + g + '</span>'
-          + '<span class="hub-grade-name">' + g + '-sinf</span>'
-          + '<span class="hub-grade-sub">100 PDF</span>'
-          + '<span class="hub-badge hub-badge--ready">TAYYOR</span>'
-          + '</button>';
-      } else {
-        html += '<button class="hub-grade" data-grade="' + g + '" data-grade-subject="' + esc(s.id) + '" data-grade-name="' + esc(s.name) + '" type="button">'
-          + '<span class="hub-grade-num">' + g + '</span>'
-          + '<span class="hub-grade-name">' + g + '-sinf</span>'
-          + '<span class="hub-grade-sub">Tez kunda</span>'
-          + '</button>';
-      }
-    }
-    html += '</div>';
-
-    if (s.id === 'matematika') {
-      html += '<div class="hub-footnote">📥 Har bir qismning 10 varag\'i bitta A4 PDF fayl qilib yuklab olinadi.</div>';
+    if (isKoreys) {
+      html += '<h2 class="hub-section-title">Koreys tili 1A bo\'limlari</h2>' + koreysUnitsHtml();
+      html += '<div class="hub-footnote">📥 Har bir bo\'limning 10 sahifasi bitta A4 PDF fayl qilib yuklab olinadi.</div>';
     } else {
-      html += '<a class="hub-yellow-banner" href="https://t.me/Xushnudbeki" target="_blank" rel="noopener">'
-        + '<span class="hub-yellow-ico" aria-hidden="true">💬</span>'
-        + '<span><b>Bu fan kerakmi?</b><br><small>@Xushnudbeki ga yozing — qo\'shib boramiz!</small></span></a>';
+      html += '<h2 class="hub-section-title">Barcha sinflar (1–11)</h2><div class="hub-grades">';
+      for (var g = 1; g <= 11; g++) {
+        var ready = (s.id === 'matematika' && !!mathFor(g));
+        if (ready) {
+          html += '<button class="hub-grade hub-grade--ready" data-grade="' + g + '" data-grade-ready="1" data-grade-subject="' + esc(s.id) + '" type="button" style="--c:' + esc(s.color) + '">'
+            + '<span class="hub-grade-num">' + g + '</span>'
+            + '<span class="hub-grade-name">' + g + '-sinf</span>'
+            + '<span class="hub-grade-sub">100 PDF</span>'
+            + '<span class="hub-badge hub-badge--ready">TAYYOR</span>'
+            + '</button>';
+        } else {
+          html += '<button class="hub-grade" data-grade="' + g + '" data-grade-subject="' + esc(s.id) + '" data-grade-name="' + esc(s.name) + '" type="button">'
+            + '<span class="hub-grade-num">' + g + '</span>'
+            + '<span class="hub-grade-name">' + g + '-sinf</span>'
+            + '<span class="hub-grade-sub">Tez kunda</span>'
+            + '</button>';
+        }
+      }
+      html += '</div>';
+
+      if (s.id === 'matematika') {
+        html += '<div class="hub-footnote">📥 Har bir qismning 10 varag\'i bitta A4 PDF fayl qilib yuklab olinadi.</div>';
+      } else {
+        html += '<a class="hub-yellow-banner" href="https://t.me/Xushnudbeki" target="_blank" rel="noopener">'
+          + '<span class="hub-yellow-ico" aria-hidden="true">💬</span>'
+          + '<span><b>Bu fan kerakmi?</b><br><small>@Xushnudbeki ga yozing — qo\'shib boramiz!</small></span></a>';
+      }
     }
     box.innerHTML = html;
   }
@@ -196,7 +258,7 @@
   function renderTabs() {
     var tabs = document.getElementById('mkTabs');
     if (!tabs) return;
-    var m = mathFor(state.grade) || MATH;
+    var m = currentBook();
     var eps = m.episodes || [];
     var html = '';
     for (var i = 0; i < eps.length; i++) {
@@ -212,53 +274,61 @@
     var cards = '';
     var ans = '';
     var pages = e.pages || 10;
+    var uw = unitWord(m);
+    var pw = pageWord(m);
+    var withAnswers = (m.hasAnswers !== false);
     for (var p = 1; p <= pages; p++) {
-      var src = m.base + 'ep' + e.num + '_p' + p + '.jpg';
-      cards += '<figure class="mk-card" data-mk-page="' + (p - 1) + '" role="button" tabindex="0" aria-label="Kattalashtirish: ' + e.num + '-qism ' + p + '-varaq">'
-        + '<img src="' + esc(src) + '" alt="' + e.num + '-qism ' + p + '-varaq" width="760" height="1014" loading="lazy">'
+      var src = pageSrc(m, e, p);
+      cards += '<figure class="mk-card" data-mk-page="' + (p - 1) + '" role="button" tabindex="0" aria-label="Kattalashtirish: ' + e.num + '-' + uw + ' ' + p + '-' + pw + '">'
+        + '<img src="' + esc(src) + '" alt="' + e.num + '-' + uw + ' ' + p + '-' + pw + '" width="760" height="1014" loading="lazy">'
         + '<span class="mk-zoom" aria-hidden="true">🔍</span>'
-        + '<figcaption><span>' + p + '-varaq</span><span class="mk-card-tag">' + e.num + '-qism</span></figcaption></figure>';
+        + '<figcaption><span>' + p + '-' + pw + '</span><span class="mk-card-tag">' + e.num + '-' + uw + '</span></figcaption></figure>';
 
-      var rows = (e.answers && e.answers[p - 1]) || [];
-      if (rows.length) {
-        var lis = '';
-        for (var r = 0; r < rows.length; r++) lis += '<li>' + esc(rows[r]) + '</li>';
-        ans += '<div class="mk-ans-card"><h4>' + p + '-varaq</h4><ol>' + lis + '</ol></div>';
-      } else {
-        ans += '<div class="mk-ans-card"><h4>' + p + '-varaq</h4><div class="mk-ans-note">🏅 Yutuq varag\'i — bajariladigan misol yo\'q, bu tantanali sertifikat!</div></div>';
+      if (withAnswers) {
+        var rows = (e.answers && e.answers[p - 1]) || [];
+        if (rows.length) {
+          var lis = '';
+          for (var r = 0; r < rows.length; r++) lis += '<li>' + esc(rows[r]) + '</li>';
+          ans += '<div class="mk-ans-card"><h4>' + p + '-' + pw + '</h4><ol>' + lis + '</ol></div>';
+        } else {
+          ans += '<div class="mk-ans-card"><h4>' + p + '-' + pw + '</h4><div class="mk-ans-note">🏅 Yutuq varag\'i — bajariladigan misol yo\'q, bu tantanali sertifikat!</div></div>';
+        }
       }
     }
 
     var lastNum = (m.episodes && m.episodes.length) ? m.episodes[m.episodes.length - 1].num : 10;
-    var liked = isLiked(state.grade, e.num);
-    var subTxt = e.sub + (e.num === lastNum ? ' · 10-varaq: 🏅 Yutuq varag\'i' : ' · 10 varaq');
+    var liked = isLiked(m, e.num);
+    var subTxt = e.sub + (withAnswers ? (e.num === lastNum ? ' · 10-varaq: 🏅 Yutuq varag\'i' : ' · 10 varaq') : '');
+    var ansPanel = withAnswers ? ('<div class="mk-ans-panel" id="mkAns" hidden>'
+      + '<h3>✅ Javoblar — ' + esc(m.title) + ' · ' + e.num + '-' + uw + ' (ota-ona tekshirishi uchun)</h3>'
+      + '<div class="mk-ans-grid">' + ans + '</div>'
+      + '</div>') : '';
+    var ansBtn = withAnswers ? '<button class="mk-btn mk-btn--ghost" id="mkAnsBtn" data-mk-act="ans" type="button" aria-expanded="false">👁 Javoblarni ko\'rsatish</button>' : '';
+    var hintTxt = m.hint || ('📥 Yuklab olish: ' + e.num + '-qismning 10 varag\'i bitta A4 PDF faylga (10 sahifa) yig\'iladi — oflayn o\'qish uchun.');
 
     return '<section class="mk-ep" id="mkEp" data-ep="' + e.num + '" style="--c:' + esc(e.color) + '">'
       + '<div class="mk-ep-head">'
       + '<div class="mk-ep-head-text">'
-      + '<h2><span class="mk-badge">' + e.num + '-qism</span>' + esc(e.title) + '</h2>'
+      + '<h2><span class="mk-badge">' + e.num + '-' + uw + '</span>' + esc(e.title) + '</h2>'
       + '<p class="mk-ep-sub">' + esc(subTxt) + '</p>'
       + '</div>'
-      + '<button class="mk-btn mk-btn--dl mk-btn--sm" data-mk-act="pdf" type="button" aria-label="Shu qismni PDF qilib yuklab olish">📥 PDF</button>'
+      + '<button class="mk-btn mk-btn--dl mk-btn--sm" data-mk-act="pdf" type="button" aria-label="Shu ' + uw + 'ni PDF qilib yuklab olish">📥 PDF</button>'
       + '</div>'
       + '<div class="mk-grid">' + cards + '</div>'
-      + '<div class="mk-ans-panel" id="mkAns" hidden>'
-      + '<h3>✅ Javoblar — ' + esc(m.title) + ' · ' + e.num + '-qism (ota-ona tekshirishi uchun)</h3>'
-      + '<div class="mk-ans-grid">' + ans + '</div>'
-      + '</div>'
+      + ansPanel
       + '<div class="mk-actions">'
-      + '<button class="mk-btn mk-btn--ghost" id="mkAnsBtn" data-mk-act="ans" type="button" aria-expanded="false">👁 Javoblarni ko\'rsatish</button>'
+      + ansBtn
       + '<button class="mk-btn mk-btn--like' + (liked ? ' liked' : '') + '" id="mkLikeBtn" data-mk-act="like" type="button" aria-pressed="' + (liked ? 'true' : 'false') + '">' + (liked ? '♥ Yoqdi (1)' : '♡ Yoqdi (0)') + '</button>'
       + '<button class="mk-btn mk-btn--dl" id="mkPdfBtn" data-mk-act="pdf" type="button">📥 Yuklab olish (PDF)</button>'
       + '</div>'
-      + '<p class="mk-hint">📥 Yuklab olish: ' + e.num + '-qismning 10 varag\'i bitta A4 PDF faylga (10 sahifa) yig\'iladi — oflayn o\'qish uchun.</p>'
+      + '<p class="mk-hint">' + esc(hintTxt) + '</p>'
       + '</section>';
   }
 
   function paintLikeBtn() {
     var btn = document.getElementById('mkLikeBtn');
     if (!btn) return;
-    var on = isLiked(state.grade, state.ep);
+    var on = isLiked(currentBook(), state.ep);
     btn.textContent = on ? '♥ Yoqdi (1)' : '♡ Yoqdi (0)';
     btn.classList.toggle('liked', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -272,8 +342,8 @@
   }
 
   function showEpisode(n) {
-    var m = mathFor(state.grade) || MATH;
-    var e = episodeByNum(state.grade, n) || (m.episodes && m.episodes[0]);
+    var m = currentBook();
+    var e = episodeIn(m, n) || (m.episodes && m.episodes[0]);
     if (!e) return;
     state.ep = e.num;
     renderTabs();
@@ -292,13 +362,28 @@
   function openMath(grade, ep) {
     var g = parseInt(grade, 10);
     if (!mathFor(g)) g = 1;
-    var sameGrade = (g === state.grade);
+    var sameGrade = (state.book === 'math' && g === state.grade);
+    state.book = 'math';
+    state.subject = 'matematika';
     state.grade = g;
     var n;
     if (ep === undefined || ep === null || ep === '') n = sameGrade ? (state.ep || 1) : 1;
     else n = parseInt(ep, 10);
-    if (!episodeByNum(g, n)) n = 1;
+    if (!episodeIn(mathFor(g), n)) n = 1;
     setMathHeader(mathFor(g));
+    showEpisode(n);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function openKoreys(unit, ep) {
+    if (!KOREYS) return;
+    var n = parseInt(unit, 10);
+    if (!episodeIn(KOREYS, n)) n = (KOREYS.episodes[0] || {}).num || 1;
+    var pn = parseInt(ep, 10);
+    if (episodeIn(KOREYS, pn)) n = pn;
+    state.book = 'koreys';
+    state.subject = 'koreys-tili';
+    setMathHeader(KOREYS);
     showEpisode(n);
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -317,18 +402,18 @@
       var liked = [];
       var eps = m.episodes || [];
       for (var i = 0; i < eps.length; i++) {
-        if (isLiked(g, eps[i].num)) liked.push(eps[i]);
+        if (isLiked(m, eps[i].num)) liked.push(eps[i]);
       }
       if (!liked.length) continue;
       html += '<div class="hub-saved-group">'
         + '<div class="hub-saved-head">'
-        + '<span class="hub-saved-thumb"><img src="' + esc(m.base + 'ep' + liked[0].num + '_p1.jpg') + '" alt="" loading="lazy"></span>'
+        + '<span class="hub-saved-thumb"><img src="' + esc(pageSrc(m, liked[0], 1)) + '" alt="" loading="lazy"></span>'
         + '<span><b>' + esc(m.title) + '</b><small>🧮 Maktab Uz</small></span>'
         + '</div><div class="hub-saved-list">';
       for (var j = 0; j < liked.length; j++) {
         var e = liked[j];
         html += '<button class="hub-saved-row" data-saved-math="' + e.num + '" data-saved-math-grade="' + g + '" type="button">'
-          + '<span class="hub-saved-thumb"><img src="' + esc(m.base + 'ep' + e.num + '_p1.jpg') + '" alt="" loading="lazy"></span>'
+          + '<span class="hub-saved-thumb"><img src="' + esc(pageSrc(m, e, 1)) + '" alt="" loading="lazy"></span>'
           + '<span class="hub-saved-text">'
           + '<span class="hub-saved-num">' + esc(m.title) + ' · ' + e.num + '-QISM</span>'
           + '<span class="hub-saved-title">' + esc(e.title) + '</span>'
@@ -338,6 +423,33 @@
           + '</button>';
       }
       html += '</div></div>';
+    }
+
+    if (KOREYS) {
+      var likedK = [];
+      for (var ki = 0; ki < KOREYS.episodes.length; ki++) {
+        if (isLiked(KOREYS, KOREYS.episodes[ki].num)) likedK.push(KOREYS.episodes[ki]);
+      }
+      if (likedK.length) {
+        html += '<div class="hub-saved-group">'
+          + '<div class="hub-saved-head">'
+          + '<span class="hub-saved-thumb"><img src="' + esc(pageSrc(KOREYS, likedK[0], 1)) + '" alt="" loading="lazy"></span>'
+          + '<span><b>' + esc(KOREYS.title) + '</b><small>🇰🇷 Maktab Uz · Koreys tili</small></span>'
+          + '</div><div class="hub-saved-list">';
+        for (var kj = 0; kj < likedK.length; kj++) {
+          var ek = likedK[kj];
+          html += '<button class="hub-saved-row" data-saved-koreys="' + ek.num + '" type="button">'
+            + '<span class="hub-saved-thumb"><img src="' + esc(pageSrc(KOREYS, ek, 1)) + '" alt="" loading="lazy"></span>'
+            + '<span class="hub-saved-text">'
+            + '<span class="hub-saved-num">' + esc(KOREYS.title) + ' · ' + ek.num + "-BO'LIM</span>"
+            + '<span class="hub-saved-title">' + esc(ek.label) + '</span>'
+            + '<span class="hub-saved-sub">♥ Saqlangan</span>'
+            + '</span>'
+            + '<span class="hub-saved-like">♥ 1</span>'
+            + '</button>';
+        }
+        html += '</div></div>';
+      }
     }
     return html;
   }
@@ -428,11 +540,10 @@
   }
 
   function pdfFileName(m, n) {
-    return (m.pdfPrefix || ((m.grade || 1) + 'sinf_matematika_')) + n + '_qism.pdf';
+    return pdfNameOf(m, n);
   }
 
-  function directPdfDownload(g, n) {
-    var m = mathFor(g) || MATH;
+  function directPdfDownload(m, n) {
     var name = pdfFileName(m, n);
     var a = document.createElement('a');
     a.href = m.pdfBase + name;
@@ -443,9 +554,8 @@
   }
 
   function downloadEpisodePdf(n, btn) {
-    var g = state.grade;
-    var m = mathFor(g) || MATH;
-    var e = episodeByNum(g, n);
+    var m = currentBook();
+    var e = episodeIn(m, n);
     if (!e) return;
     var label = btn.textContent;
     btn.disabled = true;
@@ -455,7 +565,7 @@
     var sizes = [];
     var imgs = document.querySelectorAll('#mkEp .mk-card img');
     for (var i = 0; i < (e.pages || 10); i++) {
-      urls.push(m.base + 'ep' + n + '_p' + (i + 1) + '.jpg');
+      urls.push(pageSrc(m, e, i + 1));
       var im = imgs[i];
       sizes.push({ w: (im && im.naturalWidth) || 760, h: (im && im.naturalHeight) || 1014 });
     }
@@ -466,7 +576,7 @@
     }
 
     if (typeof fetch !== 'function') {
-      try { directPdfDownload(g, n); finish('✅ Yuklandi!'); } catch (err) { finish('⚠️ Xato — qayta urinib ko\'ring'); }
+      try { directPdfDownload(m, n); finish('✅ Yuklandi!'); } catch (err) { finish('⚠️ Xato — qayta urinib ko\'ring'); }
       return;
     }
 
@@ -478,7 +588,7 @@
         finish('✅ Yuklandi!');
       }).catch(function (err) {
         try { if (global.console) global.console.warn('[Maktab] PDF fetch xatosi, tayyor PDF yuklanadi:', err); } catch (e) {}
-        try { directPdfDownload(g, n); finish('✅ Yuklandi!'); } catch (e2) { finish('⚠️ Xato — qayta urinib ko\'ring'); }
+        try { directPdfDownload(m, n); finish('✅ Yuklandi!'); } catch (e2) { finish('⚠️ Xato — qayta urinib ko\'ring'); }
       });
     }, 30);
   }
@@ -496,7 +606,7 @@
   var lbZoom = document.getElementById('mkLbZoom');
   var lbPdf = document.getElementById('mkLbPdf');
   var lbCards = [];
-  var lbGrade = 1;
+  var lbBook = null;
   var lbEp = 1;
   var lbIdx = 0;
   var lbZoomed = false;
@@ -533,19 +643,21 @@
     if (!card) return;
     var img = card.querySelector('img');
     if (img) { lbImg.src = img.src; lbImg.alt = img.alt || ''; }
-    lbTitle.textContent = (lbGrade || 1) + '-sinf · ' + lbEp + '-qism · ' + (lbIdx + 1) + '-varaq (' + (lbIdx + 1) + '/' + lbCards.length + ')';
+    var bk = lbBook || currentBook();
+    var head = bk.grade ? (bk.grade + '-sinf') : bk.title;
+    lbTitle.textContent = head + ' · ' + lbEp + '-' + unitWord(bk) + ' · ' + (lbIdx + 1) + '-' + pageWord(bk) + ' (' + (lbIdx + 1) + '/' + lbCards.length + ')';
     lbPrev.disabled = lbIdx === 0;
     lbNext.disabled = lbIdx === lbCards.length - 1;
     lbSetZoom(false);
   }
 
-  function lbOpen(g, n, i) {
+  function lbOpen(book, n, i) {
     var sec = document.getElementById('mkEp');
     if (!sec || !lb) return;
     lbCards = Array.prototype.slice.call(sec.querySelectorAll('.mk-card'));
     if (!lbCards.length) return;
     lbOpener = document.activeElement;
-    lbGrade = g || state.grade;
+    lbBook = book || currentBook();
     lbEp = n;
     lbIdx = Math.min(Math.max(0, i), lbCards.length - 1);
     lb.hidden = false;
@@ -585,8 +697,7 @@
       if (!im) return;
       var pageNo = lbIdx + 1;
       var epNo = lbEp;
-      var g = lbGrade;
-      var m = mathFor(g) || MATH;
+      var m = lbBook || currentBook();
       var label = '📥 PDF';
       lbPdf.disabled = true;
       lbPdf.textContent = '⏳...';
@@ -613,7 +724,7 @@
         fetchBytes(im.src).then(function (bytes) {
           var w = im.naturalWidth || 760;
           var h = im.naturalHeight || 1014;
-          saveBlob(buildPdf([{ bytes: bytes, w: w, h: h }]), (m.pdfPrefix || ((m.grade || 1) + 'sinf_matematika_')) + epNo + '_qism_' + pageNo + '_varaq.pdf');
+          saveBlob(buildPdf([{ bytes: bytes, w: w, h: h }]), pdfFileName(m, epNo).replace(/\.pdf$/, '') + '_' + pageNo + '_' + pageWord(m) + '.pdf');
           finish('✅');
         }).catch(function () { fallback(); });
       }, 20);
@@ -696,7 +807,7 @@
     el = t.closest('[data-mk-page]');
     if (el) {
       var pageIdx = parseInt(el.getAttribute('data-mk-page'), 10) || 0;
-      lbOpen(state.grade, state.ep, pageIdx);
+      lbOpen(currentBook(), state.ep, pageIdx);
       return;
     }
 
@@ -713,8 +824,8 @@
         el.textContent = willOpen ? '🙈 Javoblarni yashirish' : '👁 Javoblarni ko\'rsatish';
         el.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
       } else if (act === 'like') {
-        var m = mathFor(state.grade) || MATH;
-        var nowLiked = toggleLike(state.grade, state.ep);
+        var m = currentBook();
+        var nowLiked = toggleLike(m, state.ep);
         paintLikeBtn();
         track(nowLiked ? 'like' : 'unlike', { work: m.title, ep: state.ep });
       } else if (act === 'pdf') {
@@ -732,7 +843,7 @@
     var card = t.closest('.mk-card[data-mk-page]');
     if (!card) return;
     e.preventDefault();
-    lbOpen(state.grade, state.ep, parseInt(card.getAttribute('data-mk-page'), 10) || 0);
+    lbOpen(currentBook(), state.ep, parseInt(card.getAttribute('data-mk-page'), 10) || 0);
   });
 
   /* ============================================================
@@ -742,6 +853,7 @@
     renderSubjects: renderSubjects,
     renderSubject: renderSubject,
     openMath: openMath,
+    openKoreys: openKoreys,
     showEpisode: showEpisode,
     refreshLikes: refreshLikes,
     savedHtml: savedHtml,

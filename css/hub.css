@@ -280,6 +280,25 @@ html[data-theme="dark"] .hub-featured-tag { color: #55d6ab; }
 }
 .hub-featured--set .hub-featured-body { padding: 0 2px 2px; }
 
+/* 4-ekran: Koreys tili 1A — 2 bo'lim ro'yxati */
+.hub-featured-covers--duo { grid-template-columns: repeat(2, 1fr); }
+.kr-units { display: flex; flex-direction: column; gap: 10px; }
+.kr-unit {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+  background: var(--h-card); border: 1.5px solid var(--h-line); border-radius: 16px;
+  padding: 10px 12px 10px 10px; cursor: pointer; box-shadow: var(--h-shadow);
+  font-family: inherit; color: var(--h-ink); transition: transform .08s;
+}
+.kr-unit:active { transform: scale(.99); }
+.kr-unit-cover { flex: 0 0 auto; width: 58px; border-radius: 10px; overflow: hidden; border: 1px solid var(--h-line); background: #fff; }
+.kr-unit-cover img { width: 100%; aspect-ratio: 760 / 1014; object-fit: cover; display: block; }
+.kr-unit-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.kr-unit-kicker { font-size: 10px; font-weight: 900; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--c, #de4c2e); color: #fff; }
+.kr-unit-title { font-size: 16px; font-weight: 900; line-height: 1.25; }
+.kr-unit-sub { font-size: 12px; font-weight: 700; color: var(--h-soft); }
+.kr-unit-desc { font-size: 11.5px; font-weight: 600; color: var(--h-soft); }
+.kr-unit-cta { flex: 0 0 auto; font-size: 12px; font-weight: 800; background: var(--c, #de4c2e); color: #fff; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+
 .hub-soon-hero {
   display: flex; gap: 12px; align-items: center; background: var(--h-card);
   border: 1.5px dashed var(--h-line); border-radius: 18px; padding: 14px; margin-bottom: 4px;

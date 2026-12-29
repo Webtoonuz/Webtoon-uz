@@ -67,8 +67,9 @@ window.WT_MAKTAB = {
    "emoji": "🇰🇷",
    "color": "#0ea5a4",
    "tint": "#e0f5f4",
-   "sub": "Tez kunda",
-   "ready": false
+   "sub": "1A · 1–2-bo'lim tayyor",
+   "ready": true,
+   "headSub": "Koreys tili 1A · 1–2-bo'lim tayyor"
   },
   {
    "id": "tarix",

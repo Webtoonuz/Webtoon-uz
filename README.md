@@ -22,9 +22,10 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 | **7 KO'NIKMA** | 📚 Kitoblar · Shaxsiy o'sish | 7 qism | 35 sahna (har qismda dialoglar, alohida `🎯 Saboq:` bloki; 7-qismda `📖 Kitobga chaqiruv`) |
 | **MEHROBDAN CHAYON** | 📚 Kitoblar · Klassika | 6 qism | 30 sahna (Abdulla Qodiriy, har sahnada `📖 Saboq:` qutisi va dialoglar; 6-qismda `📖 Kitobga chaqiruv`) |
 | **🧮 1–4-sinf Matematika** | Maktab Uz · Matematika | 4 sinf × 10 qism × 10 varaq (400 varaq) | Tayyor A4 PDF |
+| **🇰🇷 Koreys tili 1A** | Maktab Uz · Koreys tili | 2 bo'lim × 10 sahifa (20 sahifa) | Tayyor A4 PDF |
 | BULUTLI KOMPAS | Fantastika | — | tez kunda |
 
-- **4 ekranli hub tuzilmasi:** `1-ekran` Asosiy Hub (Webtoon Uz + Maktab Uz) → `2-ekran` Webtoon Uz (Kitoblar, Hikoyalar, janrlar, Saqlangan, Qidiruv, ✨ Fantastika) → `3-ekran` Maktab Uz (11 fan; 🇷🇺 Rus tili, 🇰🇷 Koreys tili ham bor) → `4-ekran` fan ichi (1–11-sinflar; Matematikada 1–4-sinf tayyor) → `5-ekran` Matematika o'quvchisi (1-, 2-, 3-, 4-sinf — har biri 10 qism / 100 varaq).
+- **4 ekranli hub tuzilmasi:** `1-ekran` Asosiy Hub (Webtoon Uz + Maktab Uz) → `2-ekran` Webtoon Uz (Kitoblar, Hikoyalar, janrlar, Saqlangan, Qidiruv, ✨ Fantastika) → `3-ekran` Maktab Uz (11 fan; 🇷🇺 Rus tili, 🇰🇷 Koreys tili ham bor) → `4-ekran` fan ichi (Matematikada 1–11-sinf, 1–4-sinf tayyor; Koreys tilida 1A · 1–2-bo'lim) → `5-ekran` o'quvchi (Matematika: 1-, 2-, 3-, 4-sinf — har biri 10 qism / 100 varaq; Koreys tili 1A: 1-bo'lim «인사» va 2-bo'lim «교실과 방» — har biri 10 sahifa).
 - **Kun/tun rejimi:** har bir ekran boshidagi `☀️/🌙` tugmasi (tanlov `localStorage`: `wmt_theme` da saqlanadi).
 - **Shikoyat va takliflar:** [@Xushnudbeki](https://t.me/Xushnudbeki).
 - **Saqlangan** — barcha asarlarning yoqtirilgan (`♥ Yoqdi`) qismlari bitta ro'yxatda.
@@ -42,11 +43,12 @@ css/hub.css           — hub, Maktab Uz va Matematika (1–4-sinf) uslublari (y
 js/store.js           — layk saqlash yordamchisi (CloudStorage + localStorage)
 js/analytics.js       — analitika (Google Sheets, no-cors POST) + bir martalik tanishuv oynachasi
 js/app.js             — ilova mantig'i (hub, katalog, qidiruv, saqlangan, kitob/hikoya o'quvchilari, kun/tun)
-js/maktab.js          — Maktab Uz: fanlar, 1–11-sinflar, 1–4-sinf Matematika o'quvchisi, javoblar, PDF, lightbox
+js/maktab.js          — Maktab Uz: fanlar, 1–11-sinflar, 1–4-sinf Matematika va Koreys tili 1A o'quvchisi, javoblar, PDF, lightbox
 js/data/maktab-1sinf-matematika.js — 11 fan va 1-sinf Matematika (10 qism, javob kalitlari, like kalitlari)
 js/data/maktab-2sinf-matematika.js — 2-sinf Matematika (10 qism, 100 varaq, javob kalitlari, `WT_MAKTAB.mathByGrade[2]`)
 js/data/maktab-3sinf-matematika.js — 3-sinf Matematika (10 qism, 100 varaq, javob kalitlari, `WT_MAKTAB.mathByGrade[3]`)
 js/data/maktab-4sinf-matematika.js — 4-sinf Matematika (10 qism, 100 varaq, javob kalitlari, `WT_MAKTAB.mathByGrade[4]`)
+js/data/maktab-koreys-1a.js — Koreys tili 1A: 1-bo'lim «인사», 2-bo'lim «교실과 방» (10 sahifadan, like kalitlari `koreys_1a_u1_liked`, `koreys_1a_u2_liked`)
 js/data/works.js      — asarlar katalogi (sarlavha, janr, muqova, filtrlar)
 js/data/sections.js   — Bo'limlar katalogi
 js/data/oxirgi-bekat.js    — OXIRGI BEKAT qismlari va sahnalari
@@ -77,10 +79,13 @@ images/maktab/1sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760�
 images/maktab/2sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760×1014, Webtoon Uz suv belgili)
 images/maktab/3sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760×1014, Webtoon Uz suv belgili)
 images/maktab/4sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760×1014, Webtoon Uz suv belgili)
+images/maktab/koreys-1a/unit1/ — 10 sahifa (p1.jpg … p10.jpg, 760×1014) — 1-bo'lim «인사»
+images/maktab/koreys-1a/unit2/ — 10 sahifa (p1.jpg … p10.jpg, 760×1014) — 2-bo'lim «교실과 방»
 pdf/maktab/1sinf-matematika/    — 10 ta tayyor A4 PDF (1sinf_matematika_1_qism.pdf … _10_qism.pdf)
 pdf/maktab/2sinf-matematika/    — 10 ta tayyor A4 PDF (2sinf_matematika_1_qism.pdf … _10_qism.pdf)
 pdf/maktab/3sinf-matematika/    — 10 ta tayyor A4 PDF (3sinf_matematika_1_qism.pdf … _10_qism.pdf)
 pdf/maktab/4sinf-matematika/    — 10 ta tayyor A4 PDF (4sinf_matematika_1_qism.pdf … _10_qism.pdf)
+pdf/maktab/koreys-1a/          — 2 ta tayyor A4 PDF (koreys_1a_1_bolim.pdf, koreys_1a_2_bolim.pdf)
 .nojekyll             — GitHub Pages Jekyll'siz, to'g'ridan-to'g'ri xizmat qiladi
 ```
 
