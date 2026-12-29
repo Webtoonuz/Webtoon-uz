@@ -40,9 +40,8 @@ window.WT_SECTIONS = [
   "id": "fantastika",
   "emoji": "✨",
   "title": "Fantastika / Sarguzasht",
-  "sub": "BULUTLI KOMPAS va yangi olamlar",
-  "filter": "fantastika",
-  "soon": true
+  "sub": "SOYA QILICHI — Murim olami va yangi fantastik olamlar",
+  "filter": "fantastika"
  },
  {
   "id": "komediya",

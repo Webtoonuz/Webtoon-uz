@@ -12,6 +12,7 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 | **OXIRGI BEKAT: 00:00** | Hikoyalar · Sirli / Triller | 8 qism (1–2-mavsum, to'liq) | 40 sahna |
 | **OLCHA OSTIDAGI SIR** | 🌸 Romantika · Hikoyalar | 5 qism (1-mavsum, to'liq) | 25 sahna |
 | **UYGA QAYTISH** | 💌 Oila / Drama · Hikoyalar | 5 qism (1-mavsum, to'liq) | 25 sahna |
+| **SOYA QILICHI** | ✨ Fantastika · Hikoyalar | 5 qism (1-mavsum, to'liq) | 25 sahna |
 | **SAVDOGARLAR USTOZI** | Kitoblar | 9 qism | 46 sahna |
 | **MILLION DOLLARLIK XATOLAR** | Kitoblar | 8 qism | 40 xato (`#1`–`#40`, har birida `Saboq:` qutisi) |
 | **ATOM ODATLAR** | 📚 Kitoblar · Psixologiya | 6 qism | 30 sahna (har birida `⚛️ Saboq:` qutisi) |
@@ -49,6 +50,7 @@ js/data/sections.js   — Bo'limlar katalogi
 js/data/oxirgi-bekat.js    — OXIRGI BEKAT qismlari va sahnalari
 js/data/olcha-ostidagi-sir.js — OLCHA OSTIDAGI SIR (5 qism · 25 sahna, 1-mavsum)
 js/data/uyga-qaytish.js  — UYGA QAYTISH (5 qism · 25 sahna, 1-mavsum, Oila / Drama)
+js/data/soya-qilichi.js  — SOYA QILICHI (5 qism · 25 sahna, 1-mavsum, ✨ Fantastika / Murim)
 js/data/savdogarlar.js     — SAVDOGARLAR USTOZI qismlari va sahnalari
 js/data/million-xatolar.js — MILLION DOLLARLIK XATOLAR (8 qism, 40 xato)
 js/data/atom-odatlar.js   — ATOM ODATLAR (6 qism · 30 sahna, 4 qoida, `⚛️ Saboq:` qutilari)
@@ -58,6 +60,7 @@ js/data/ikki-eshik.js     — IKKI ESHIK ORASIDA (6 qism · 30 sahna, `🕊️ S
 images/oxirgi-bekat/  — 51 rasm
 images/olcha-ostidagi-sir/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
 images/uyga-qaytish/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
+images/soya-qilichi/ — 36 rasm (25 sahna + 5 qator + cover + thumb + baekryon + 3 qahramon avatari)
 images/savdogarlar/   — 57 rasm
 images/million-xatolar/ — 41 rasm
 images/atom-odatlar/  — 31 rasm (30 sahna + cover)
@@ -87,7 +90,7 @@ pdf/maktab/4sinf-matematika/    — 10 ta tayyor A4 PDF (4sinf_matematika_1_qism
    ```
    `reader` turi: `"episode"` (scroll webtoon, `body` HTML), `"book"` (kitob uslubi, `body` HTML)
    yoki `"panel"` (rasm + matn kartalari, `panels` massivi).
-3. `js/data/works.js` ga asar yozuvini qo'shing (`collection: "yangi-asar"`).
+3. `js/data/works.js` ga asar yozuvini qo'shing (`collection: "yangi-asar"`). Hikoya detalida «Qahramonlar» bloki kerak bo'lsa, asar yozuviga `characters` massivini qo'shing (`name`, `role`, `desc`, `ava`, `cls`).
 4. `index.html` oxiridagi `<script>` ro'yxatiga yangi data faylini qo'shing.
 
 ## BotFather uchun havola

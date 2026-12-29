@@ -264,6 +264,58 @@ window.WT_WORKS = [
   "collection": "uyga-qaytish"
  },
  {
+  "id": "soya-qilichi",
+  "kind": "hikoya",
+  "title": "SOYA QILICHI",
+  "genre": "✨ Fantastika",
+  "genreColor": "#7c3aed",
+  "meta": "5 qism · 25 sahna · To'liq 1-mavsum",
+  "filters": [
+   "hikoya",
+   "fantastika"
+  ],
+  "desc": "Murim olamidagi xiyonat, qasos va soyada tug'ilgan yangi kuch haqidagi koreys uslubidagi jangari fantastika. Soya qabilasining so'nggi qilichbozi Jang Ho singan qilichini qayta uyg'otish uchun sirli Sora bilan shartnoma tuzadi va To'qqiz Qabila musobaqasiga yo'l oladi.",
+  "tags": [
+   "✨ Fantastika",
+   "⚔️ Jangari",
+   "5 qism · 25 sahna",
+   "1-mavsum to'liq"
+  ],
+  "accent": "#b69cff",
+  "cover": "images/soya-qilichi/cover.jpg",
+  "thumb": "images/soya-qilichi/thumb.jpg",
+  "detail": {
+   "barTitle": "Hikoyalar · Qismlar",
+   "listTitle": null
+  },
+  "reader": "episode",
+  "theme": "murim",
+  "collection": "soya-qilichi",
+  "characters": [
+   {
+    "name": "Jang Ho",
+    "role": "20 yoshlardagi sirli qilichboz",
+    "desc": "«Soya qabilasi»ning so'nggi tirik qilichbozi. Qirmizi lenta bilan baland bog'langan uzun qora soch, o'tkir qahrabo-tilla ko'zlar, to'q ko'k-qora koreys jangovar libosi va kumush-ko'k nurli qilich.",
+    "ava": "images/soya-qilichi/ava-jangho.jpg",
+    "cls": "jh"
+   },
+   {
+    "name": "Sora",
+    "role": "22 yoshlardagi sirli zodagon xonim",
+    "desc": "Uzun to'lqinsimon oltinrang sochlar, sovuq qirmizi ko'zlar, hashamatli qizil ipak jangovar libos va aqlli, xavfli tabassum. «Qizil shartnoma» uning qo'lida.",
+    "ava": "images/soya-qilichi/ava-sora.jpg",
+    "cls": "sora"
+   },
+   {
+    "name": "Baek Ryon",
+    "role": "45 yoshlardagi Oq Alanga sektasi boshlig'i",
+    "desc": "Sovuq va takabbur boshliq: uzun kumush-oq soch, oq-tilla jangovar libos va zirh, ko'zlarida muzdek nafrat, qo'lida oq-alanga qilichi. Soya qabilasini yo'q qilgan tuzoqning egasi.",
+    "ava": "images/soya-qilichi/ava-baekryon.jpg",
+    "cls": "baek"
+   }
+  ]
+ },
+ {
   "id": "bulutli-kompas",
   "soon": true,
   "title": "BULUTLI KOMPAS",

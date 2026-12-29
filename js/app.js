@@ -404,6 +404,22 @@
   }
 
   /* HIKOYA DETALI (scroll-webtoonlar) */
+  function detailCharsHtml(chars) {
+    if (!chars || !chars.length) return '';
+    var html = '<div class="detail-chars-title">Qahramonlar</div>';
+    for (var i = 0; i < chars.length; i++) {
+      var c = chars[i];
+      html += '<div class="dc-card ' + esc(c.cls || '') + '">'
+        + '<img src="' + esc(c.ava) + '" alt="' + esc(c.name) + '" loading="lazy">'
+        + '<div class="dc-text">'
+        + '<div class="dc-name">' + esc(c.name) + '</div>'
+        + '<div class="dc-role">' + esc(c.role) + '</div>'
+        + '<div class="dc-desc">' + esc(c.desc) + '</div>'
+        + '</div></div>';
+    }
+    return html;
+  }
+
   function renderDetail(work) {
     var barTitle = document.getElementById('detailBarTitle');
     if (barTitle) barTitle.textContent = (work.detail && work.detail.barTitle) || 'Qismlar';
@@ -419,6 +435,9 @@
       + '<p>' + esc(work.desc) + '</p>'
       + '<div class="detail-tags">' + tags + '</div>'
       + '</div>';
+
+    var charsEl = document.getElementById('detailChars');
+    if (charsEl) charsEl.innerHTML = detailCharsHtml(work.characters);
 
     var eps = episodesOf(work);
     var listHtml = '';
