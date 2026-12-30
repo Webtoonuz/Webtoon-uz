@@ -1119,6 +1119,14 @@
     text-shadow: 0 0 18px rgba(125,211,252,0.45);
   }
   .btn-ice { background: linear-gradient(135deg, #38bdf8, #e7c57f); color: #06101e; }
+  /* Komiks lentasi (Naver Webtoon uslubi): 5 ta sahna #000 fonda uzluksiz oqadi */
+  #viewReader[data-theme="sz"] { background: #000; }
+  body:has(#viewReader.active[data-theme="sz"]) { background: #000; }
+  .comic-strip { background: #000; margin: 0; padding: 0; line-height: 0; font-size: 0; }
+  .comic-strip .panel-wrap { background: #000; }
+  .comic-strip .panel-wrap img { display: block; width: 100%; height: auto; }
+  .comic-strip .panel-wrap + .panel-wrap { margin-top: 0; }
+  .cliff-end p:empty { display: none; }
 
   /* Hikoya detali — «СТЕКЛЯННЫЙ ЗАМОК» qahramonlari */
   #viewDetail[data-theme="sz"] .detail-chars-title { color: #7dd3fc; }
