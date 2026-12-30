@@ -13,6 +13,7 @@ Telegram ichida ham, oddiy brauzerda ham bir xil ishlaydi.
 | **OLCHA OSTIDAGI SIR** | 🌸 Romantika · Hikoyalar | 5 qism (1-mavsum, to'liq) | 25 sahna |
 | **UYGA QAYTISH** | 💌 Oila / Drama · Hikoyalar | 5 qism (1-mavsum, to'liq) | 25 sahna |
 | **SOYA QILICHI** | ✨ Fantastika · Hikoyalar | 5 qism (1-mavsum, to'liq) | 25 sahna |
+| **СТЕКЛЯННЫЙ ЗАМОК** | ✨ Fantastika · Hikoyalar (rus tilida) | 5 qism (Глава 1–5, 1-mavsum, to'liq) | 25 sahna |
 | **SAVDOGARLAR USTOZI** | Kitoblar | 9 qism | 46 sahna |
 | **MILLION DOLLARLIK XATOLAR** | Kitoblar | 8 qism | 40 xato (`#1`–`#40`, har birida `Saboq:` qutisi) |
 | **ATOM ODATLAR** | 📚 Kitoblar · Psixologiya | 6 qism | 30 sahna (har birida `⚛️ Saboq:` qutisi) |
@@ -58,6 +59,7 @@ js/data/oxirgi-bekat.js    — OXIRGI BEKAT qismlari va sahnalari
 js/data/olcha-ostidagi-sir.js — OLCHA OSTIDAGI SIR (5 qism · 25 sahna, 1-mavsum)
 js/data/uyga-qaytish.js  — UYGA QAYTISH (5 qism · 25 sahna, 1-mavsum, Oila / Drama)
 js/data/soya-qilichi.js  — SOYA QILICHI (5 qism · 25 sahna, 1-mavsum, ✨ Fantastika / Murim)
+js/data/steklyannyy-zamok.js — СТЕКЛЯННЫЙ ЗАМОК (5 qism · 25 sahna, 1-mavsum, ✨ Fantastika, rus tilida)
 js/data/savdogarlar.js     — SAVDOGARLAR USTOZI qismlari va sahnalari
 js/data/million-xatolar.js — MILLION DOLLARLIK XATOLAR (8 qism, 40 xato)
 js/data/atom-odatlar.js   — ATOM ODATLAR (6 qism · 30 sahna, 4 qoida, `⚛️ Saboq:` qutilari)
@@ -70,6 +72,7 @@ images/oxirgi-bekat/  — 51 rasm
 images/olcha-ostidagi-sir/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
 images/uyga-qaytish/ — 32 rasm (25 sahna + 5 qator + cover + thumb)
 images/soya-qilichi/ — 36 rasm (25 sahna + 5 qator + cover + thumb + baekryon + 3 qahramon avatari)
+images/steklyannyy-zamok/ — 35 rasm (25 sahna + 5 qator + cover + thumb + 3 qahramon avatari: mira, kassian, voron)
 images/savdogarlar/   — 57 rasm
 images/million-xatolar/ — 41 rasm
 images/atom-odatlar/  — 31 rasm (30 sahna + cover)

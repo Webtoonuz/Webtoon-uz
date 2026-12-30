@@ -1076,6 +1076,62 @@
   .dc-role { font-size: 11.5px; font-weight: 700; color: #98a2b3; margin: 1px 0 4px; }
   .dc-desc { font-size: 12.5px; line-height: 1.5; color: #d9d2ee; }
 
+  /* ============================================================
+     СТЕКЛЯННЫЙ ЗАМОК — tungi muz-ko'k + oltin uslubi (#070b14 / #7dd3fc / #e7c57f)
+     ============================================================ */
+  .cover-head.ice-glow { background: radial-gradient(circle at 50% 0%, rgba(125,211,252,0.28), transparent 67%); }
+  .cover-head.ice-glow .ep-sub { color: #7dd3fc; }
+  .scene-title.ice { color: #7dd3fc; }
+  .narration.ice { background: #0b1526; color: #e8f1fb; border: 2px solid #38bdf8; }
+  .bubble.ice { background: #eaf4ff; color: #0a1523; border: 2px solid #38bdf8; }
+  .bubble.ice .bubble-who {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #0e5f8a;
+    margin-bottom: 3px;
+  }
+  .bubble.ice .bubble-line { font-size: 15px; line-height: 1.45; font-weight: 600; }
+  .bubble.ice.mira { border-color: #e7c57f; background: #fffbf0; }
+  .bubble.ice.mira .bubble-who { color: #8a6414; }
+  .bubble.ice.kassian { border-color: #38bdf8; background: #f2f9ff; }
+  .bubble.ice.kassian .bubble-who { color: #0c6f9e; }
+  .bubble.ice.vald { border-color: #6b5db3; background: #f4f0ff; }
+  .bubble.ice.vald .bubble-who { color: #4d3f96; }
+  .bubble.ice.voron { border-color: #a8323a; background: #fff0f0; }
+  .bubble.ice.voron .bubble-who { color: #8f2730; }
+  .bubble.ice.other { border-color: #7a8aa8; background: #f4f7fb; }
+  .bubble.ice.other .bubble-who { color: #54627e; }
+  .panel-wrap .panel-num.ice { background: rgba(7,11,20,0.72); color: #bae6fd; border-color: rgba(125,211,252,0.55); }
+  .cliff-line.ice {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.45;
+    color: #f5deb0;
+    background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(231,197,127,0.10));
+    border: 1px solid rgba(231,197,127,0.35);
+    text-shadow: 0 0 18px rgba(125,211,252,0.45);
+  }
+  .btn-ice { background: linear-gradient(135deg, #38bdf8, #e7c57f); color: #06101e; }
+
+  /* Hikoya detali — «СТЕКЛЯННЫЙ ЗАМОК» qahramonlari */
+  #viewDetail[data-theme="sz"] .detail-chars-title { color: #7dd3fc; }
+  #viewDetail[data-theme="sz"] .dc-card { background: #0b1526; border-color: rgba(125,211,252,0.28); }
+  #viewDetail[data-theme="sz"] .dc-card img { border-color: rgba(125,211,252,0.45); }
+  #viewDetail[data-theme="sz"] .dc-name { color: #e8f1fb; }
+  #viewDetail[data-theme="sz"] .dc-card.mira .dc-name { color: #7dd3fc; }
+  #viewDetail[data-theme="sz"] .dc-card.kassian .dc-name { color: #e7c57f; }
+  #viewDetail[data-theme="sz"] .dc-card.voron .dc-name { color: #ff8a8f; }
+  #viewDetail[data-theme="sz"] .dc-card.voron img { border-color: rgba(200,60,70,0.62); }
+  #viewDetail[data-theme="sz"] .dc-role { color: #8ea6c4; }
+  #viewDetail[data-theme="sz"] .dc-desc { color: #dbe8f7; }
+
   /* Sticky sarlavhalar (back-bar, reader-bar) to'g'ri ishlashi uchun:
      overflow-x: hidden html/body'ni scroll konteynerga aylantirib, position: sticky'ni buzadi. */
   @supports (overflow: clip) {

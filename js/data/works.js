@@ -374,6 +374,59 @@ window.WT_WORKS = [
   ]
  },
  {
+  "id": "steklyannyy-zamok",
+  "kind": "hikoya",
+  "title": "СТЕКЛЯННЫЙ ЗАМОК",
+  "genre": "✨ Fantastika",
+  "genreColor": "#7dd3fc",
+  "meta": "5 qism · 25 sahna · To'liq 1-mavsum",
+  "filters": [
+   "hikoya",
+   "fantastika"
+  ],
+  "desc": "Rus tilidagi original qorong'u fantastika: magiya qat'iyan taqiqlangan imperiyada o'tkaziladigan «Pichoq turniri»ga katorga rudniklaridan olib kelingan qilichboz Mira Veylning eski yarasi muz-ko'k nur sochib uyg'onadi. Shisha qal'a, tilsimlar va imperator Valdning sirli qudrati haqidagi 1-mavsum.",
+  "tags": [
+   "✨ Fantastika",
+   "🗡️ Qorong'u fantastika",
+   "🇷🇺 Rus tilida",
+   "5 qism · 25 sahna",
+   "1-mavsum to'liq"
+  ],
+  "accent": "#7dd3fc",
+  "cover": "images/steklyannyy-zamok/cover.jpg",
+  "thumb": "images/steklyannyy-zamok/thumb.jpg",
+  "detail": {
+   "barTitle": "Hikoyalar · Qismlar",
+   "listTitle": null
+  },
+  "reader": "episode",
+  "theme": "sz",
+  "collection": "steklyannyy-zamok",
+  "characters": [
+   {
+    "name": "Мира Вейл",
+    "role": "19 лет · бывшая дворцовая стражница и мечница",
+    "desc": "Серебристо-чёрные волосы, изумрудные глаза, старый шрам через ладонь, тёмно-синий кожаный плащ. Лучшая мечница дворцовой стражи, пока не оказалась в каторжных рудниках Шардона.",
+    "ava": "images/steklyannyy-zamok/mira.jpg",
+    "cls": "mira"
+   },
+   {
+    "name": "Кассиан Норд",
+    "role": "Капитан стражи Стеклянного замка",
+    "desc": "Холодный, суровый воин в серо-чёрных латах. Говорит мало, не повторяет дважды и никогда не отводит взгляда. Именно он приносит Мире предложение императора.",
+    "ava": "images/steklyannyy-zamok/kassian.jpg",
+    "cls": "kassian"
+   },
+   {
+    "name": "Ворон (Кайл)",
+    "role": "Наёмный клинок · опаснейший соперник турнира",
+    "desc": "Длинный тёмно-красный плащ, два чёрных кинжала и шрам через левую бровь и скулу. Никто не знает, откуда он пришёл и кому служит на самом деле. На арене он улыбается чаще остальных — и именно поэтому его боятся.",
+    "ava": "images/steklyannyy-zamok/voron.jpg",
+    "cls": "voron"
+   }
+  ]
+ },
+ {
   "id": "bulutli-kompas",
   "soon": true,
   "title": "BULUTLI KOMPAS",

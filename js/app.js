@@ -497,6 +497,8 @@
   }
 
   function renderDetail(work) {
+    var detailSec = document.getElementById('viewDetail');
+    if (detailSec) detailSec.setAttribute('data-theme', work.theme || '');
     var barTitle = document.getElementById('detailBarTitle');
     if (barTitle) barTitle.textContent = (work.detail && work.detail.barTitle) || 'Qismlar';
 
@@ -560,6 +562,8 @@
     }
     state.epNum = ep.num;
     trackEvent('ep_open', { work: work.title, ep: ep.num });
+    var readerSec = document.getElementById('viewReader');
+    if (readerSec) readerSec.setAttribute('data-theme', work.theme || '');
 
     var tabs = document.getElementById('epTabs');
     var tabsHtml = '';
