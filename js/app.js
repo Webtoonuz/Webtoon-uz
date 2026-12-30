@@ -83,16 +83,14 @@
         keys.push(mk.likePrefix + mk.episodes[k].num + (mk.likeSuffix || ''));
       }
     }
-    var kr = window.WT_MAKTAB && window.WT_MAKTAB.koreys1a;
-    if (kr && kr.episodes) {
-      for (var q = 0; q < kr.episodes.length; q++) {
-        keys.push(kr.likePrefix + kr.episodes[q].num + (kr.likeSuffix || ''));
-      }
-    }
-    var kwb = window.WT_MAKTAB && window.WT_MAKTAB.koreys1aWb;
-    if (kwb && kwb.episodes) {
-      for (var wq = 0; wq < kwb.episodes.length; wq++) {
-        keys.push(kwb.likePrefix + kwb.episodes[wq].num + (kwb.likeSuffix || ''));
+    /* Til kitoblari (Koreys 1A, Ingliz A1, Rus A1): Darslik va Amaliy daftar layk kalitlari */
+    var langKeys = ['koreys1a', 'koreys1aWb', 'ingliz1a', 'ingliz1aWb', 'rus1a', 'rus1aWb'];
+    for (var lk = 0; lk < langKeys.length; lk++) {
+      var lb = window.WT_MAKTAB && window.WT_MAKTAB[langKeys[lk]];
+      if (lb && lb.episodes) {
+        for (var lq = 0; lq < lb.episodes.length; lq++) {
+          keys.push(lb.likePrefix + lb.episodes[lq].num + (lb.likeSuffix || ''));
+        }
       }
     }
     return keys;
@@ -157,7 +155,10 @@
 
   function fallbackPrev() {
     var v = state.view;
-    if (v === 'math') return { view: 'subject', args: { subject: (state.args && state.args.koreys) ? 'koreys-tili' : 'matematika' } };
+    if (v === 'math') {
+      var langSub = (state.args && (state.args.lang || (state.args.koreys ? 'koreys-tili' : ''))) || '';
+      return { view: 'subject', args: { subject: langSub || 'matematika' } };
+    }
     if (v === 'subject') return { view: 'maktab', args: {} };
     if (v === 'reader') return { view: 'detail', args: {} };
     if (v === 'bookReader') return { view: 'bookDetail', args: {} };
@@ -219,7 +220,8 @@
       if (window.WTMaktab) window.WTMaktab.renderSubject(state.args.subject || 'matematika');
     } else if (name === 'math') {
       if (window.WTMaktab) {
-        if (state.args.koreys) window.WTMaktab.openKoreys(state.args.unit || 1, state.args.ep, state.args.wb);
+        var langSubj = state.args.lang || (state.args.koreys ? 'koreys-tili' : '');
+        if (langSubj) window.WTMaktab.openLang(langSubj, state.args.unit || 1, state.args.ep, state.args.wb);
         else window.WTMaktab.openMath(state.args.grade || 1, state.args.ep);
       }
     } else if (name === 'catalog') {
@@ -891,31 +893,12 @@
       return;
     }
 
-    /* Saqlangan: Koreys tili 1A Darslik bo'limi */
-    el = t.closest('[data-saved-koreys]');
+    /* Til kitobi bo'limi (4-ekran va Saqlangan): Darslik yoki Amaliy daftar */
+    el = t.closest('[data-lang-unit]');
     if (el) {
-      navigate('math', { koreys: 1, unit: parseInt(el.getAttribute('data-saved-koreys'), 10) || 1 });
-      return;
-    }
-
-    /* Saqlangan: Koreys tili 1A Amaliy daftar bo'limi */
-    el = t.closest('[data-saved-koreys-wb]');
-    if (el) {
-      navigate('math', { koreys: 1, wb: 1, unit: parseInt(el.getAttribute('data-saved-koreys-wb'), 10) || 1 });
-      return;
-    }
-
-    /* Koreys tili 1A Darslik bo'limi (4-ekran) */
-    el = t.closest('[data-koreys-unit]');
-    if (el) {
-      navigate('math', { koreys: 1, unit: parseInt(el.getAttribute('data-koreys-unit'), 10) || 1 });
-      return;
-    }
-
-    /* Koreys tili 1A Amaliy daftar bo'limi (4-ekran) */
-    el = t.closest('[data-koreys-wb-unit]');
-    if (el) {
-      navigate('math', { koreys: 1, wb: 1, unit: parseInt(el.getAttribute('data-koreys-wb-unit'), 10) || 1 });
+      var largs = { lang: el.getAttribute('data-lang-subject') || '', unit: parseInt(el.getAttribute('data-lang-unit'), 10) || 1 };
+      if (el.getAttribute('data-lang-wb') === '1') largs.wb = 1;
+      navigate('math', largs);
       return;
     }
 

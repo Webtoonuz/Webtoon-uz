@@ -49,8 +49,9 @@ window.WT_MAKTAB = {
    "emoji": "🇬🇧",
    "color": "#4f7cf7",
    "tint": "#e8eefe",
-   "sub": "Tez kunda",
-   "ready": false
+   "sub": "1–2-bo'lim · Darslik + Workbook",
+   "ready": true,
+   "headSub": "Ingliz tili A1 · 1–2-bo'lim · Darslik + Workbook"
   },
   {
    "id": "rus-tili",
@@ -58,8 +59,9 @@ window.WT_MAKTAB = {
    "emoji": "🇷🇺",
    "color": "#8b5cf6",
    "tint": "#efeafe",
-   "sub": "Tez kunda",
-   "ready": false
+   "sub": "1–2-bo'lim · Darslik + Workbook",
+   "ready": true,
+   "headSub": "Rus tili A1 · 1–2-bo'lim · Darslik + Workbook"
   },
   {
    "id": "koreys-tili",

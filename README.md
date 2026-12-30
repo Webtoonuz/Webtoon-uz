@@ -43,12 +43,14 @@ css/hub.css           — hub, Maktab Uz va Matematika (1–4-sinf) uslublari (y
 js/store.js           — layk saqlash yordamchisi (CloudStorage + localStorage)
 js/analytics.js       — analitika (Google Sheets, no-cors POST) + bir martalik tanishuv oynachasi
 js/app.js             — ilova mantig'i (hub, katalog, qidiruv, saqlangan, kitob/hikoya o'quvchilari, kun/tun)
-js/maktab.js          — Maktab Uz: fanlar, 1–11-sinflar, 1–4-sinf Matematika va Koreys tili 1A o'quvchisi, javoblar, PDF, lightbox
+js/maktab.js          — Maktab Uz: fanlar, 1–11-sinflar, 1–4-sinf Matematika va til kitoblari (Koreys 1A, Ingliz A1, Rus A1 — Darslik + Amaliy daftar) o'quvchisi, javoblar, PDF, lightbox
 js/data/maktab-1sinf-matematika.js — 11 fan va 1-sinf Matematika (10 qism, javob kalitlari, like kalitlari)
 js/data/maktab-2sinf-matematika.js — 2-sinf Matematika (10 qism, 100 varaq, javob kalitlari, `WT_MAKTAB.mathByGrade[2]`)
 js/data/maktab-3sinf-matematika.js — 3-sinf Matematika (10 qism, 100 varaq, javob kalitlari, `WT_MAKTAB.mathByGrade[3]`)
 js/data/maktab-4sinf-matematika.js — 4-sinf Matematika (10 qism, 100 varaq, javob kalitlari, `WT_MAKTAB.mathByGrade[4]`)
-js/data/maktab-koreys-1a.js — Koreys tili 1A: 1-bo'lim «인사», 2-bo'lim «교실과 방» (10 sahifadan, like kalitlari `koreys_1a_u1_liked`, `koreys_1a_u2_liked`)
+js/data/maktab-koreys-1a.js — Koreys tili 1A: 1-bo'lim «인사», 2-bo'lim «교실과 방» (10 sahifadan, like kalitlari `koreys_1a_u1_liked`, `koreys_1a_u2_liked`; Amaliy daftar `koreys_1a_wb1_liked`, `koreys_1a_wb2_liked`)
+js/data/maktab-ingliz-a1.js — Ingliz tili A1: 1-bo'lim «Hello! Nice to meet you», 2-bo'lim «Things & Places» (Darslik 10 sahifa, Amaliy daftar 8 sahifa · 30 ball; like kalitlari `ingliz_a1_u1_liked`, `ingliz_a1_u2_liked`, `ingliz_a1_wb1_liked`, `ingliz_a1_wb2_liked`)
+js/data/maktab-rus-a1.js — Rus tili A1: 1-bo'lim «Привет! Знакомство», 2-bo'lim «Моя комната и вещи» (Darslik 10 sahifa, Amaliy daftar 8 sahifa · 30 ball; like kalitlari `rus_a1_u1_liked`, `rus_a1_u2_liked`, `rus_a1_wb1_liked`, `rus_a1_wb2_liked`)
 js/data/works.js      — asarlar katalogi (sarlavha, janr, muqova, filtrlar)
 js/data/sections.js   — Bo'limlar katalogi
 js/data/kitob-bolimlari.js — «Kitoblar» bo'limi: 3 ta rangli bo'lim kartasi (`WT_BOOK_GROUPS` — Moliya va biznes, Shaxsiy rivojlanish, Adabiyot va asarlar; har biri kitob `id` lari ro'yxati bilan)
@@ -82,11 +84,22 @@ images/maktab/3sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760�
 images/maktab/4sinf-matematika/ — 100 varaq (ep1_p1.jpg … ep10_p10.jpg, 760×1014, Webtoon Uz suv belgili)
 images/maktab/koreys-1a/unit1/ — 10 sahifa (p1.jpg … p10.jpg, 760×1014) — 1-bo'lim «인사»
 images/maktab/koreys-1a/unit2/ — 10 sahifa (p1.jpg … p10.jpg, 760×1014) — 2-bo'lim «교실과 방»
+images/maktab/koreys-1a-wb/unit1/ — 8 sahifa (p1.jpg … p8.jpg, 760×1014) — 1-bo'lim Amaliy daftar
+images/maktab/koreys-1a-wb/unit2/ — 8 sahifa (p1.jpg … p8.jpg, 760×1014) — 2-bo'lim Amaliy daftar
+images/maktab/ingliz-a1/unit1|unit2/ — 10 sahifadan (p1.jpg … p10.jpg, 760×1014) — Ingliz tili A1 Darslik
+images/maktab/ingliz-a1-wb/unit1|unit2/ — 8 sahifadan (p1.jpg … p8.jpg, 760×1014) — Ingliz tili A1 Amaliy daftar
+images/maktab/rus-a1/unit1|unit2/ — 10 sahifadan (p1.jpg … p10.jpg, 760×1014) — Rus tili A1 Darslik
+images/maktab/rus-a1-wb/unit1|unit2/ — 8 sahifadan (p1.jpg … p8.jpg, 760×1014) — Rus tili A1 Amaliy daftar
 pdf/maktab/1sinf-matematika/    — 10 ta tayyor A4 PDF (1sinf_matematika_1_qism.pdf … _10_qism.pdf)
 pdf/maktab/2sinf-matematika/    — 10 ta tayyor A4 PDF (2sinf_matematika_1_qism.pdf … _10_qism.pdf)
 pdf/maktab/3sinf-matematika/    — 10 ta tayyor A4 PDF (3sinf_matematika_1_qism.pdf … _10_qism.pdf)
 pdf/maktab/4sinf-matematika/    — 10 ta tayyor A4 PDF (4sinf_matematika_1_qism.pdf … _10_qism.pdf)
 pdf/maktab/koreys-1a/          — 2 ta tayyor A4 PDF (koreys_1a_1_bolim.pdf, koreys_1a_2_bolim.pdf)
+pdf/maktab/koreys-1a-wb/       — 2 ta tayyor A4 PDF (koreys_1a_wb_1_bolim.pdf, koreys_1a_wb_2_bolim.pdf)
+pdf/maktab/ingliz-a1/          — 2 ta tayyor A4 PDF (ingliz_a1_1_bolim.pdf, ingliz_a1_2_bolim.pdf)
+pdf/maktab/ingliz-a1-wb/       — 2 ta tayyor A4 PDF (ingliz_a1_wb_1_bolim.pdf, ingliz_a1_wb_2_bolim.pdf)
+pdf/maktab/rus-a1/             — 2 ta tayyor A4 PDF (rus_a1_1_bolim.pdf, rus_a1_2_bolim.pdf)
+pdf/maktab/rus-a1-wb/          — 2 ta tayyor A4 PDF (rus_a1_wb_1_bolim.pdf, rus_a1_wb_2_bolim.pdf)
 .nojekyll             — GitHub Pages Jekyll'siz, to'g'ridan-to'g'ri xizmat qiladi
 ```
 
