@@ -1,0 +1,3409 @@
+<!DOCTYPE html>
+<html lang="uz" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#171922">
+<title>Fotobudka</title>
+<style>
+:root{
+  --bg:#171922;
+  --bg-deep:#12141c;
+  --card:#202433;
+  --card-2:#262b3d;
+  --line:#333a52;
+  --line-soft:#2a3044;
+  --gold:#d8a94a;
+  --gold-hi:#e9bf63;
+  --gold-dim:#a98235;
+  --cream:#faf8f3;
+  --text:#f3f1ea;
+  --muted:#9aa2b8;
+  --muted-2:#737b93;
+  --green:#4fc08d;
+  --red:#e25555;
+  --radius:20px;
+  --font:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-t:env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{background:#12141c;color-scheme:dark;-webkit-text-size-adjust:100%;}
+body{margin:0;min-height:100dvh;background:radial-gradient(1200px 720px at 50% -10%, #202538 0%, #171922 55%, #12141c 100%);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+[hidden]{display:none !important;}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
+button:disabled{cursor:not-allowed;}
+input,select{font-family:inherit;}
+button,input,span,a,div{-webkit-tap-highlight-color:transparent;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.gold{color:var(--gold-hi);}
+
+/* Screens */
+.screen{display:none;min-height:100dvh;width:100%;}
+.screen.active{display:flex;flex-direction:column;animation:screenIn .26s ease;}
+@keyframes screenIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.shell{width:100%;max-width:1280px;margin:0 auto;padding:max(12px,var(--safe-t)) 16px calc(14px + var(--safe-b));display:flex;flex-direction:column;flex:1;min-height:100dvh;}
+
+/* Shared buttons */
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:none;background:linear-gradient(180deg,#e5bb60,#c8963a);color:#1b1a16;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(216,169,74,.24), inset 0 1px rgba(255,255,255,.35);transition:transform .08s ease, filter .15s ease;text-decoration:none;line-height:1.15;}
+.btn-gold:active{transform:scale(.98);}
+.btn-gold:disabled{background:#3a3f52;color:#7e8498;box-shadow:none;}
+.btn-dark{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:16px;text-decoration:none;transition:transform .08s ease, background .15s ease;}
+.btn-dark:active{transform:scale(.98);background:#2e3449;}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:transparent;border:1px solid var(--line-soft);color:var(--muted);font-weight:600;font-size:14.5px;text-decoration:none;}
+.btn-ghost:active{background:rgba(255,255,255,.05);}
+.btn-mini{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:transparent;border:1px solid var(--line-soft);color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;}
+.btn-mini:active{background:rgba(255,255,255,.05);}
+.btn-danger-solid{background:linear-gradient(180deg,#e96565,#c84444) !important;color:#fff !important;box-shadow:0 8px 24px rgba(226,85,85,.3) !important;}
+
+/* Top bars */
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:max(10px,var(--safe-t)) 0 10px;}
+.btn-back{justify-self:start;display:inline-flex;align-items:center;gap:5px;min-height:46px;padding:0 16px 0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:14px;white-space:nowrap;}
+.btn-back:active{background:#2a3044;}
+.topbar-title{margin:0;justify-self:center;text-align:center;font-size:clamp(16px,2.4vh,23px);font-weight:800;letter-spacing:.1px;}
+.topbar-side{justify-self:end;min-width:1px;}
+
+/* ============ LOCK SCREEN ============ */
+.lock-screen{justify-content:center;align-items:center;padding:20px 16px calc(20px + var(--safe-b));}
+.lock-wrap{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;}
+.lock-emblem{width:104px;height:104px;border-radius:50%;border:2.5px solid var(--gold);background:radial-gradient(circle at 50% 35%,#2a3044,#1b1f2c 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(32,36,51,.45);}
+.lock-emblem svg{width:58px;height:auto;}
+.lock-brand{margin:6px 0 0;font-size:clamp(26px,5vh,36px);font-weight:900;letter-spacing:1.2px;}
+.lock-sub{margin:0;color:var(--muted);font-size:14px;line-height:1.4;}
+.lock-card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:6px;box-shadow:0 24px 60px rgba(0,0,0,.4);text-align:left;}
+.lock-label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;letter-spacing:.2px;}
+.lock-input-row{display:flex;gap:8px;}
+.lock-input{flex:1;min-width:0;height:54px;background:#171a24;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;color:var(--text);font-family:var(--mono);font-weight:700;font-size:17px;letter-spacing:1px;outline:none;text-transform:uppercase;}
+.lock-input:focus{border-color:var(--gold);}
+.lock-btn{min-height:54px;padding:0 22px;font-size:16px;flex:none;}
+.lock-hint{margin-top:12px;font-size:12.5px;color:var(--muted-2);text-align:center;}
+.lock-hint b{color:var(--gold-hi);font-family:var(--mono);letter-spacing:.5px;}
+.lock-foot{font-size:12px;color:var(--muted-2);}
+.inline-msg{min-height:20px;font-size:13px;margin-top:8px;line-height:1.4;}
+.inline-msg.ok{color:#6fe0aa;}
+.inline-msg.err{color:#ff8585;}
+
+/* ============ SCREEN 1: STANDBY ============ */
+.status-bar{display:flex;align-items:center;gap:8px;background:rgba(32,36,51,.9);border:1px solid var(--line);border-radius:16px;padding:8px 11px;font-size:11.5px;font-weight:600;min-width:0;}
+.status-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;line-height:1;min-width:0;}
+.status-item svg{width:15px;height:15px;flex:none;}
+.status-loc{flex:1 1 auto;min-width:0;justify-content:flex-start;background:none;border:0;padding:6px 4px;margin:-6px -4px;min-height:44px;color:var(--text);font:inherit;font-weight:600;font-size:inherit;}
+.status-loc svg{color:var(--gold);}
+.status-loc:active{opacity:.75;}
+#s1-location{overflow:hidden;text-overflow:ellipsis;}
+.status-net,.status-paper{flex:0 0 auto;}
+.status-net .sig{color:var(--green);}
+.status-net.offline .sig{color:#868da3;}
+.status-net.offline #s1-net{color:#ff9a9a;}
+.status-paper.low{color:#f3a85a;}
+.status-paper.low svg rect:first-child{fill:#f3a85a;}
+.standby-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.4vh,34px);padding:clamp(10px,2vh,22px) 0;cursor:pointer;border-radius:28px;min-height:0;}
+.standby-main:active .cta-start{transform:scale(.98);}
+.logo-badge{position:relative;width:min(78vw,44vh,360px);aspect-ratio:1/1;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 50% 28%,#2a3146,#1b1f2d 72%);box-shadow:0 0 0 12px rgba(32,36,51,.55),0 0 0 24px rgba(32,36,51,.26),0 10px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;padding:5%;overflow:hidden;text-align:center;}
+.cam-emblem{width:clamp(62px,11vh,96px);height:auto;display:block;margin-bottom:3%;}
+.logo-img{max-width:58%;max-height:40%;object-fit:contain;display:block;margin-bottom:3%;}
+.logo-badge.has-logo .cam-emblem{display:none;}
+.logo-badge.has-logo .logo-title{font-size:clamp(16px,2.8vh,25px);margin-top:2%;}
+.logo-badge.has-logo .logo-sub{display:none;}
+.logo-title{font-size:clamp(26px,5.4vh,44px);font-weight:900;letter-spacing:.5px;line-height:1.04;}
+.logo-sub{font-size:clamp(11px,1.6vh,14px);color:var(--muted);}
+.cta-start{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 clamp(26px,5vw,52px);border-radius:999px;background:linear-gradient(180deg,#e5bb60,#c8963a);color:#1b1a16;font-weight:800;font-size:clamp(17px,2.7vh,25px);box-shadow:0 10px 30px rgba(216,169,74,.26), inset 0 1px rgba(255,255,255,.35);text-align:center;transition:transform .08s ease;max-width:100%;}
+.support-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:12px 14px;font-size:clamp(12px,1.7vh,15.5px);text-align:center;line-height:1.35;}
+.sup-muted{color:var(--muted);}
+.sup-phone{color:var(--text);font-weight:800;font-family:var(--mono);letter-spacing:.2px;}
+
+/* ============ SCREEN 2: FRAMES ============ */
+.frame-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.2vw,28px);width:100%;max-width:1120px;margin:0 auto;padding:2px 0 10px;align-items:stretch;min-width:0;}
+.frame-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;text-align:center;padding:clamp(14px,2vw,24px) clamp(10px,2vw,22px);background:linear-gradient(180deg,#212637,#1d2130);border:2px solid var(--line);border-radius:24px;color:var(--text);font-family:inherit;min-width:0;transition:border-color .15s ease, transform .12s ease, box-shadow .15s ease;}
+.frame-card:hover,.frame-card:focus-visible{border-color:var(--gold);box-shadow:0 0 0 1px rgba(216,169,74,.35),0 18px 40px rgba(0,0,0,.35);transform:translateY(-2px);}
+.frame-card:active{transform:scale(.985);}
+.paper-wrap{position:relative;display:inline-block;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0;}
+.frame-mini{display:block;height:min(58vh,540px);width:auto;max-width:100%;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.45);}
+.mm-tag{position:absolute;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.2px;background:rgba(23,25,34,.88);padding:2px 6px;border-radius:6px;border:1px solid rgba(216,169,74,.3);line-height:1.25;white-space:nowrap;}
+.mm-top{top:-14px;left:50%;transform:translateX(-50%);}
+.mm-side{left:calc(100% + 8px);top:50%;transform:translateY(-50%);}
+.frame-info{display:flex;flex-direction:column;gap:4px;}
+.frame-name{font-size:clamp(16px,2.2vh,21px);font-weight:800;line-height:1.2;}
+.frame-desc{font-size:clamp(12px,1.6vh,14px);color:var(--muted);line-height:1.35;}
+.frame-desc .dot{color:var(--gold-dim);}
+.frame-select{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:100%;max-width:250px;padding:0 30px;border-radius:999px;background:linear-gradient(180deg,#e5bb60,#c8963a);color:#1b1a16;font-weight:800;font-size:16px;margin-top:2px;box-shadow:0 8px 22px rgba(216,169,74,.2), inset 0 1px rgba(255,255,255,.35);}
+
+/* ============ SCREEN 3: CAMERA ============ */
+.shot-badge{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(216,169,74,.1);color:var(--gold-hi);font-weight:800;font-size:14px;white-space:nowrap;font-family:var(--mono);}
+.cam-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);padding:4px 0;min-height:0;}
+.cam-center{display:flex;flex-direction:column;align-items:center;min-width:0;}
+.cam-side{width:150px;flex:none;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:16px 14px;text-align:center;}
+.cam-side-k{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;}
+.cam-side-v{font-size:17px;font-weight:800;}
+.viewfinder{position:relative;width:min(86vw,56vh,470px);aspect-ratio:1/1;border-radius:24px;border:2px solid var(--gold);background:radial-gradient(circle at 50% 35%,#2c3349,#1e2230 72%);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4);}
+.vf-canvas{width:100%;height:100%;display:block;}
+.vf-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.vf-silhouette{width:64%;height:auto;display:block;}
+.vf-size{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.4px;}
+.vf-corner{position:absolute;width:26px;height:26px;border:3px solid rgba(255,255,255,.92);z-index:3;}
+.vf-corner.tl{top:12px;left:12px;border-right:none;border-bottom:none;border-top-left-radius:4px;}
+.vf-corner.tr{top:12px;right:12px;border-left:none;border-bottom:none;border-top-right-radius:4px;}
+.vf-corner.bl{bottom:12px;left:12px;border-right:none;border-top:none;border-bottom-left-radius:4px;}
+.vf-corner.br{bottom:12px;right:12px;border-left:none;border-top:none;border-bottom-right-radius:4px;}
+.countdown{position:absolute;top:12px;right:12px;width:clamp(46px,7vw,60px);height:clamp(46px,7vw,60px);border-radius:50%;border:3px solid var(--gold);background:rgba(20,22,31,.92);color:var(--gold-hi);font-family:var(--mono);font-size:clamp(21px,3.6vw,29px);font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.7);transition:opacity .14s ease, transform .14s ease;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.35);line-height:1;pointer-events:none;}
+.countdown.show{opacity:1;transform:scale(1);}
+.countdown.pop{animation:cdPop .38s ease;}
+@keyframes cdPop{0%{transform:scale(1.28);}100%{transform:scale(1);}}
+.vf-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(20,22,31,.58);z-index:4;font-weight:800;font-size:clamp(18px,3vh,24px);color:var(--gold-hi);text-align:center;padding:16px;}
+.cam-status{text-align:center;margin-top:14px;max-width:560px;}
+.cam-status-main{font-weight:700;font-size:clamp(14px,2vh,19px);line-height:1.3;}
+.cam-status-sub{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35;}
+.cam-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:4px 0 8px;}
+.cam-btn{min-height:56px;padding:0 24px;font-size:clamp(15px,2vh,17px);font-weight:700;border-radius:999px;}
+#s3-shoot{min-width:280px;}
+#s3-shoot:disabled{opacity:.7;}
+
+/* ============ SCREEN 4: FINAL ============ */
+.final-layout{flex:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);align-items:center;width:100%;max-width:1160px;margin:0 auto;padding:2px 0 8px;min-height:0;}
+.paper-stage{display:flex;justify-content:center;align-items:center;min-width:0;}
+.paper-col{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%;}
+.paper-box{position:relative;display:inline-block;line-height:0;max-width:100%;border-radius:10px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.5),0 0 0 1px rgba(250,248,243,.16);background:#faf8f3;}
+#paper-canvas{display:block;max-height:min(70vh,740px);max-width:100%;width:auto;height:auto;}
+.paper-caption{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center;line-height:1.35;}
+.memory-overlay{position:absolute;box-sizing:border-box;margin:0;padding:0 8px;border:2px solid transparent;border-radius:12px;background:transparent;color:transparent;caret-color:var(--gold);font-family:var(--font);font-weight:700;font-size:16px;text-align:center;outline:none;}
+.memory-overlay::placeholder{color:transparent;}
+.memory-overlay.focused{background:rgba(250,248,243,.97);color:#232733;border-color:var(--gold);box-shadow:0 0 0 4px rgba(216,169,74,.3);}
+.memory-overlay.focused::placeholder{color:#9a958b;}
+.controls-col{display:flex;flex-direction:column;gap:clamp(10px,1.7vh,16px);width:100%;max-width:560px;justify-self:center;}
+.panel-card{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:clamp(12px,2vh,18px);}
+.panel-label{font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:10px;}
+.retake-row{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-outline-gold{flex:1 1 170px;min-height:48px;padding:0 16px;border-radius:999px;background:rgba(216,169,74,.08);border:1.5px solid var(--gold);color:var(--gold-hi);font-weight:800;font-size:15px;}
+.btn-outline-gold:active{background:rgba(216,169,74,.18);}
+.btn-outline-gold:disabled{border-color:var(--line);color:var(--muted-2);background:transparent;font-weight:600;}
+.copies-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.copy-btn{height:52px;border-radius:14px;background:var(--card-2);border:1.5px solid var(--line);color:var(--text);font-weight:700;font-size:15px;}
+.copy-btn:active{transform:scale(.97);}
+.copy-btn.active{background:linear-gradient(180deg,#e5bb60,#c8963a);color:#1b1a16;border-color:transparent;box-shadow:0 6px 18px rgba(216,169,74,.22);}
+.print-block{display:flex;flex-direction:column;}
+#print-btn{width:100%;min-height:64px;font-size:clamp(18px,2.6vh,23px);}
+.print-warn{margin-top:8px;font-size:13px;color:#ff8a8a;text-align:center;line-height:1.4;}
+.utility-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;}
+
+/* ============ EMOJI STRIP ============ */
+.emoji-strip{position:fixed;z-index:120;display:none;flex-wrap:wrap;justify-content:center;gap:2px;padding:6px 8px;background:#262b3d;border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 16px 44px rgba(0,0,0,.55);max-width:calc(100vw - 16px);width:max-content;}
+.emoji-strip.show{display:flex;}
+.emoji-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font-size:25px;line-height:1;cursor:pointer;user-select:none;-webkit-user-select:none;}
+.emoji-btn:active{background:rgba(216,169,74,.22);transform:scale(.94);}
+
+/* ============ TOASTS & FLASH ============ */
+.toast{position:fixed;left:50%;bottom:calc(26px + var(--safe-b));transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;background:#23283a;border:1.5px solid var(--gold);border-radius:18px;padding:13px 22px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:130;max-width:calc(100vw - 24px);text-align:center;}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.toast-main{font-weight:800;font-size:16px;color:var(--text);white-space:nowrap;}
+.toast-link{font-size:13px;color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px;padding:5px 8px;}
+.mini-toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,10px);opacity:0;transition:opacity .2s ease, transform .2s ease;background:#23283a;border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:140;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;}
+.mini-toast.show{opacity:1;transform:translate(-50%,0);}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:150;}
+.flash.go{animation:flashAnim .5s ease-out;}
+@keyframes flashAnim{0%{opacity:.92;}100%{opacity:0;}}
+
+/* ============ MODALS ============ */
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100;}
+.modal.open{display:flex;}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;width:100%;max-width:380px;box-shadow:0 30px 80px rgba(0,0,0,.55);max-height:calc(100dvh - 24px);overflow-y:auto;animation:popIn .18s ease;}
+@keyframes popIn{from{opacity:0;transform:scale(.95) translateY(8px);}to{opacity:1;transform:none;}}
+.modal-card h3{margin:0 0 6px;font-size:19px;font-weight:800;text-align:center;}
+.modal-sub{margin:0 0 14px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.45;}
+.modal-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px;}
+.modal-icon{width:44px;height:44px;border-radius:14px;background:rgba(216,169,74,.12);border:1px solid rgba(216,169,74,.3);display:flex;align-items:center;justify-content:center;flex:none;}
+.modal-head h3{text-align:left;margin:0;}
+.modal-head .modal-sub{text-align:left;margin:2px 0 0;}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:14px 0 2px;}
+.pin-dots span{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:transparent;transition:background .12s ease, border-color .12s ease;}
+.pin-dots span.on{background:var(--gold);border-color:var(--gold);}
+.pin-msg{min-height:22px;text-align:center;font-size:13px;color:#ff8585;margin:6px 0 2px;}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px;}
+.pin-pad button{height:58px;border-radius:16px;background:var(--card-2);border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:22px;font-weight:700;}
+.pin-pad button:active{background:#333a52;transform:scale(.97);}
+.pin-pad .pin-fn{font-size:14px;font-family:var(--font);font-weight:700;color:var(--muted);}
+.pin-cancel{width:100%;margin-top:12px;}
+.shake{animation:shakeAnim .32s ease;}
+@keyframes shakeAnim{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+.confirm-actions .btn-gold,.confirm-actions .btn-dark{width:100%;min-height:50px;padding:0 12px;font-size:15.5px;}
+.confirm-card h3{margin-top:4px;}
+.confirm-card .modal-sub{margin-bottom:4px;font-size:14px;}
+.crop-card{max-width:460px;}
+.crop-stage{width:min(78vw,330px);aspect-ratio:1/1;margin:0 auto 12px;position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--gold);background:#11131b;touch-action:none;cursor:grab;}
+.crop-stage:active{cursor:grabbing;}
+#crop-canvas{width:100%;height:100%;display:block;}
+.crop-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px);background-size:33.333% 33.333%;opacity:.65;}
+.crop-zoom-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-weight:600;}
+.crop-zoom-row input{flex:1;accent-color:var(--gold);height:40px;}
+.crop-msg{min-height:20px;text-align:center;font-size:13px;color:#ff8585;margin-top:6px;}
+.print-card{max-width:420px;}
+.print-preview-wrap{background:#11131b;border-radius:16px;padding:12px;display:flex;justify-content:center;max-height:44vh;overflow:auto;margin-bottom:12px;}
+.print-preview-wrap img{max-height:42vh;width:auto;max-width:100%;border-radius:6px;display:block;}
+.print-dl-row{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.print-dl-row .btn-gold,.print-dl-row .btn-dark{width:100%;min-height:50px;font-size:15.5px;padding:0 14px;}
+.print-card .btn-ghost{width:100%;}
+
+/* ============ ADMIN PANEL ============ */
+.admin-wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;min-height:100dvh;}
+.admin-head{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(23,25,34,.99) 78%,rgba(23,25,34,0));padding-top:max(12px,var(--safe-t));padding-bottom:6px;}
+.admin-title-row{display:flex;align-items:center;gap:10px;padding:2px 2px 0;}
+.admin-badge{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#1b1a16;background:var(--gold);border-radius:999px;padding:4px 10px;line-height:1.2;}
+.admin-title-row h2{margin:0;font-size:clamp(20px,3vh,26px);font-weight:900;}
+.admin-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.admin-tabs::-webkit-scrollbar{display:none;}
+.admin-tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:14px;white-space:nowrap;}
+.admin-tab.active{background:linear-gradient(180deg,#e5bb60,#c8963a);color:#1b1a16;border-color:transparent;}
+.admin-body{flex:1;padding-bottom:14px;}
+.admin-panel{display:none;}
+.admin-panel.active{display:block;animation:screenIn .2s ease;}
+.admin-card{background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:clamp(14px,2vw,22px);margin-bottom:14px;}
+.admin-card h3{margin:0 0 4px;font-size:17px;font-weight:800;}
+.card-sub{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.4;}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600;}
+.field input,.field select{width:100%;height:48px;background:#171a24;border:1px solid var(--line);border-radius:12px;padding:0 14px;color:var(--text);font-size:15px;outline:none;min-width:0;}
+.field input:focus,.field select:focus{border-color:var(--gold);}
+.field input::placeholder{color:#5e667d;}
+.field-hint{font-size:12px;color:var(--muted-2);margin-top:5px;line-height:1.35;}
+.row-gap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.logo-admin-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+#ad-logo-preview{width:88px;height:88px;border-radius:16px;background:#faf8f3;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line);flex:none;padding:6px;}
+#ad-logo-preview img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.note{display:flex;gap:8px;font-size:13px;line-height:1.5;color:var(--muted);background:rgba(216,169,74,.06);border:1px solid rgba(216,169,74,.18);border-radius:14px;padding:10px 12px;margin-top:12px;}
+.note b{color:var(--gold-hi);font-weight:700;}
+.note-ic{flex:none;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--gold-hi);margin-top:1px;}
+.pin-current-line{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:10px;}
+.pin-current-line b{font-family:var(--mono);font-size:18px;color:var(--gold-hi);letter-spacing:2px;}
+.switch-row{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;padding:6px 0;color:var(--text);font-size:15px;font-weight:600;text-align:left;}
+.switch{width:54px;height:32px;border-radius:999px;background:#2a3044;border:1px solid var(--line);position:relative;flex:none;transition:background .2s ease, border-color .2s ease;}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#8a92a8;transition:left .2s ease, background .2s ease;}
+.switch-row[aria-checked="true"] .switch{background:rgba(216,169,74,.3);border-color:var(--gold);}
+.switch-row[aria-checked="true"] .switch::after{left:25px;background:var(--gold-hi);}
+.seg{display:flex;flex-wrap:wrap;gap:8px;}
+.seg-btn{min-height:44px;padding:0 15px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);color:var(--text);font-weight:600;font-size:14px;}
+.seg-btn.active{background:linear-gradient(180deg,#e5bb60,#c8963a);color:#1b1a16;border-color:transparent;font-weight:800;}
+.paper-big{font-family:var(--mono);font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--gold-hi);line-height:1.1;}
+.paper-sub{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.4;}
+.paper-bar-wrap{height:16px;border-radius:999px;background:#12151f;border:1px solid var(--line-soft);overflow:hidden;margin:14px 0 8px;}
+.paper-bar-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#c8963a,#e5bb60);transition:width .3s ease;}
+.paper-bar-wrap.low .paper-bar-fill{background:linear-gradient(90deg,#c74d4d,#f08a5a);}
+.paper-state{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.4;}
+.paper-bar-wrap.low + .paper-state{color:#f3a85a;}
+.slider-row{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;margin:10px 0;}
+.slider-row label{font-size:14px;font-weight:600;color:var(--text);}
+.slider-row input[type=range]{width:100%;accent-color:var(--gold);height:40px;}
+.slider-val{font-family:var(--mono);font-weight:800;color:var(--gold-hi);text-align:right;font-size:14px;}
+.quality-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:center;}
+.quality-canvas{width:min(100%,250px);aspect-ratio:1/1;border-radius:16px;border:1px solid var(--line);background:#faf8f3;display:block;margin:0 auto;}
+.quality-caption{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;font-family:var(--mono);}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.stat-tile{background:#1a1e2b;border:1px solid var(--line-soft);border-radius:16px;padding:14px;min-width:0;}
+.stat-k{font-size:12px;color:var(--muted);margin-bottom:6px;line-height:1.3;}
+.stat-v{font-family:var(--mono);font-weight:800;font-size:clamp(17px,2.4vw,21px);color:var(--text);line-height:1.2;word-break:break-word;}
+.stat-v.gold{color:var(--gold-hi);}
+.cost-line{margin-top:12px;font-size:13.5px;color:var(--muted);line-height:1.45;}
+.cost-line b{color:var(--gold-hi);font-family:var(--mono);}
+.hist-title{font-size:14px;font-weight:800;margin:16px 0 8px;}
+.hist-list{display:flex;flex-direction:column;gap:6px;}
+.hist-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1a1e2b;border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);}
+.hist-row b{font-family:var(--mono);color:var(--text);font-weight:700;}
+.hist-row .hist-code{margin-left:auto;font-family:var(--mono);color:var(--gold-hi);font-weight:700;}
+.empty-note{font-size:13px;color:var(--muted-2);padding:10px 2px;}
+.id-form{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:12px;align-items:end;}
+.id-form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;}
+.id-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;background:#1a1e2b;border:1px solid var(--line-soft);border-radius:14px;margin-top:8px;}
+.id-main{flex:1;min-width:150px;}
+.id-code{font-family:var(--mono);font-weight:800;font-size:16px;letter-spacing:.4px;color:var(--text);}
+.id-meta{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35;}
+.id-pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent;}
+.id-pill.active{background:rgba(79,192,141,.14);color:#6fe0aa;border-color:rgba(79,192,141,.4);}
+.id-pill.blocked{background:rgba(226,85,85,.14);color:#ff8585;border-color:rgba(226,85,85,.4);}
+.id-pill.expired{background:rgba(240,163,74,.14);color:#f3b264;border-color:rgba(240,163,74,.4);}
+.id-actions{display:flex;gap:6px;}
+.id-btn{min-height:40px;padding:0 12px;font-size:12.5px;}
+.id-btn.danger{color:#ff8585;border-color:rgba(226,85,85,.35);}
+.admin-foot{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;padding:18px 0 calc(14px + var(--safe-b));background:linear-gradient(180deg,rgba(23,25,34,0),rgba(23,25,34,.99) 30%);z-index:20;}
+.admin-foot .btn-gold{flex:1 1 220px;min-height:52px;font-size:16px;padding:0 18px;}
+.btn-exit{flex:1 1 170px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:999px;background:rgba(226,85,85,.1);border:1.5px solid rgba(226,85,85,.65);color:#ff8b8b;font-weight:800;font-size:16px;}
+.btn-exit:active{background:rgba(226,85,85,.2);}
+.frame-admin-wrap{display:flex;justify-content:center;margin-bottom:16px;}
+#ad-frame-preview{height:min(40vh,340px);width:auto;max-width:100%;border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.4);display:block;}
+
+/* ============ WIDE (>= 900px) ============ */
+@media (min-width:900px){
+  .shell{padding:max(16px,var(--safe-t)) 34px calc(18px + var(--safe-b));}
+  .status-bar{padding:11px 16px;font-size:15px;gap:12px;}
+  .status-item svg{width:18px;height:18px;}
+  .support-bar{padding:14px 18px;}
+  .topbar{padding:max(14px,var(--safe-t)) 0 12px;}
+}
+@media (min-width:1100px){
+  .admin-wrap{padding:0 24px;}
+}
+
+/* ============ PHONE / NARROW ============ */
+@media (max-width:899px){
+  .cam-side{display:none;}
+}
+@media (max-width:760px){
+  .shell{padding:max(10px,var(--safe-t)) 12px calc(12px + var(--safe-b));}
+  .frame-grid{grid-template-columns:1fr;gap:14px;align-items:start;}
+  .frame-mini{height:min(42vh,360px);}
+  .frame-card{padding:16px 14px 14px;}
+  .final-layout{grid-template-columns:1fr;align-items:start;gap:14px;padding-bottom:8px;}
+  #paper-canvas{max-height:min(40vh,390px);}
+  .controls-col{max-width:100%;}
+  .cam-controls .cam-btn{flex:1 1 100%;width:100%;min-width:0 !important;}
+  .cam-btn{min-height:52px;}
+  .btn-back{padding:0 13px 0 9px;font-size:13.5px;min-height:44px;}
+  .shot-badge{padding:0 12px;font-size:12.5px;min-height:40px;}
+  .field-grid{grid-template-columns:1fr;}
+  .quality-grid{grid-template-columns:1fr;gap:14px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .id-form{grid-template-columns:1fr;}
+  .slider-row{grid-template-columns:86px 1fr 40px;}
+  .lock-card{padding:16px;}
+  .mm-tag{font-size:10px;padding:2px 5px;}
+  .mm-side{left:calc(100% + 5px);}
+  .toast{bottom:calc(18px + var(--safe-b));padding:11px 16px;}
+  .toast-main{font-size:15px;}
+}
+@media (max-width:480px){
+  .status-bar{font-size:10px;gap:4px;padding:6px 8px;}
+  .status-item{gap:3px;}
+  .status-item svg{width:12px;height:12px;}
+  .status-loc{padding:6px 2px;margin:-6px -2px;}
+}
+@media (max-width:370px){
+  .status-bar{font-size:10px;gap:4px;padding:6px 7px;}
+  .status-item svg{width:12px;height:12px;}
+  .lock-input-row{flex-direction:column;}
+  .lock-btn{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOCK SCREEN ================= -->
+<section id="lock-screen" class="screen lock-screen">
+  <div class="lock-wrap">
+    <div class="lock-emblem">
+      <svg viewBox="0 0 124 100" aria-hidden="true">
+        <rect x="10" y="21" width="104" height="69" rx="15" fill="#faf8f3"/>
+        <rect x="73" y="12" width="27" height="14" rx="5" fill="#faf8f3"/>
+        <rect x="84" y="25" width="20" height="8" rx="2.5" fill="#d8a94a"/>
+        <circle cx="62" cy="55" r="22" fill="#202433"/>
+        <circle cx="62" cy="55" r="13.5" fill="#d8a94a"/>
+      </svg>
+    </div>
+    <h1 class="lock-brand">FOTOBUDKA</h1>
+    <p class="lock-sub" id="lock-sub">Yopiq kiosk tizimi</p>
+    <div class="lock-card">
+      <label class="lock-label" for="lock-id-input">ID / Litsenziya kirish</label>
+      <div class="lock-input-row">
+        <input id="lock-id-input" class="lock-input" type="text" placeholder="Masalan: DEMO-2027" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button id="lock-submit" class="btn-gold lock-btn" type="button">Kirish</button>
+      </div>
+      <div id="lock-msg" class="inline-msg" role="alert"></div>
+      <div class="lock-hint">Sinov uchun demo ID: <b>DEMO-2027</b></div>
+    </div>
+    <div class="lock-foot">Fotobudka kiosk · 300 dpi · Brother DK-22205 (62 mm)</div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 1: STANDBY ================= -->
+<section id="screen-1" class="screen">
+  <div class="shell">
+    <header class="status-bar">
+      <button id="loc-btn" class="status-item status-loc" type="button" aria-label="Geolokatsiya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2C8.3 2.2 5.4 5.1 5.4 8.8c0 4.9 6.6 12 6.6 12s6.6-7.1 6.6-12c0-3.7-2.9-6.6-6.6-6.6zm0 9.1a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+        <span id="s1-location">Toshkent · Chilonzor</span>
+      </button>
+      <div class="status-item status-net" id="s1-net-wrap">
+        <svg class="sig" viewBox="0 0 20 16" aria-hidden="true">
+          <rect x="1" y="10" width="3" height="5" rx="1" fill="currentColor"/>
+          <rect x="5.8" y="7.5" width="3" height="7.5" rx="1" fill="currentColor"/>
+          <rect x="10.6" y="4.8" width="3" height="10.2" rx="1" fill="currentColor"/>
+          <rect x="15.4" y="2" width="3" height="13" rx="1" fill="currentColor"/>
+        </svg>
+        <span id="s1-net">Internet: 85%</span>
+      </div>
+      <div class="status-item status-paper" id="s1-paper-wrap">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="3.2" y="2.2" width="13.6" height="15.6" rx="2.6" fill="#eef0f5"/>
+          <rect x="6" y="6.2" width="8" height="1.7" rx=".85" fill="#202433"/>
+          <rect x="6" y="9.4" width="8" height="1.7" rx=".85" fill="#202433"/>
+          <rect x="6" y="12.6" width="5.4" height="1.7" rx=".85" fill="#202433"/>
+        </svg>
+        <span id="s1-paper">Qog'oz: 327 / 327 ta</span>
+      </div>
+    </header>
+
+    <main id="standby-main" class="standby-main" role="button" tabindex="0" aria-label="Boshlash uchun ekranga bosing">
+      <div class="logo-badge" id="s1-badge">
+        <img id="s1-logo-img" class="logo-img" alt="Logo" hidden>
+        <svg id="s1-cam-svg" class="cam-emblem" viewBox="0 0 124 100" aria-hidden="true">
+          <rect x="10" y="21" width="104" height="69" rx="15" fill="#faf8f3"/>
+          <rect x="73" y="12" width="27" height="14" rx="5" fill="#faf8f3"/>
+          <rect x="84" y="25" width="20" height="8" rx="2.5" fill="#d8a94a"/>
+          <circle cx="62" cy="55" r="22" fill="#202433"/>
+          <circle cx="62" cy="55" r="13.5" fill="#d8a94a"/>
+        </svg>
+        <div id="s1-brand-title" class="logo-title"><span>SIZNING</span> <span class="gold">LOGONGIZ</span></div>
+        <div id="s1-brand-sub" class="logo-sub">Admin paneldan almashtiriladi</div>
+      </div>
+      <div class="cta-start" id="s1-cta">Boshlash uchun ekranga bosing</div>
+    </main>
+
+    <footer class="support-bar">
+      <span class="sup-muted">Aloqa / texnik yordam:</span>
+      <span id="s1-phone" class="sup-phone">+998 90 123-45-67</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ================= SCREEN 2: FRAME SELECTION ================= -->
+<section id="screen-2" class="screen">
+  <div class="shell">
+    <header class="topbar">
+      <button class="btn-back" id="s2-back" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Orqaga
+      </button>
+      <h2 class="topbar-title">Ramka turini tanlang</h2>
+      <div class="topbar-side"></div>
+    </header>
+
+    <div class="frame-grid">
+      <button class="frame-card" id="frame-card-1" type="button">
+        <span class="paper-wrap">
+          <span class="mm-tag mm-top">62 mm</span>
+          <canvas id="frame-mini-1" class="frame-mini" width="696" height="1098"></canvas>
+          <span class="mm-tag mm-side">90 mm</span>
+        </span>
+        <span class="frame-info">
+          <span class="frame-name">1 talik ramka · 62 × 90 mm</span>
+          <span class="frame-desc">1 ta 54 × 54 mm surat <span class="dot">·</span> 300 dpi: 638 × 638 px</span>
+        </span>
+        <span class="frame-select">Tanlash</span>
+      </button>
+
+      <button class="frame-card" id="frame-card-2" type="button">
+        <span class="paper-wrap">
+          <span class="mm-tag mm-top">62 mm</span>
+          <canvas id="frame-mini-2" class="frame-mini" width="696" height="1783"></canvas>
+          <span class="mm-tag mm-side">148 mm</span>
+        </span>
+        <span class="frame-info">
+          <span class="frame-name">2 talik ramka · 62 × 148 mm</span>
+          <span class="frame-desc">2 ta 54 × 54 mm surat <span class="dot">·</span> 4 mm oraliq (bir xil o'lcham)</span>
+        </span>
+        <span class="frame-select">Tanlash</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 3: CAMERA ================= -->
+<section id="screen-3" class="screen">
+  <div class="shell">
+    <header class="topbar">
+      <button class="btn-back" id="s3-back" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Orqaga
+      </button>
+      <h2 class="topbar-title">Surat olish</h2>
+      <div class="shot-badge" id="s3-badge">Rasm: 1 / 1</div>
+    </header>
+
+    <div class="cam-stage">
+      <div class="cam-side">
+        <div class="cam-side-k">Kvadrat format</div>
+        <div class="cam-side-v">54 × 54 mm</div>
+      </div>
+
+      <div class="cam-center">
+        <div class="viewfinder" id="viewfinder">
+          <span class="vf-corner tl"></span><span class="vf-corner tr"></span><span class="vf-corner bl"></span><span class="vf-corner br"></span>
+          <div class="vf-placeholder" id="vf-placeholder">
+            <svg class="vf-silhouette" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="78" r="34" fill="#98a2ba"/>
+              <path d="M38 172c0-31 27-52 62-52s62 21 62 52z" fill="#98a2ba"/>
+            </svg>
+            <div class="vf-size">54 × 54 mm</div>
+          </div>
+          <canvas id="vf-canvas" class="vf-canvas" width="638" height="638" hidden></canvas>
+          <div class="countdown" id="countdown" aria-live="polite">5</div>
+          <div class="vf-done" id="vf-done" hidden>
+            <svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="rgba(216,169,74,.16)" stroke="#d8a94a" stroke-width="2.5"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="#e9bf63" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="vf-done-text">1-rasm tayyor!</span>
+          </div>
+        </div>
+        <div class="cam-status">
+          <div class="cam-status-main" id="cam-status-main">Yuz to'liq ochiq — taymer burchakda: 5 → 4 → 3 → 2 → 1</div>
+          <div class="cam-status-sub" id="cam-status-sub">1 talik ramka · 54 × 54 mm</div>
+        </div>
+      </div>
+
+      <div class="cam-side">
+        <div class="cam-side-k">Taymer</div>
+        <div class="cam-side-v gold">5 soniya</div>
+      </div>
+    </div>
+
+    <div class="cam-controls">
+      <button class="btn-gold cam-btn" id="s3-shoot" type="button">📸 Suratga olish (5s taymer)</button>
+      <button class="btn-dark cam-btn" id="s3-file" type="button">📁 Kamera / Galereyadan tanlash</button>
+      <button class="btn-ghost cam-btn" id="s3-demo" type="button">✨ Namuna rasm bilan sinash</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 4: FINAL ================= -->
+<section id="screen-4" class="screen">
+  <div class="shell">
+    <header class="topbar">
+      <button class="btn-back" id="s4-back" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Orqaga
+      </button>
+      <h2 class="topbar-title" id="s4-title">Tayyor ko'rinish</h2>
+      <div class="topbar-side"></div>
+    </header>
+
+    <div class="final-layout">
+      <div class="paper-stage">
+        <div class="paper-col">
+          <div class="paper-box" id="paper-box">
+            <canvas id="paper-canvas" width="696" height="1098"></canvas>
+            <input id="memory-input" class="memory-overlay" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Esdalik matni..." aria-label="Esdalik matni">
+          </div>
+          <div class="paper-caption" id="paper-caption">Oq-qora 300 dpi · 62 × ~90 mm</div>
+        </div>
+      </div>
+
+      <div class="controls-col">
+        <div class="panel-card">
+          <div class="panel-label" id="retake-label">Qayta olish (har suratga faqat 1 marta)</div>
+          <div class="retake-row" id="retake-row">
+            <button class="btn-outline-gold" id="retake-0" type="button">Qayta olish (1 qoldi)</button>
+            <button class="btn-outline-gold" id="retake-1" type="button" hidden>2-rasm (1 qoldi)</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-label">Nusxa soni (1–4 ta)</div>
+          <div class="copies-row" id="copies-row">
+            <button class="copy-btn active" data-copies="1" type="button">1 ta</button>
+            <button class="copy-btn" data-copies="2" type="button">2 ta</button>
+            <button class="copy-btn" data-copies="3" type="button">3 ta</button>
+            <button class="copy-btn" data-copies="4" type="button">4 ta</button>
+          </div>
+        </div>
+
+        <div class="print-block">
+          <button class="btn-gold" id="print-btn" type="button">Chop etish (1 ta nusxa)</button>
+          <div class="print-warn" id="print-warn" hidden></div>
+          <div class="utility-row">
+            <button class="btn-mini" id="btn-color-dl" type="button">Rangli yuklab olish</button>
+            <button class="btn-mini" id="btn-png-view" type="button">300 dpi PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADMIN PANEL ================= -->
+<section id="admin-screen" class="screen">
+  <div class="admin-wrap">
+    <header class="admin-head">
+      <div class="admin-title-row">
+        <span class="admin-badge">Yashirin rejim</span>
+        <h2>Admin panel</h2>
+      </div>
+      <nav class="admin-tabs" id="admin-tabs" aria-label="Admin bo'limlari">
+        <button class="admin-tab active" data-tab="umumiy" type="button">Umumiy &amp; Logo</button>
+        <button class="admin-tab" data-tab="qogoz" type="button">Qog'oz</button>
+        <button class="admin-tab" data-tab="ramka" type="button">Ramka &amp; Stikerlar</button>
+        <button class="admin-tab" data-tab="sifat" type="button">300 dpi Sifat</button>
+        <button class="admin-tab" data-tab="statistika" type="button">Statistika</button>
+        <button class="admin-tab" data-tab="idlar" type="button">Maxsus ID lar</button>
+      </nav>
+    </header>
+
+    <div class="admin-body">
+      <!-- TAB: UMUMIY -->
+      <div class="admin-panel active" id="panel-umumiy">
+        <div class="admin-card">
+          <h3>Brend va Logo</h3>
+          <p class="card-sub">1-ekrandagi katta logo, ramkadagi LOGO joyi va pastki yozuvlar shu yerdan boshqariladi.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="ad-brand-title">Brend / Logo matni</label>
+              <input id="ad-brand-title" type="text" maxlength="28" placeholder="SIZNING LOGONGIZ">
+              <div class="field-hint">Logo yuklanmagan bo'lsa, bu matn logo sifatida ko'rinadi.</div>
+            </div>
+            <div class="field">
+              <label for="ad-brand-sub">Qo'shimcha kichik yozuv</label>
+              <input id="ad-brand-sub" type="text" maxlength="48" placeholder="Admin paneldan almashtiriladi">
+              <div class="field-hint">1-ekrandagi logo ostidagi kichik qator.</div>
+            </div>
+          </div>
+          <div class="logo-admin-row" style="margin-top:16px;">
+            <div id="ad-logo-preview"></div>
+            <div class="row-gap" style="flex:1;">
+              <button id="ad-logo-upload" class="btn-dark" type="button" style="min-height:46px;font-size:14px;padding:0 18px;">Logo PNG/JPG yuklash</button>
+              <button id="ad-logo-remove" class="btn-mini" type="button">Logoni o'chirish</button>
+            </div>
+          </div>
+          <div id="ad-logo-msg" class="inline-msg"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Manzil va aloqa</h3>
+          <p class="card-sub">1-ekran tepasidagi geolokatsiya nomi va pastdagi texnik yordam raqami.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="ad-location">Geolokatsiya nomi</label>
+              <input id="ad-location" type="text" maxlength="36" placeholder="Toshkent · Chilonzor">
+            </div>
+            <div class="field">
+              <label for="ad-phone">Aloqa / texnik yordam raqami</label>
+              <input id="ad-phone" type="text" maxlength="28" placeholder="+998 90 123-45-67">
+            </div>
+          </div>
+          <div class="note"><span class="note-ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.6v5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg></span><span><b>Qo'shimcha:</b> 1-ekran yuqori chapidagi geolokatsiya yozuvini 4 soniya ichida 5 marta bossangiz, xuddi shu yashirin Admin panel PIN oynasi ochiladi.</span></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Xavfsizlik — PIN kod</h3>
+          <p class="card-sub">Admin panelga kirish uchun 4 xonali PIN kod. Mijoz ekranida PIN ko'rinmaydi.</p>
+          <div class="pin-current-line">Hozirgi PIN: <b id="ad-pin-current">1234</b></div>
+          <div class="row-gap">
+            <div class="field" style="flex:1;min-width:180px;">
+              <label for="ad-pin-new">Yangi PIN (4 raqam)</label>
+              <input id="ad-pin-new" type="text" inputmode="numeric" maxlength="4" placeholder="Masalan: 2580" autocomplete="off">
+            </div>
+            <button id="ad-pin-save" class="btn-gold" type="button" style="min-height:48px;font-size:15px;padding:0 22px;align-self:flex-end;">PIN ni saqlash</button>
+          </div>
+          <div id="ad-pin-msg" class="inline-msg"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Tizim eslatmasi</h3>
+          <div class="note" style="margin-top:0;"><span class="note-ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.6v5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg></span><span><b>Internet signali:</b> mini-app ichida hozircha <b>navigator.onLine</b> bo'yicha ko'rsatiladi (online bo'lsa <b>Internet: 85%</b>, oflayn bo'lsa <b>Oflayn: 0%</b>). Haqiqiy Wi-Fi dBm ulushini aniq foizga aylantirish Android APK bosqichida ulanadi. Xuddi shunday, jonli kamera va Brother printer bilan bevosita avtomatik chop etish ham Android APK + Brother SDK bosqichida ishlaydi.</span></div>
+        </div>
+      </div>
+
+      <!-- TAB: QOG'OZ -->
+      <div class="admin-panel" id="panel-qogoz">
+        <div class="admin-card">
+          <h3>Qog'oz rulon hisoblagichi</h3>
+          <p class="card-sub">Brother DK-22205 rulosi: 62 mm × 30 480 mm (30.48 m) uzluksiz qog'oz.</p>
+          <div class="paper-big" id="ad-paper-num">30 480 mm</div>
+          <div class="paper-sub" id="ad-paper-sub">Qolgan: 30 480 mm · ~327 dona 1-talik / ~201 dona 2-talik</div>
+          <div class="paper-bar-wrap" id="ad-paper-bar-wrap"><div class="paper-bar-fill" id="ad-paper-fill" style="width:100%;"></div></div>
+          <div class="paper-state" id="ad-paper-state">Holat: yetarli (327 ta 1-talik · ~201 ta 2-talik)</div>
+          <button id="ad-paper-reset" class="btn-gold" type="button" style="width:100%;min-height:58px;font-size:17px;">Yangi rulon qo'yildi (327 ta)</button>
+          <div class="note"><span class="note-ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.6v5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg></span><span><b>Halol eslatma:</b> Brother <b>DK-22205</b> rulonida elektron chip yo'q — printer yangi rulon qo'yilganini o'zi sezmaydi. Shuning uchun yangi rulon qo'yganda shu tugma bosiladi va hisoblagich <b>30 480 mm (327 ta)</b> ga tiklanadi. Android APK bosqichida printer qopqog'i ochilib-yopilganini sezib, avtomatik «Yangi rulon qo'ydingizmi?» deb so'raydigan qilinadi.</span></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Kam qog'oz ogohlantirishi</h3>
+          <p class="card-sub">Qog'oz shu chegaradan kam qolganda 1-ekranda qog'oz soni ogohlantirish rangida ko'rinadi.</p>
+          <div class="field" style="max-width:260px;">
+            <label for="ad-low-mm">Chegara (mm)</label>
+            <input id="ad-low-mm" type="number" inputmode="numeric" min="0" max="30480" step="10" value="930">
+          </div>
+          <div class="field-hint" style="margin-top:8px;">Masalan: 930 mm ≈ 10 ta 1-talik ramka. Yozib bo'lgach o'zgarish saqlanadi.</div>
+        </div>
+      </div>
+
+      <!-- TAB: RAMKA -->
+      <div class="admin-panel" id="panel-ramka">
+        <div class="admin-card">
+          <h3>Ramka va stikerlar</h3>
+          <p class="card-sub">Oq-qora ramkaning yuqori qatori va kichik burchak stikeri.</p>
+          <div class="frame-admin-wrap">
+            <canvas id="ad-frame-preview" width="696" height="1098"></canvas>
+          </div>
+          <button class="switch-row" id="ad-show-date" type="button" role="switch" aria-checked="true">
+            <span>Sanani ko'rsatish (YYYY-MM-DD)</span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+          <div style="margin-top:12px;">
+            <label style="display:block;font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:600;">Burchak stikeri</label>
+            <div class="seg" id="ad-sticker-seg">
+              <button class="seg-btn" data-sticker="none" type="button">Yo'q</button>
+              <button class="seg-btn" data-sticker="paw" type="button">Panja</button>
+              <button class="seg-btn" data-sticker="star" type="button">Yulduz</button>
+              <button class="seg-btn" data-sticker="heart" type="button">Yurak</button>
+              <button class="seg-btn" data-sticker="camera" type="button">Kamera</button>
+            </div>
+          </div>
+          <div class="field" style="margin-top:16px;max-width:420px;">
+            <label for="ad-memory-ph">Standart esdalik matni (placeholder)</label>
+            <input id="ad-memory-ph" type="text" maxlength="36" placeholder="Esdalik matni...">
+            <div class="field-hint">Mijoz esdalik matnini bo'sh qoldirsa, ramkada shu yozuv ko'rsatiladi.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: SIFAT -->
+      <div class="admin-panel" id="panel-sifat">
+        <div class="admin-card">
+          <h3>300 dpi sifat sozlamalari</h3>
+          <p class="card-sub">Oq-qora 54 × 54 mm (638 × 638 px @ 300 dpi) suratga qo'llaniladi.</p>
+          <div class="quality-grid">
+            <div>
+              <div class="slider-row">
+                <label for="ad-brightness">Yorqinlik</label>
+                <input id="ad-brightness" type="range" min="-50" max="50" step="1" value="4">
+                <span class="slider-val" id="ad-brightness-val">+4</span>
+              </div>
+              <div class="slider-row">
+                <label for="ad-contrast">Kontrast</label>
+                <input id="ad-contrast" type="range" min="-50" max="50" step="1" value="8">
+                <span class="slider-val" id="ad-contrast-val">+8</span>
+              </div>
+              <div style="margin-top:14px;">
+                <label style="display:block;font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:600;">Dithering usuli</label>
+                <div class="seg" id="ad-dither-seg">
+                  <button class="seg-btn" data-dither="smooth" type="button">Silliq kulrang</button>
+                  <button class="seg-btn" data-dither="atkinson" type="button">Atkinson</button>
+                  <button class="seg-btn" data-dither="floyd" type="button">Floyd-Steinberg</button>
+                </div>
+              </div>
+              <div class="note"><span class="note-ic"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.6v5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="currentColor"/></svg></span><span><b>Atkinson</b> — yuzlar tiniq chiqadi (termo printer uchun tavsiya). <b>Floyd-Steinberg</b> — klassik fotodithering. <b>Silliq kulrang</b> — uzluksiz kulrang ko'rinish (sinash uchun).</span></div>
+            </div>
+            <div>
+              <canvas id="ad-quality-canvas" class="quality-canvas" width="300" height="300"></canvas>
+              <div class="quality-caption">Jonli namuna · 638 × 638 px @ 300 dpi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: STATISTIKA -->
+      <div class="admin-panel" id="panel-statistika">
+        <div class="admin-card">
+          <h3>Statistika</h3>
+          <p class="card-sub">Har chop etilgan nusxa va sarflangan qog'oz avtomatik hisoblanadi.</p>
+          <div class="stats-grid">
+            <div class="stat-tile"><div class="stat-k">Bugun chop etilgan</div><div class="stat-v gold" id="ad-st-today">0 ta</div></div>
+            <div class="stat-tile"><div class="stat-k">Jami chop etilgan</div><div class="stat-v" id="ad-st-total">0 ta</div></div>
+            <div class="stat-tile"><div class="stat-k">1 talik ramka</div><div class="stat-v" id="ad-st-1cut">0 ta</div></div>
+            <div class="stat-tile"><div class="stat-k">2 talik ramka</div><div class="stat-v" id="ad-st-2cut">0 ta</div></div>
+            <div class="stat-tile"><div class="stat-k">Sarflangan qog'oz</div><div class="stat-v" id="ad-st-mm">0,00 m</div></div>
+            <div class="stat-tile"><div class="stat-k">Millimetrda</div><div class="stat-v" id="ad-st-mm2">0 mm</div></div>
+          </div>
+          <div class="cost-line">Taxminiy tannarx: <b id="ad-st-cost">0 so'm</b> · 1 talik <b>~76 so'm</b>, 2 talik <b>~124 so'm</b> (DK-22205 muqobil narx asosida).</div>
+          <div class="hist-title">Oxirgi chop etishlar</div>
+          <div class="hist-list" id="ad-st-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB: ID LAR -->
+      <div class="admin-panel" id="panel-idlar">
+        <div class="admin-card">
+          <h3>Yangi ID yaratish</h3>
+          <p class="card-sub">Faqat faol va muddati o'tmagan ID bilan 1-ekran ochiladi. Bloklangan yoki muddati o'tgan ID kira olmaydi.</p>
+          <div class="id-form">
+            <div class="field">
+              <label for="ad-id-code">ID kodi</label>
+              <input id="ad-id-code" type="text" maxlength="20" placeholder="MASALAN: FOTO-2027" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="ad-id-expiry">Amal qilish muddati (ixtiyoriy)</label>
+              <input id="ad-id-expiry" type="date">
+            </div>
+            <div class="field">
+              <label for="ad-id-note">Izoh (ixtiyoriy)</label>
+              <input id="ad-id-note" type="text" maxlength="40" placeholder="Masalan: Aziz aka to'yi">
+            </div>
+          </div>
+          <div class="id-form-actions">
+            <button id="ad-id-auto" class="btn-mini" type="button">Avtomatik kod</button>
+            <button id="ad-id-create" class="btn-gold" type="button" style="min-height:46px;font-size:15px;padding:0 22px;">+ Yangi ID yaratish</button>
+          </div>
+          <div id="ad-id-msg" class="inline-msg"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Maxsus ID lar ro'yxati</h3>
+          <div id="ad-id-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="admin-foot">
+      <button id="admin-back-btn" class="btn-gold" type="button">Mijoz ekraniga qaytish</button>
+      <button id="admin-exit-btn" class="btn-exit" type="button">Ilovadan chiqish</button>
+    </footer>
+  </div>
+</section>
+
+<!-- ================= MODALS & OVERLAYS ================= -->
+<div id="pin-modal" class="modal" aria-hidden="true">
+  <div class="modal-card pin-card" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-head">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="#d8a94a" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="#d8a94a" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#d8a94a"/></svg>
+      </div>
+      <div>
+        <h3 id="pin-modal-title">Admin kirish</h3>
+        <p class="modal-sub">Yashirin PIN kodni kiriting</p>
+      </div>
+    </div>
+    <div class="pin-dots" id="pin-dots"><span></span><span></span><span></span><span></span></div>
+    <div class="pin-msg" id="pin-msg"></div>
+    <div class="pin-pad" id="pin-pad">
+      <button data-digit="1" type="button">1</button>
+      <button data-digit="2" type="button">2</button>
+      <button data-digit="3" type="button">3</button>
+      <button data-digit="4" type="button">4</button>
+      <button data-digit="5" type="button">5</button>
+      <button data-digit="6" type="button">6</button>
+      <button data-digit="7" type="button">7</button>
+      <button data-digit="8" type="button">8</button>
+      <button data-digit="9" type="button">9</button>
+      <button data-key="clear" class="pin-fn" type="button">Tozalash</button>
+      <button data-digit="0" type="button">0</button>
+      <button data-key="back" class="pin-fn" type="button" aria-label="O'chirish">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7 6-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <button class="btn-ghost pin-cancel" id="pin-cancel" type="button">Bekor qilish</button>
+  </div>
+</div>
+
+<div id="confirm-modal" class="modal" aria-hidden="true">
+  <div class="modal-card confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h3 id="confirm-title">Tasdiqlang</h3>
+    <p class="modal-sub" id="confirm-text"></p>
+    <div class="confirm-actions">
+      <button id="confirm-cancel" class="btn-dark" type="button">Bekor qilish</button>
+      <button id="confirm-ok" class="btn-gold" type="button">Tasdiqlash</button>
+    </div>
+  </div>
+</div>
+
+<div id="cropper-modal" class="modal" aria-hidden="true">
+  <div class="modal-card crop-card" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+    <h3 id="crop-title">Rasmni 1:1 ga moslang</h3>
+    <p class="modal-sub">54 × 54 mm · 638 × 638 px (300 dpi)</p>
+    <div class="crop-stage" id="crop-stage">
+      <canvas id="crop-canvas" width="638" height="638"></canvas>
+      <div class="crop-grid"></div>
+    </div>
+    <div class="crop-zoom-row">
+      <span>Kattalashtirish</span>
+      <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+    </div>
+    <div class="crop-msg" id="crop-msg"></div>
+    <div class="confirm-actions">
+      <button id="crop-cancel" class="btn-dark" type="button">Bekor qilish</button>
+      <button id="crop-ok" class="btn-gold" type="button">Tasdiqlash</button>
+    </div>
+  </div>
+</div>
+
+<div id="print-modal" class="modal" aria-hidden="true">
+  <div class="modal-card print-card" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+    <h3 id="print-modal-title">300 dpi chop varag'i</h3>
+    <p class="modal-sub" id="print-modal-sub">696 × 1098 px · 300 dpi · 62 × 90 mm</p>
+    <div class="print-preview-wrap">
+      <img id="print-preview-img" alt="300 dpi chop varag'i">
+    </div>
+    <div class="print-dl-row">
+      <a id="dl-thermal" class="btn-gold" download="fotobudka_300dpi.png" href="#">Oq-qora 300 dpi yuklab olish</a>
+      <a id="dl-color" class="btn-dark" download="fotobudka_rangli.png" href="#">Rangli yuklab olish</a>
+    </div>
+    <button id="print-modal-close" class="btn-ghost" type="button">Yopish</button>
+  </div>
+</div>
+
+<div id="emoji-strip" class="emoji-strip" aria-label="Tez emoji"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <div id="toast-text" class="toast-main">Chop etilmoqda... (1 ta)</div>
+  <a id="toast-color-link" class="toast-link" href="#" download="fotobudka_rangli.png">Rangli asl nusxani saqlash</a>
+</div>
+<div id="mini-toast" class="mini-toast" role="status" aria-live="polite"></div>
+<div id="flash" class="flash"></div>
+
+<input type="file" id="photo-file-input" accept="image/*" capture="user" hidden>
+<input type="file" id="logo-file-input" accept="image/png,image/jpeg" hidden>
+
+<script>
+/* ============================================================
+   Fotobudka kiosk mini-app (self-contained, no external calls)
+   ============================================================ */
+var QRCodeBuilder = (function () {
+  var EXP = new Array(512);
+  var LOG = new Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return EXP[LOG[a] + LOG[b]];
+  }
+
+  function polyMulBy(poly, factor) {
+    var out = new Array(poly.length + 1);
+    for (var i = 0; i < out.length; i++) out[i] = 0;
+    for (var k = 0; k < poly.length; k++) {
+      out[k] ^= poly[k];
+      out[k + 1] ^= gfMul(poly[k], factor);
+    }
+    return out;
+  }
+
+  function rsEncode(data, ecCount) {
+    var gen = [1];
+    for (var i = 0; i < ecCount; i++) gen = polyMulBy(gen, EXP[i]);
+    var res = data.slice();
+    for (var p = 0; p < ecCount; p++) res.push(0);
+    for (var j = 0; j < data.length; j++) {
+      var coef = res[j];
+      if (coef !== 0) {
+        for (var k = 0; k < gen.length; k++) {
+          res[j + k] ^= gfMul(gen[k], coef);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  var VERSIONS = {
+    1: { total: 26, blocks: 1, dataPerBlock: 16, ec: 10, capacity: 14, align: 0 },
+    2: { total: 44, blocks: 1, dataPerBlock: 28, ec: 16, capacity: 26, align: 18 },
+    3: { total: 70, blocks: 1, dataPerBlock: 44, ec: 26, capacity: 42, align: 22 },
+    4: { total: 100, blocks: 2, dataPerBlock: 32, ec: 18, capacity: 62, align: 26 },
+    5: { total: 134, blocks: 2, dataPerBlock: 43, ec: 24, capacity: 84, align: 30 }
+  };
+
+  function utf8Bytes(text) {
+    var out = [];
+    var s = String(text);
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+        var c2 = s.charCodeAt(i + 1);
+        if (c2 >= 0xdc00 && c2 <= 0xdfff) {
+          var cp = ((c - 0xd800) << 10) + (c2 - 0xdc00) + 0x10000;
+          out.push(0xf0 | (cp >> 18));
+          out.push(0x80 | ((cp >> 12) & 0x3f));
+          out.push(0x80 | ((cp >> 6) & 0x3f));
+          out.push(0x80 | (cp & 0x3f));
+          i++;
+          continue;
+        }
+      }
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) {
+        out.push(0xc0 | (c >> 6));
+        out.push(0x80 | (c & 0x3f));
+      } else {
+        out.push(0xe0 | (c >> 12));
+        out.push(0x80 | ((c >> 6) & 0x3f));
+        out.push(0x80 | (c & 0x3f));
+      }
+    }
+    return out;
+  }
+
+  function formatBits(mask) {
+    var data = mask; /* ECC level M = 00 */
+    var rem = data;
+    for (var i = 0; i < 10; i++) {
+      rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    }
+    rem = rem & 0x3ff;
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function maskFn(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+    }
+    return false;
+  }
+
+  function penalty(mod, size) {
+    var score = 0;
+    var r, c, run, prev;
+    for (r = 0; r < size; r++) {
+      run = 1;
+      prev = mod[r][0];
+      for (c = 1; c < size; c++) {
+        if (mod[r][c] === prev) {
+          run++;
+        } else {
+          if (run >= 5) score += 3 + (run - 5);
+          prev = mod[r][c];
+          run = 1;
+        }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (c = 0; c < size; c++) {
+      run = 1;
+      prev = mod[0][c];
+      for (r = 1; r < size; r++) {
+        if (mod[r][c] === prev) {
+          run++;
+        } else {
+          if (run >= 5) score += 3 + (run - 5);
+          prev = mod[r][c];
+          run = 1;
+        }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (r = 0; r < size - 1; r++) {
+      for (c = 0; c < size - 1; c++) {
+        var v = mod[r][c];
+        if (v === mod[r][c + 1] && v === mod[r + 1][c] && v === mod[r + 1][c + 1]) score += 3;
+      }
+    }
+    var pat1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+    var pat2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    function checkSeq(arr) {
+      for (var i = 0; i + 11 <= arr.length; i++) {
+        var a = true, b = true;
+        for (var k = 0; k < 11; k++) {
+          if (arr[i + k] !== pat1[k]) a = false;
+          if (arr[i + k] !== pat2[k]) b = false;
+        }
+        if (a) score += 40;
+        if (b) score += 40;
+      }
+    }
+    for (r = 0; r < size; r++) {
+      var rowArr = [];
+      for (c = 0; c < size; c++) rowArr.push(mod[r][c]);
+      checkSeq(rowArr);
+    }
+    for (c = 0; c < size; c++) {
+      var colArr = [];
+      for (r = 0; r < size; r++) colArr.push(mod[r][c]);
+      checkSeq(colArr);
+    }
+    var dark = 0;
+    for (r = 0; r < size; r++) for (c = 0; c < size; c++) if (mod[r][c]) dark++;
+    var pct = dark * 100 / (size * size);
+    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return score;
+  }
+
+  function encode(text) {
+    var bytes = utf8Bytes(text);
+    var ver = 0;
+    for (var v = 1; v <= 5; v++) {
+      if (bytes.length <= VERSIONS[v].capacity) { ver = v; break; }
+    }
+    if (ver === 0) {
+      bytes = bytes.slice(0, VERSIONS[5].capacity);
+      ver = 5;
+    }
+    var cfg = VERSIONS[ver];
+    var dataBitsTotal = cfg.dataPerBlock * cfg.blocks * 8;
+    var bits = [];
+    function pushBits(val, len) {
+      for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    }
+    pushBits(4, 4);
+    pushBits(bytes.length, 8);
+    for (var b = 0; b < bytes.length; b++) pushBits(bytes[b], 8);
+    var term = Math.min(4, dataBitsTotal - bits.length);
+    for (var t = 0; t < term; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var data = [];
+    for (var i = 0; i < bits.length; i += 8) {
+      var val = 0;
+      for (var k = 0; k < 8; k++) val = (val << 1) | bits[i + k];
+      data.push(val);
+    }
+    var padToggle = true;
+    while (data.length < cfg.dataPerBlock * cfg.blocks) {
+      data.push(padToggle ? 0xec : 0x11);
+      padToggle = !padToggle;
+    }
+    var dataBlocks = [];
+    var ecBlocks = [];
+    for (var bi = 0; bi < cfg.blocks; bi++) {
+      var block = data.slice(bi * cfg.dataPerBlock, (bi + 1) * cfg.dataPerBlock);
+      dataBlocks.push(block);
+      ecBlocks.push(rsEncode(block, cfg.ec));
+    }
+    var codewords = [];
+    for (var di = 0; di < cfg.dataPerBlock; di++) {
+      for (var bj = 0; bj < cfg.blocks; bj++) codewords.push(dataBlocks[bj][di]);
+    }
+    for (var ei = 0; ei < cfg.ec; ei++) {
+      for (var bk = 0; bk < cfg.blocks; bk++) codewords.push(ecBlocks[bk][ei]);
+    }
+    if (codewords.length !== cfg.total) {
+      throw new Error('QR codeword mismatch');
+    }
+
+    var size = 17 + 4 * ver;
+    var base = [];
+    var reserved = [];
+    for (var rr = 0; rr < size; rr++) {
+      base.push([]);
+      reserved.push([]);
+      for (var cc = 0; cc < size; cc++) {
+        base[rr].push(0);
+        reserved[rr].push(false);
+      }
+    }
+    function reserve(r, c) {
+      if (r >= 0 && r < size && c >= 0 && c < size) reserved[r][c] = true;
+    }
+    function setFn(r, c, val) {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        base[r][c] = val ? 1 : 0;
+        reserved[r][c] = true;
+      }
+    }
+    var finderOrigins = [[0, 0], [0, size - 7], [size - 7, 0]];
+    for (var fi = 0; fi < finderOrigins.length; fi++) {
+      var fr = finderOrigins[fi][0];
+      var fc = finderOrigins[fi][1];
+      for (var dr = -1; dr <= 7; dr++) {
+        for (var dc = -1; dc <= 7; dc++) {
+          var r0 = fr + dr;
+          var c0 = fc + dc;
+          if (r0 < 0 || r0 >= size || c0 < 0 || c0 >= size) continue;
+          var inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          var darkCell = false;
+          if (inside) {
+            darkCell = (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          }
+          setFn(r0, c0, darkCell);
+        }
+      }
+    }
+    for (var ti = 0; ti < size; ti++) {
+      if (!reserved[6][ti]) setFn(6, ti, ti % 2 === 0);
+      if (!reserved[ti][6]) setFn(ti, 6, ti % 2 === 0);
+    }
+    if (cfg.align) {
+      var ac = cfg.align;
+      for (var ar = -2; ar <= 2; ar++) {
+        for (var ac2 = -2; ac2 <= 2; ac2++) {
+          var isDark = Math.max(Math.abs(ar), Math.abs(ac2)) !== 1;
+          setFn(ac + ar, ac + ac2, isDark);
+        }
+      }
+    }
+    for (var ri = 0; ri <= 8; ri++) {
+      reserve(ri, 8);
+      reserve(8, ri);
+    }
+    for (var rt = 0; rt < 8; rt++) {
+      reserve(8, size - 1 - rt);
+      reserve(size - 1 - rt, 8);
+    }
+    setFn(size - 8, 8, 1);
+
+    var bitIndex = 0;
+    var totalBits = codewords.length * 8;
+    var dir = -1;
+    for (var col = size - 1; col >= 1; col -= 2) {
+      if (col === 6) col = 5;
+      for (var rowStep = 0; rowStep < size; rowStep++) {
+        var row = dir === -1 ? size - 1 - rowStep : rowStep;
+        for (var cstep = 0; cstep < 2; cstep++) {
+          var cc2 = col - cstep;
+          if (!reserved[row][cc2]) {
+            var bit = 0;
+            if (bitIndex < totalBits) {
+              bit = (codewords[bitIndex >> 3] >> (7 - (bitIndex & 7))) & 1;
+            }
+            base[row][cc2] = bit;
+            bitIndex++;
+          }
+        }
+      }
+      dir = -dir;
+    }
+
+    function drawFormat(mod, mask) {
+      var bitsVal = formatBits(mask);
+      function getBit(idx) { return (bitsVal >> idx) & 1; }
+      for (var i = 0; i <= 5; i++) mod[i][8] = getBit(i);
+      mod[7][8] = getBit(6);
+      mod[8][8] = getBit(7);
+      mod[8][7] = getBit(8);
+      for (var i2 = 9; i2 < 15; i2++) mod[8][14 - i2] = getBit(i2);
+      for (var j = 0; j < 8; j++) mod[8][size - 1 - j] = getBit(j);
+      for (var j2 = 8; j2 < 15; j2++) mod[size - 15 + j2][8] = getBit(j2);
+      mod[size - 8][8] = 1;
+    }
+
+    var best = null;
+    var bestScore = Infinity;
+    for (var mask = 0; mask < 8; mask++) {
+      var mod = [];
+      for (var mr = 0; mr < size; mr++) {
+        mod.push([]);
+        for (var mc = 0; mc < size; mc++) mod[mr].push(base[mr][mc]);
+      }
+      for (var r2 = 0; r2 < size; r2++) {
+        for (var c2 = 0; c2 < size; c2++) {
+          if (!reserved[r2][c2] && maskFn(mask, r2, c2)) {
+            mod[r2][c2] = mod[r2][c2] ? 0 : 1;
+          }
+        }
+      }
+      drawFormat(mod, mask);
+      var sc = penalty(mod, size);
+      if (sc < bestScore) {
+        bestScore = sc;
+        best = mod;
+      }
+    }
+    return { version: ver, size: size, modules: best };
+  }
+
+  return { encode: encode };
+})();
+
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  function byId(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function fmtNum(n) {
+    var s = String(Math.round(Number(n) || 0));
+    var neg = false;
+    if (s.charAt(0) === '-') { neg = true; s = s.slice(1); }
+    var out = s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return (neg ? '-' : '') + out;
+  }
+  function fmtSigned(n) { return (n > 0 ? '+' : '') + n; }
+  function todayStr() {
+    var d = new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function timeStr() {
+    var d = new Date();
+    var h = d.getHours(), mi = d.getMinutes();
+    return (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi;
+  }
+
+  /* ---------- storage (each setting its own key) ---------- */
+  var memStore = {};
+  function lsGet(k) {
+    try { return localStorage.getItem(k); } catch (e) {
+      return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+    }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, String(v)); } catch (e) { memStore[k] = String(v); }
+  }
+
+  var DEFAULT_IDS = [
+    { code: 'DEMO-2027', active: true, expiry: '', note: 'Demo sinov ID (cheksiz)', unlimited: true },
+    { code: 'ADMIN-01', active: true, expiry: '', note: 'Admin ID', unlimited: true }
+  ];
+  function defaultMap() {
+    return {
+      fb_location: 'Toshkent · Chilonzor',
+      fb_brand_title: 'SIZNING LOGONGIZ',
+      fb_brand_sub: 'Admin paneldan almashtiriladi',
+      fb_logo_data: '',
+      fb_phone: '+998 90 123-45-67',
+      fb_pin: '1234',
+      fb_paper_mm: '30480',
+      fb_low_mm: '930',
+      fb_show_date: '1',
+      fb_sticker: 'paw',
+      fb_memory_placeholder: 'Esdalik matni...',
+      fb_brightness: '4',
+      fb_contrast: '8',
+      fb_dither: 'smooth',
+      fb_locked: '0',
+      fb_current_id: 'DEMO-2027',
+      fb_stat_date: todayStr(),
+      fb_stat_today: '0',
+      fb_stat_total: '0',
+      fb_stat_1cut: '0',
+      fb_stat_2cut: '0',
+      fb_stat_mm: '0',
+      fb_ids: JSON.stringify(DEFAULT_IDS),
+      fb_history: '[]',
+      fb_last_color: ''
+    };
+  }
+  function ensureDefaults() {
+    var dm = defaultMap();
+    for (var k in dm) {
+      if (Object.prototype.hasOwnProperty.call(dm, k)) {
+        if (lsGet(k) === null) lsSet(k, dm[k]);
+      }
+    }
+    ensureDailyStats();
+  }
+  function ensureDailyStats() {
+    var t = todayStr();
+    if (lsGet('fb_stat_date') !== t) {
+      lsSet('fb_stat_date', t);
+      lsSet('fb_stat_today', '0');
+    }
+  }
+  function cfg(k) {
+    var v = lsGet(k);
+    if (v !== null) return v;
+    var dm = defaultMap();
+    return Object.prototype.hasOwnProperty.call(dm, k) ? dm[k] : '';
+  }
+  function setCfg(k, v) { lsSet(k, v); }
+  function numCfg(k, fb) {
+    var n = parseFloat(cfg(k));
+    return isNaN(n) ? fb : n;
+  }
+  function paperMm() { return clamp(Math.round(numCfg('fb_paper_mm', 30480)), 0, 999999); }
+  function lowMm() { return clamp(Math.round(numCfg('fb_low_mm', 930)), 0, 30480); }
+  function brightnessVal() { return clamp(Math.round(numCfg('fb_brightness', 4)), -50, 50); }
+  function contrastVal() { return clamp(Math.round(numCfg('fb_contrast', 8)), -50, 50); }
+  function getIds() {
+    try {
+      var a = JSON.parse(cfg('fb_ids'));
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function saveIds(a) { setCfg('fb_ids', JSON.stringify(a)); }
+  function getHistory() {
+    try {
+      var a = JSON.parse(cfg('fb_history'));
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function findId(code) {
+    var list = getIds();
+    var up = String(code || '').trim().toUpperCase();
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].code).toUpperCase() === up) return list[i];
+    }
+    return null;
+  }
+  function idState(entry) {
+    if (!entry) return 'missing';
+    if (!entry.active) return 'blocked';
+    if (entry.expiry && todayStr() > entry.expiry) return 'expired';
+    return 'active';
+  }
+
+  /* ---------- constants / layout (300 dpi) ---------- */
+  var PX_PER_MM = 300 / 25.4;
+  var PAPER_W = 696;
+  var PHOTO = 638; /* 54 mm at 300 dpi */
+  var MX = Math.round((PAPER_W - PHOTO) / 2); /* 29 */
+  var ROW_H = 168;
+  var EMOJI_H = 148;
+  var LOGO_W = 440;
+  var PAPER_TOTAL_MM = 30480;
+  var LAYOUT = {
+    1: { cutMm: 93, designMm: 90, H: Math.round(93 * PX_PER_MM), photoYs: [66], row1Y: 716, row2Y: 894 },
+    2: { cutMm: 151, designMm: 148, H: Math.round(151 * PX_PER_MM), photoYs: [66, 751], row1Y: 1401, row2Y: 1579 }
+  };
+  var FONT_SANS = '"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+  var FONT_MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+  var COST_1 = 76;
+  var COST_2 = 124;
+  var EMOJIS = ['😘', '😍', '🥰', '🤓', '🫥', '👻', '🫶🏼', '✌🏻', '👍🏻', '🫀'];
+
+  /* ---------- canvas helpers ---------- */
+  function roundRectPath(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  function fitSize(ctx, text, maxW, start, min, weight, family) {
+    var size = start;
+    for (; size >= min; size -= 2) {
+      ctx.font = weight + ' ' + size + 'px ' + family;
+      if (ctx.measureText(text).width <= maxW) return size;
+    }
+    return min;
+  }
+
+  function drawSilhouette(ctx, x, y, w, h, color) {
+    var cx = x + w / 2;
+    var headR = w * 0.115;
+    var headCy = y + h * 0.41;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx, headCy, headR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    var sy = y + h * 0.60;
+    ctx.moveTo(cx - w * 0.19, sy + h * 0.16);
+    ctx.quadraticCurveTo(cx - w * 0.19, sy - h * 0.02, cx, sy - h * 0.02);
+    ctx.quadraticCurveTo(cx + w * 0.19, sy - h * 0.02, cx + w * 0.19, sy + h * 0.16);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawSticker(ctx, type, cx, cy, s, color, bgColor) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    if (type === 'paw') {
+      ctx.beginPath();
+      ctx.ellipse(0, s * 0.13, s * 0.27, s * 0.21, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-s * 0.30, -s * 0.10, s * 0.095, s * 0.125, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-s * 0.11, -s * 0.30, s * 0.095, s * 0.125, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(s * 0.11, -s * 0.30, s * 0.095, s * 0.125, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(s * 0.30, -s * 0.10, s * 0.095, s * 0.125, 0.3, 0, Math.PI * 2); ctx.fill();
+    } else if (type === 'star') {
+      ctx.beginPath();
+      for (var i = 0; i < 10; i++) {
+        var rad = (i % 2 === 0) ? s * 0.5 : s * 0.22;
+        var ang = -Math.PI / 2 + i * Math.PI / 5;
+        var px = Math.cos(ang) * rad;
+        var py = Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+    } else if (type === 'heart') {
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.36);
+      ctx.bezierCurveTo(-s * 0.62, -s * 0.10, -s * 0.36, -s * 0.52, 0, -s * 0.18);
+      ctx.bezierCurveTo(s * 0.36, -s * 0.52, s * 0.62, -s * 0.10, 0, s * 0.36);
+      ctx.closePath();
+      ctx.fill();
+    } else if (type === 'camera') {
+      roundRectPath(ctx, -s * 0.46, -s * 0.26, s * 0.92, s * 0.62, s * 0.12);
+      ctx.fill();
+      roundRectPath(ctx, -s * 0.18, -s * 0.42, s * 0.36, s * 0.20, s * 0.06);
+      ctx.fill();
+      ctx.fillStyle = bgColor;
+      ctx.beginPath();
+      ctx.arc(0, s * 0.05, s * 0.20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(0, s * 0.05, s * 0.10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /* ---------- QR cache ---------- */
+  var qrCache = {};
+  function getQr(url) {
+    if (!qrCache[url]) qrCache[url] = QRCodeBuilder.encode(url);
+    return qrCache[url];
+  }
+  function drawQrMatrix(ctx, qr, x, y, boxSize) {
+    var n = qr.size;
+    var total = n + 8;
+    var cell = boxSize / total;
+    function edge(i) { return Math.round(i * cell); }
+    ctx.fillStyle = '#111111';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (qr.modules[r][c]) {
+          var x0 = x + edge(c + 4), x1 = x + edge(c + 5);
+          var y0 = y + edge(r + 4), y1 = y + edge(r + 5);
+          ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+        }
+      }
+    }
+  }
+
+  /* ---------- photo processing (brightness, contrast, dithering) ---------- */
+  var photoCache = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+  function getProcessedPhoto(src, bri, con, dither) {
+    var key = bri + '|' + con + '|' + dither;
+    if (photoCache && photoCache.has(src)) {
+      var cached = photoCache.get(src);
+      if (cached.key === key) return cached.canvas;
+    }
+    var c = document.createElement('canvas');
+    c.width = PHOTO;
+    c.height = PHOTO;
+    var x = c.getContext('2d');
+    x.drawImage(src, 0, 0, PHOTO, PHOTO);
+    var im = x.getImageData(0, 0, PHOTO, PHOTO);
+    var d = im.data;
+    var n = PHOTO * PHOTO;
+    var gray = new Float32Array(n);
+    var bright = bri * 1.4;
+    var C = con * 1.6;
+    var F = (259 * (C + 255)) / (255 * (259 - C));
+    for (var i = 0; i < n; i++) {
+      var p = i * 4;
+      var lum = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2];
+      // Golden-balance shadow lift (gamma 0.78) — bright faces AND crisp deep blacks
+      var lifted = Math.pow(lum / 255, 0.78) * 255;
+      var v = F * (lifted - 128) + 128 + bright;
+      // Gentle studio S-curve for smoother portraits (clear eyes/hair, soft skin)
+      if (dither === 'smooth') {
+        var t = (v < 0 ? 0 : (v > 255 ? 255 : v)) / 255;
+        var s = t * t * (3 - 2 * t);
+        v = (0.65 * t + 0.35 * s) * 255;
+      }
+      gray[i] = v < 0 ? 0 : (v > 255 ? 255 : v);
+    }
+    var W = PHOTO, H = PHOTO;
+    var yy, xx, idx, oldV, newV, err, e1, e2;
+    if (dither === 'atkinson') {
+      for (yy = 0; yy < H; yy++) {
+        for (xx = 0; xx < W; xx++) {
+          idx = yy * W + xx;
+          oldV = gray[idx];
+          newV = oldV < 128 ? 0 : 255;
+          gray[idx] = newV;
+          err = (oldV - newV) / 8;
+          if (xx + 1 < W) gray[idx + 1] += err;
+          if (xx + 2 < W) gray[idx + 2] += err;
+          if (yy + 1 < H) {
+            if (xx > 0) gray[idx + W - 1] += err;
+            gray[idx + W] += err;
+            if (xx + 1 < W) gray[idx + W + 1] += err;
+          }
+          if (yy + 2 < H) gray[idx + 2 * W] += err;
+        }
+      }
+    } else if (dither === 'floyd') {
+      for (yy = 0; yy < H; yy++) {
+        for (xx = 0; xx < W; xx++) {
+          idx = yy * W + xx;
+          oldV = gray[idx];
+          newV = oldV < 128 ? 0 : 255;
+          gray[idx] = newV;
+          err = oldV - newV;
+          e1 = err * 7 / 16;
+          e2 = err * 3 / 16;
+          if (xx + 1 < W) gray[idx + 1] += e1;
+          if (yy + 1 < H) {
+            if (xx > 0) gray[idx + W - 1] += e2;
+            gray[idx + W] += err * 5 / 16;
+            if (xx + 1 < W) gray[idx + W + 1] += err / 16;
+          }
+        }
+      }
+    }
+    for (var j = 0; j < n; j++) {
+      var p2 = j * 4;
+      var g = gray[j];
+      g = g < 0 ? 0 : (g > 255 ? 255 : g);
+      d[p2] = d[p2 + 1] = d[p2 + 2] = g;
+      d[p2 + 3] = 255;
+    }
+    x.putImageData(im, 0, 0);
+    if (photoCache) photoCache.set(src, { key: key, canvas: c });
+    return c;
+  }
+
+  /* ---------- logo ---------- */
+  var logoImg = null;
+  var logoThermalCache = { data: '', canvas: null };
+  function loadLogo(cb) {
+    var data = cfg('fb_logo_data');
+    if (!data) {
+      logoImg = null;
+      if (cb) cb();
+      return;
+    }
+    var im = new Image();
+    im.onload = function () { logoImg = im; if (cb) cb(); };
+    im.onerror = function () { logoImg = null; if (cb) cb(); };
+    im.src = data;
+  }
+  function getThermalLogo() {
+    var data = cfg('fb_logo_data');
+    if (!logoImg || !data) return null;
+    if (logoThermalCache.data === data && logoThermalCache.canvas) return logoThermalCache.canvas;
+    var maxW = LOGO_W - 48;
+    var maxH = ROW_H - 36;
+    var nw = logoImg.naturalWidth || logoImg.width || 100;
+    var nh = logoImg.naturalHeight || logoImg.height || 100;
+    var sc = Math.min(maxW / nw, maxH / nh);
+    var w = Math.max(1, Math.round(nw * sc));
+    var h = Math.max(1, Math.round(nh * sc));
+    var c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    var x = c.getContext('2d');
+    x.fillStyle = '#ffffff';
+    x.fillRect(0, 0, w, h);
+    x.drawImage(logoImg, 0, 0, w, h);
+    var im = x.getImageData(0, 0, w, h);
+    var d = im.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      if (lum < 170) { d[i] = 35; d[i + 1] = 38; d[i + 2] = 47; d[i + 3] = 255; }
+      else { d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; d[i + 3] = 0; }
+    }
+    x.putImageData(im, 0, 0);
+    logoThermalCache = { data: data, canvas: c };
+    return c;
+  }
+
+  /* ---------- paper drawing ---------- */
+  function drawLogoText(ctx, cx, cy, maxW, maxH, title, color) {
+    var txt = String(title || '').trim().toUpperCase();
+    if (!txt) txt = 'SIZNING LOGONGIZ';
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    var size = fitSize(ctx, txt, maxW, 46, 24, '800', FONT_SANS);
+    ctx.font = '800 ' + size + 'px ' + FONT_SANS;
+    if (ctx.measureText(txt).width <= maxW) {
+      ctx.fillText(txt, cx, cy + 2);
+    } else {
+      var words = txt.split(/\s+/);
+      var mid = Math.ceil(words.length / 2);
+      var l1 = words.slice(0, mid).join(' ');
+      var l2 = words.slice(mid).join(' ');
+      var s2 = 40;
+      for (; s2 >= 22; s2 -= 2) {
+        ctx.font = '800 ' + s2 + 'px ' + FONT_SANS;
+        if (ctx.measureText(l1).width <= maxW && ctx.measureText(l2).width <= maxW && s2 * 2.2 <= maxH + 12) break;
+      }
+      ctx.font = '800 ' + s2 + 'px ' + FONT_SANS;
+      var lh = s2 * 1.12;
+      ctx.fillText(l1, cx, cy - lh * 0.5 + 2);
+      ctx.fillText(l2, cx, cy + lh * 0.5 + 2);
+    }
+    ctx.restore();
+  }
+
+  function drawEmojiAwareText(ctx, text, bx, by, bw, bh, font, fillStyle, thermal, align) {
+    if (!thermal) {
+      ctx.save();
+      ctx.font = font;
+      ctx.fillStyle = fillStyle;
+      ctx.textAlign = align || 'center';
+      ctx.textBaseline = 'middle';
+      var tx = align === 'left' ? bx + 14 : bx + bw / 2;
+      ctx.fillText(text, tx, by + bh / 2 + 2);
+      ctx.restore();
+      return;
+    }
+    var off = document.createElement('canvas');
+    off.width = bw;
+    off.height = bh;
+    var o = off.getContext('2d');
+    o.font = font;
+    o.fillStyle = fillStyle;
+    o.textAlign = align || 'center';
+    o.textBaseline = 'middle';
+    var txo = align === 'left' ? 14 : bw / 2;
+    o.fillText(text, txo, bh / 2 + 2);
+    var im = o.getImageData(0, 0, bw, bh);
+    var d = im.data;
+    for (var i = 0; i < d.length; i += 4) {
+      if (d[i + 3] > 0) {
+        var lum = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+        d[i] = lum; d[i + 1] = lum; d[i + 2] = lum;
+      }
+    }
+    o.putImageData(im, 0, 0);
+    ctx.drawImage(off, bx, by);
+  }
+
+  function drawMemoryText(ctx, text, boxY, color, colorMode) {
+    var maxW = PHOTO - 44;
+    var size = fitSize(ctx, text, maxW, 46, 22, '700', FONT_SANS);
+    var font = '700 ' + size + 'px ' + FONT_SANS;
+    drawEmojiAwareText(ctx, text, MX, boxY, PHOTO, EMOJI_H, font, color, !colorMode, 'center');
+  }
+
+  function renderPaper(canvas, opts) {
+    opts = opts || {};
+    var mode = opts.mode || 1;
+    var lay = LAYOUT[mode];
+    if (canvas.width !== PAPER_W) canvas.width = PAPER_W;
+    if (canvas.height !== lay.H) canvas.height = lay.H;
+    var ctx = canvas.getContext('2d');
+    var colorMode = !!opts.colorMode;
+    var paperBg = colorMode ? '#fffdf8' : '#faf8f3';
+    var ink = colorMode ? '#20242f' : '#242731';
+    var borderCol = colorMode ? '#c99b3f' : '#2b2e3a';
+    var muted = colorMode ? '#8c8577' : '#a19c92';
+    ctx.clearRect(0, 0, PAPER_W, lay.H);
+    ctx.fillStyle = paperBg;
+    ctx.fillRect(0, 0, PAPER_W, lay.H);
+
+    if (cfg('fb_show_date') === '1') {
+      var dateStr = opts.dateStr || todayStr();
+      ctx.save();
+      ctx.fillStyle = ink;
+      ctx.font = '700 32px ' + FONT_MONO;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(dateStr, MX + 2, 36);
+      ctx.restore();
+    }
+    var sticker = cfg('fb_sticker');
+    if (sticker && sticker !== 'none') {
+      drawSticker(ctx, sticker, PAPER_W - MX - 22, 36, 44, colorMode ? '#c99b3f' : ink, paperBg);
+    }
+
+    var bri = brightnessVal(), con = contrastVal(), dither = cfg('fb_dither');
+    var shots = opts.shots || [];
+    for (var pi = 0; pi < lay.photoYs.length; pi++) {
+      var py = lay.photoYs[pi];
+      var shot = shots[pi] || null;
+      ctx.save();
+      roundRectPath(ctx, MX, py, PHOTO, PHOTO, 12);
+      ctx.clip();
+      if (!shot) {
+        ctx.fillStyle = '#dfe3f0';
+        ctx.fillRect(MX, py, PHOTO, PHOTO);
+        drawSilhouette(ctx, MX, py, PHOTO, PHOTO, '#98a2ba');
+        ctx.fillStyle = '#5d6680';
+        ctx.font = '600 28px ' + FONT_SANS;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        var lbl = (lay.photoYs.length > 1 ? (pi + 1) + ' · ' : '') + '54 × 54 mm';
+        ctx.fillText(lbl, PAPER_W / 2, py + PHOTO - 34);
+      } else if (colorMode) {
+        ctx.drawImage(shot, MX, py, PHOTO, PHOTO);
+      } else {
+        var proc = getProcessedPhoto(shot, bri, con, dither);
+        ctx.drawImage(proc, MX, py, PHOTO, PHOTO);
+      }
+      ctx.restore();
+      ctx.save();
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = 4;
+      roundRectPath(ctx, MX, py, PHOTO, PHOTO, 12);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* row 1: LOGO box + QR */
+    var r1y = lay.row1Y;
+    ctx.save();
+    ctx.fillStyle = paperBg;
+    roundRectPath(ctx, MX, r1y, LOGO_W, ROW_H, 18);
+    ctx.fill();
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.restore();
+    var boxCx = MX + LOGO_W / 2;
+    var boxCy = r1y + ROW_H / 2;
+    if (logoImg) {
+      if (colorMode) {
+        var nw = logoImg.naturalWidth || logoImg.width || 100;
+        var nh = logoImg.naturalHeight || logoImg.height || 100;
+        var sc = Math.min((LOGO_W - 48) / nw, (ROW_H - 36) / nh);
+        var lw = nw * sc, lh = nh * sc;
+        ctx.drawImage(logoImg, boxCx - lw / 2, boxCy - lh / 2, lw, lh);
+      } else {
+        var tl = getThermalLogo();
+        if (tl) ctx.drawImage(tl, Math.round(boxCx - tl.width / 2), Math.round(boxCy - tl.height / 2));
+      }
+    } else {
+      drawLogoText(ctx, boxCx, boxCy, LOGO_W - 44, ROW_H - 24, cfg('fb_brand_title'), ink);
+    }
+    var qrUrl = opts.qrUrl || ('https://fotobudka.uz/p/' + (opts.code || 'demo'));
+    var qr = getQr(qrUrl);
+    var qx = PAPER_W - MX - ROW_H;
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(qx, r1y, ROW_H, ROW_H);
+    drawQrMatrix(ctx, qr, qx, r1y, ROW_H);
+    ctx.restore();
+
+    /* row 2: Esdalik matni directly under the LOGO */
+    var r2y = lay.row2Y;
+    ctx.save();
+    ctx.fillStyle = paperBg;
+    roundRectPath(ctx, MX, r2y, PHOTO, EMOJI_H, 18);
+    ctx.fill();
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.restore();
+    var mem = opts.memoryText != null ? String(opts.memoryText) : '';
+    var showPh = opts.showPlaceholder !== false;
+    if (!mem && showPh) {
+      var ph = cfg('fb_memory_placeholder') || 'Esdalik matni...';
+      drawMemoryText(ctx, ph, r2y, muted, colorMode);
+    } else if (mem) {
+      drawMemoryText(ctx, mem, r2y, ink, colorMode);
+    }
+  }
+
+  /* ---------- demo portrait (sharp illustrated sample) ---------- */
+  function makeDemoPortrait(variant) {
+    var c = document.createElement('canvas');
+    c.width = PHOTO;
+    c.height = PHOTO;
+    var x = c.getContext('2d');
+    var S = PHOTO;
+    var alt = (variant % 2) === 1;
+    var bg = x.createLinearGradient(0, 0, S, S);
+    if (!alt) { bg.addColorStop(0, '#f4e4cf'); bg.addColorStop(1, '#d5bfa5'); }
+    else { bg.addColorStop(0, '#d9e6f2'); bg.addColorStop(1, '#b5cbdd'); }
+    x.fillStyle = bg;
+    x.fillRect(0, 0, S, S);
+    x.fillStyle = alt ? 'rgba(79,192,141,0.22)' : 'rgba(216,169,74,0.24)';
+    x.beginPath(); x.arc(S * 0.82, S * 0.20, S * 0.18, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(S * 0.12, S * 0.82, S * 0.14, 0, Math.PI * 2); x.fill();
+
+    x.fillStyle = alt ? '#6b3f52' : '#2f4a66';
+    x.beginPath();
+    x.moveTo(S * 0.12, S);
+    x.bezierCurveTo(S * 0.14, S * 0.74, S * 0.32, S * 0.66, S * 0.5, S * 0.66);
+    x.bezierCurveTo(S * 0.68, S * 0.66, S * 0.86, S * 0.74, S * 0.88, S);
+    x.closePath();
+    x.fill();
+    x.fillStyle = '#f7f4ee';
+    x.beginPath();
+    x.moveTo(S * 0.43, S * 0.655);
+    x.lineTo(S * 0.5, S * 0.76);
+    x.lineTo(S * 0.57, S * 0.655);
+    x.closePath();
+    x.fill();
+    x.fillStyle = '#dfa97e';
+    roundRectPath(x, S * 0.435, S * 0.52, S * 0.13, S * 0.19, S * 0.05);
+    x.fill();
+
+    var hairColor = alt ? '#3d2c20' : '#2b2430';
+    x.fillStyle = hairColor;
+    x.beginPath();
+    x.ellipse(S * 0.5, S * 0.365, S * 0.24, S * 0.265, 0, 0, Math.PI * 2);
+    x.fill();
+    x.fillStyle = '#e9b689';
+    x.beginPath(); x.ellipse(S * 0.265, S * 0.45, S * 0.036, S * 0.056, 0, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.ellipse(S * 0.735, S * 0.45, S * 0.036, S * 0.056, 0, 0, Math.PI * 2); x.fill();
+
+    var faceGrad = x.createRadialGradient(S * 0.46, S * 0.38, S * 0.05, S * 0.5, S * 0.43, S * 0.25);
+    faceGrad.addColorStop(0, '#f9d8b6');
+    faceGrad.addColorStop(1, '#e8b384');
+    x.fillStyle = faceGrad;
+    x.beginPath();
+    x.ellipse(S * 0.5, S * 0.44, S * 0.205, S * 0.245, 0, 0, Math.PI * 2);
+    x.fill();
+
+    x.fillStyle = hairColor;
+    x.beginPath();
+    x.moveTo(S * 0.295, S * 0.40);
+    x.quadraticCurveTo(S * 0.30, S * 0.19, S * 0.5, S * 0.17);
+    x.quadraticCurveTo(S * 0.70, S * 0.19, S * 0.705, S * 0.40);
+    x.quadraticCurveTo(S * 0.64, S * 0.27, S * 0.52, S * 0.28);
+    x.quadraticCurveTo(S * 0.40, S * 0.29, S * 0.295, S * 0.40);
+    x.closePath();
+    x.fill();
+
+    x.strokeStyle = '#3a2a24';
+    x.lineWidth = S * 0.012;
+    x.lineCap = 'round';
+    x.beginPath(); x.moveTo(S * 0.385, S * 0.385); x.quadraticCurveTo(S * 0.42, S * 0.365, S * 0.455, S * 0.385); x.stroke();
+    x.beginPath(); x.moveTo(S * 0.545, S * 0.385); x.quadraticCurveTo(S * 0.58, S * 0.365, S * 0.615, S * 0.385); x.stroke();
+
+    x.fillStyle = '#2a2230';
+    x.beginPath(); x.ellipse(S * 0.42, S * 0.44, S * 0.024, S * 0.032, 0, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.ellipse(S * 0.58, S * 0.44, S * 0.024, S * 0.032, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#ffffff';
+    x.beginPath(); x.arc(S * 0.427, S * 0.432, S * 0.007, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(S * 0.587, S * 0.432, S * 0.007, 0, Math.PI * 2); x.fill();
+
+    x.fillStyle = 'rgba(224,122,110,0.28)';
+    x.beginPath(); x.ellipse(S * 0.36, S * 0.515, S * 0.045, S * 0.028, 0, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.ellipse(S * 0.64, S * 0.515, S * 0.045, S * 0.028, 0, 0, Math.PI * 2); x.fill();
+
+    x.strokeStyle = '#c98f66';
+    x.lineWidth = S * 0.009;
+    x.beginPath(); x.moveTo(S * 0.5, S * 0.46); x.quadraticCurveTo(S * 0.485, S * 0.515, S * 0.51, S * 0.518); x.stroke();
+
+    x.strokeStyle = '#8c4a3c';
+    x.lineWidth = S * 0.014;
+    x.beginPath(); x.moveTo(S * 0.445, S * 0.565); x.quadraticCurveTo(S * 0.5, S * 0.615, S * 0.555, S * 0.565); x.stroke();
+
+    if (alt) {
+      x.strokeStyle = '#2b2f3a';
+      x.lineWidth = S * 0.012;
+      roundRectPath(x, S * 0.365, S * 0.405, S * 0.115, S * 0.075, S * 0.025); x.stroke();
+      roundRectPath(x, S * 0.52, S * 0.405, S * 0.115, S * 0.075, S * 0.025); x.stroke();
+      x.beginPath(); x.moveTo(S * 0.48, S * 0.44); x.lineTo(S * 0.52, S * 0.44); x.stroke();
+    }
+    x.strokeStyle = 'rgba(32,36,47,0.10)';
+    x.lineWidth = S * 0.02;
+    x.strokeRect(0, 0, S, S);
+    return c;
+  }
+  var demoBase = null;
+  function getDemoBase() {
+    if (!demoBase) demoBase = makeDemoPortrait(0);
+    return demoBase;
+  }
+
+  /* ---------- screen / session state ---------- */
+  var session = {
+    mode: 1,
+    shots: [null, null],
+    current: 0,
+    retakes: [1, 1],
+    inRetake: false,
+    retakeIdx: 0,
+    copies: 1,
+    memory: '',
+    code: '',
+    url: ''
+  };
+  var currentScreen = null;
+
+  function showScreen(id) {
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) screens[i].classList.remove('active');
+    var el = byId(id);
+    if (el) el.classList.add('active');
+    currentScreen = id;
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (id === 'screen-1') refreshScreen1();
+    if (id === 'screen-2') renderMiniPreviews();
+    if (id === 'admin-screen') { activateAdminTab('umumiy'); syncAdminUI(); }
+    if (id === 'lock-screen') syncLockBrand();
+  }
+
+  /* ---------- screen 1 ---------- */
+  function setBrandTitle(el, title) {
+    var t = String(title || '').trim();
+    if (!t) t = 'SIZNING LOGONGIZ';
+    var words = t.split(/\s+/);
+    el.innerHTML = '';
+    for (var i = 0; i < words.length; i++) {
+      var s = document.createElement('span');
+      s.textContent = words[i];
+      if (words.length === 1 || i === words.length - 1) s.className = 'gold';
+      el.appendChild(s);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    }
+  }
+  function updateStandbyBrand() {
+    setBrandTitle(byId('s1-brand-title'), cfg('fb_brand_title'));
+    byId('s1-brand-sub').textContent = cfg('fb_brand_sub') || '';
+    var badge = byId('s1-badge');
+    var img = byId('s1-logo-img');
+    if (logoImg) {
+      badge.classList.add('has-logo');
+      img.src = logoImg.src;
+      img.hidden = false;
+    } else {
+      badge.classList.remove('has-logo');
+      img.hidden = true;
+      img.removeAttribute('src');
+    }
+  }
+  function updateNetUI() {
+    var online = true;
+    try { online = navigator.onLine !== false; } catch (e) { online = true; }
+    var txt = byId('s1-net');
+    var wrap = byId('s1-net-wrap');
+    if (online) {
+      txt.textContent = 'Internet: 85%';
+      wrap.classList.remove('offline');
+    } else {
+      txt.textContent = 'Oflayn: 0%';
+      wrap.classList.add('offline');
+    }
+  }
+  function updatePaperUI() {
+    var mm = paperMm();
+    var cuts = Math.floor(mm / 93);
+    byId('s1-paper').textContent = "Qog'oz: " + cuts + ' / 327 ta';
+    var wrap = byId('s1-paper-wrap');
+    if (mm <= lowMm()) wrap.classList.add('low'); else wrap.classList.remove('low');
+  }
+  function refreshScreen1() {
+    byId('s1-location').textContent = cfg('fb_location') || 'Toshkent · Chilonzor';
+    byId('s1-phone').textContent = cfg('fb_phone') || '';
+    updateStandbyBrand();
+    updateNetUI();
+    updatePaperUI();
+  }
+  function syncLockBrand() {
+    var loc = cfg('fb_location') || 'Toshkent · Chilonzor';
+    byId('lock-sub').textContent = loc + ' · Yopiq kiosk tizimi';
+  }
+
+  /* ---------- screen 2 ---------- */
+  function renderMiniPreviews() {
+    renderPaper(byId('frame-mini-1'), { mode: 1, shots: [], memoryText: '', qrUrl: 'https://fotobudka.uz/p/demo', showPlaceholder: true });
+    renderPaper(byId('frame-mini-2'), { mode: 2, shots: [], memoryText: '', qrUrl: 'https://fotobudka.uz/p/demo', showPlaceholder: true });
+  }
+
+  /* ---------- audio ---------- */
+  var audioCtx = null;
+  function getAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function beep(freq, dur) {
+    var ac = getAudio();
+    if (!ac) return;
+    try {
+      var o = ac.createOscillator();
+      var g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.value = freq;
+      o.connect(g);
+      g.connect(ac.destination);
+      var t = ac.currentTime;
+      g.gain.setValueAtTime(0.045, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+  function shutterSound() {
+    beep(1200, 0.05);
+    setTimeout(function () { beep(760, 0.07); }, 70);
+  }
+
+  /* ---------- screen 3: camera & countdown ---------- */
+  var countdownTimer = null;
+  var countdownBusy = false;
+  function cancelCountdown() {
+    if (countdownTimer) { clearTimeout(countdownTimer); countdownTimer = null; }
+    countdownBusy = false;
+    byId('countdown').classList.remove('show');
+    byId('s3-shoot').disabled = false;
+  }
+  function showCountdownNumber(n) {
+    var badge = byId('countdown');
+    badge.textContent = String(n);
+    badge.classList.remove('pop');
+    badge.classList.add('show');
+    void badge.offsetWidth;
+    badge.classList.add('pop');
+  }
+  function doFlash() {
+    var f = byId('flash');
+    f.classList.remove('go');
+    void f.offsetWidth;
+    f.classList.add('go');
+  }
+  function startCountdown() {
+    if (countdownBusy) return;
+    countdownBusy = true;
+    byId('s3-shoot').disabled = true;
+    var n = 5;
+    showCountdownNumber(n);
+    beep(660, 0.06);
+    function step() {
+      n--;
+      if (n > 0) {
+        showCountdownNumber(n);
+        beep(660, 0.06);
+        countdownTimer = setTimeout(step, 1000);
+      } else {
+        countdownTimer = null;
+        byId('countdown').classList.remove('show');
+        countdownBusy = false;
+        byId('s3-shoot').disabled = false;
+        doFlash();
+        shutterSound();
+        setTimeout(function () {
+          if (currentScreen !== 'screen-3') return;
+          acceptShot(makeDemoPortrait(session.current));
+        }, 240);
+      }
+    }
+    countdownTimer = setTimeout(step, 1000);
+  }
+  function updateShotBadge() {
+    byId('s3-badge').textContent = 'Rasm: ' + (session.current + 1) + ' / ' + session.mode;
+  }
+  function updateCamStatus() {
+    var main = byId('cam-status-main');
+    var sub = byId('cam-status-sub');
+    if (session.inRetake) {
+      main.textContent = 'Qayta olish: ' + (session.retakeIdx + 1) + '-rasm (faqat 1 marta!)';
+      sub.textContent = 'Taymer burchakda: 5 → 4 → 3 → 2 → 1';
+    } else {
+      main.textContent = "Yuz to'liq ochiq — taymer burchakda: 5 → 4 → 3 → 2 → 1";
+      sub.textContent = session.mode === 2 ? '2 talik ramkada: 1-rasmdan keyin qisqa tanaffus va yana 5 soniya' : '1 talik ramka · 54 × 54 mm';
+    }
+  }
+  function resetViewfinder() {
+    byId('vf-canvas').hidden = true;
+    byId('vf-placeholder').style.display = '';
+    byId('vf-done').hidden = true;
+    byId('countdown').classList.remove('show');
+    updateCamStatus();
+  }
+  function showViewfinderShot(canvas) {
+    var vf = byId('vf-canvas');
+    var c = vf.getContext('2d');
+    c.clearRect(0, 0, 638, 638);
+    c.drawImage(canvas, 0, 0, 638, 638);
+    vf.hidden = false;
+    byId('vf-placeholder').style.display = 'none';
+  }
+  function makeCode() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var s = '';
+    for (var i = 0; i < 6; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    return s;
+  }
+  function startFlow(mode) {
+    cancelCountdown();
+    session.mode = mode;
+    session.shots = [null, null];
+    session.current = 0;
+    session.retakes = [1, 1];
+    session.inRetake = false;
+    session.retakeIdx = 0;
+    session.copies = 1;
+    session.memory = '';
+    session.code = makeCode();
+    session.url = 'https://fotobudka.uz/p/' + session.code.toLowerCase();
+    byId('memory-input').value = '';
+    resetViewfinder();
+    updateShotBadge();
+    showScreen('screen-3');
+  }
+  function acceptShot(src) {
+    session.shots[session.current] = src;
+    showViewfinderShot(src);
+    if (session.inRetake) {
+      session.retakes[session.retakeIdx] = Math.max(0, session.retakes[session.retakeIdx] - 1);
+      session.inRetake = false;
+      openFinal();
+      return;
+    }
+    if (session.mode === 2 && session.current === 0) {
+      byId('vf-done-text').textContent = '1-rasm tayyor!';
+      byId('vf-done').hidden = false;
+      byId('cam-status-main').textContent = '1-rasm tayyor! Endi 2-rasmga tayyorlanamiz...';
+      setTimeout(function () {
+        if (currentScreen !== 'screen-3') return;
+        session.current = 1;
+        byId('vf-done').hidden = true;
+        resetViewfinder();
+        updateShotBadge();
+      }, 1000);
+    } else {
+      openFinal();
+    }
+  }
+
+  /* ---------- screen 4: final preview & print ---------- */
+  function renderRetakeButtons() {
+    var btn0 = byId('retake-0'), btn1 = byId('retake-1');
+    if (session.mode === 1) {
+      btn1.hidden = true;
+      btn0.textContent = 'Qayta olish (' + session.retakes[0] + ' qoldi)';
+      btn0.disabled = session.retakes[0] <= 0;
+    } else {
+      btn1.hidden = false;
+      btn0.textContent = '1-rasm (' + session.retakes[0] + ' qoldi)';
+      btn1.textContent = '2-rasm (' + session.retakes[1] + ' qoldi)';
+      btn0.disabled = session.retakes[0] <= 0;
+      btn1.disabled = session.retakes[1] <= 0;
+    }
+  }
+  function updatePrintState() {
+    var need = LAYOUT[session.mode].cutMm * session.copies;
+    var rem = paperMm();
+    var btn = byId('print-btn');
+    btn.textContent = 'Chop etish (' + session.copies + ' ta nusxa)';
+    var warn = byId('print-warn');
+    if (rem < need) {
+      btn.disabled = true;
+      warn.hidden = false;
+      warn.textContent = "Qog'oz yetarli emas: kerak " + need + ' mm, qolgan ' + rem + " mm. Admin panelda yangi rulon qo'ying.";
+    } else {
+      btn.disabled = false;
+      warn.hidden = true;
+    }
+  }
+  function renderCopies() {
+    var btns = document.querySelectorAll('.copy-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var c = parseInt(btns[i].getAttribute('data-copies'), 10);
+      if (c === session.copies) btns[i].classList.add('active'); else btns[i].classList.remove('active');
+    }
+    updatePrintState();
+  }
+  function positionMemoryOverlay() {
+    var inp = byId('memory-input');
+    var lay = LAYOUT[session.mode];
+    inp.style.left = (MX / PAPER_W * 100) + '%';
+    inp.style.width = (PHOTO / PAPER_W * 100) + '%';
+    inp.style.top = (lay.row2Y / lay.H * 100) + '%';
+    inp.style.height = (EMOJI_H / lay.H * 100) + '%';
+  }
+  function renderFinal() {
+    var inp = byId('memory-input');
+    renderPaper(byId('paper-canvas'), {
+      mode: session.mode,
+      shots: session.shots,
+      memoryText: session.memory,
+      qrUrl: session.url,
+      showPlaceholder: true
+    });
+    positionMemoryOverlay();
+    if (inp.classList.contains('focused')) positionEmojiStrip();
+  }
+  function openFinal() {
+    var lay = LAYOUT[session.mode];
+    var pc = byId('paper-canvas');
+    pc.width = PAPER_W;
+    pc.height = lay.H;
+    byId('memory-input').value = session.memory;
+    byId('s4-title').textContent = session.mode === 2 ? "Tayyor ko'rinish · 2 talik" : "Tayyor ko'rinish · 1 talik";
+    byId('paper-caption').textContent = session.mode === 2 ? 'Oq-qora 300 dpi · 62 × ~148 mm · 2 ta 54 × 54 mm' : 'Oq-qora 300 dpi · 62 × ~90 mm';
+    session.copies = 1;
+    renderRetakeButtons();
+    renderCopies();
+    showScreen('screen-4');
+    renderFinal();
+    setTimeout(positionMemoryOverlay, 60);
+    updatePrintState();
+  }
+  function startRetake(idx) {
+    if (session.retakes[idx] <= 0) return;
+    cancelCountdown();
+    session.inRetake = true;
+    session.retakeIdx = idx;
+    session.current = idx;
+    resetViewfinder();
+    updateShotBadge();
+    updateCamStatus();
+    showScreen('screen-3');
+  }
+  function renderColorCanvas() {
+    var c = document.createElement('canvas');
+    c.width = PAPER_W;
+    c.height = LAYOUT[session.mode].H;
+    renderPaper(c, {
+      mode: session.mode,
+      shots: session.shots,
+      memoryText: session.memory,
+      qrUrl: session.url,
+      colorMode: true,
+      showPlaceholder: false
+    });
+    return c;
+  }
+  function makeThumb(canvas, w) {
+    try {
+      var c = document.createElement('canvas');
+      var h = Math.max(1, Math.round(canvas.height * w / canvas.width));
+      c.width = w;
+      c.height = h;
+      var x = c.getContext('2d');
+      x.drawImage(canvas, 0, 0, w, h);
+      return c.toDataURL('image/jpeg', 0.72);
+    } catch (e) { return ''; }
+  }
+  function triggerDownload(href, filename) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 600);
+  }
+  var printBusy = false;
+  function doPrint() {
+    if (printBusy) return;
+    var lay = LAYOUT[session.mode];
+    var mm = lay.cutMm * session.copies;
+    var rem = paperMm();
+    if (rem < mm) { updatePrintState(); return; }
+    printBusy = true;
+    byId('print-btn').disabled = true;
+    ensureDailyStats();
+    setCfg('fb_paper_mm', String(Math.max(0, rem - mm)));
+    var todayCount = parseInt(cfg('fb_stat_today'), 10) || 0;
+    var totalCount = parseInt(cfg('fb_stat_total'), 10) || 0;
+    var c1 = parseInt(cfg('fb_stat_1cut'), 10) || 0;
+    var c2 = parseInt(cfg('fb_stat_2cut'), 10) || 0;
+    var totalMm = parseFloat(cfg('fb_stat_mm')) || 0;
+    setCfg('fb_stat_today', String(todayCount + session.copies));
+    setCfg('fb_stat_total', String(totalCount + session.copies));
+    if (session.mode === 1) setCfg('fb_stat_1cut', String(c1 + session.copies));
+    else setCfg('fb_stat_2cut', String(c2 + session.copies));
+    setCfg('fb_stat_mm', String(totalMm + mm));
+
+    var colorCanvas = renderColorCanvas();
+    var colorUrlFull = '';
+    try { colorUrlFull = colorCanvas.toDataURL('image/png'); } catch (e) { colorUrlFull = ''; }
+    var thumb = makeThumb(colorCanvas, 240);
+    var hist = getHistory();
+    hist.unshift({
+      ts: Date.now(),
+      time: timeStr(),
+      date: todayStr(),
+      mode: session.mode,
+      copies: session.copies,
+      mm: mm,
+      code: session.code,
+      url: session.url,
+      thumb: thumb
+    });
+    if (hist.length > 10) hist = hist.slice(0, 10);
+    setCfg('fb_history', JSON.stringify(hist));
+    if (thumb) setCfg('fb_last_color', thumb);
+
+    var link = byId('toast-color-link');
+    if (colorUrlFull) link.href = colorUrlFull;
+    link.setAttribute('download', 'fotobudka_rangli_' + session.code + '.png');
+    byId('toast-text').textContent = 'Chop etilmoqda... (' + session.copies + ' ta)';
+    byId('toast').classList.add('show');
+    updatePaperUI();
+
+    setTimeout(function () {
+      byId('toast').classList.remove('show');
+      printBusy = false;
+      session.memory = '';
+      byId('memory-input').value = '';
+      hideEmojiStrip();
+      showScreen('screen-1');
+    }, 2200);
+  }
+
+  /* ---------- emoji strip ---------- */
+  function buildEmojiStrip() {
+    var strip = byId('emoji-strip');
+    for (var i = 0; i < EMOJIS.length; i++) {
+      var span = document.createElement('span');
+      span.className = 'emoji-btn';
+      span.setAttribute('role', 'button');
+      span.setAttribute('aria-label', EMOJIS[i]);
+      span.textContent = EMOJIS[i];
+      (function (emo) {
+        span.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        span.addEventListener('click', function (e) {
+          e.preventDefault();
+          insertEmoji(emo);
+        });
+      })(EMOJIS[i]);
+      strip.appendChild(span);
+    }
+  }
+  function insertEmoji(emo) {
+    var inp = byId('memory-input');
+    var v = inp.value;
+    if (v.length + emo.length > 40) return;
+    var start = (inp.selectionStart == null) ? v.length : inp.selectionStart;
+    var end = (inp.selectionEnd == null) ? v.length : inp.selectionEnd;
+    var next = v.slice(0, start) + emo + v.slice(end);
+    if (next.length > 40) return;
+    inp.value = next;
+    var pos = start + emo.length;
+    try { inp.setSelectionRange(pos, pos); } catch (e) {}
+    session.memory = inp.value;
+    renderFinal();
+  }
+  function showEmojiStrip() {
+    var strip = byId('emoji-strip');
+    strip.classList.add('show');
+    positionEmojiStrip();
+  }
+  function hideEmojiStrip() { byId('emoji-strip').classList.remove('show'); }
+  function positionEmojiStrip() {
+    var strip = byId('emoji-strip');
+    if (!strip.classList.contains('show')) return;
+    var inp = byId('memory-input');
+    var r = inp.getBoundingClientRect();
+    var vv = window.visualViewport;
+    var vTop = vv ? vv.offsetTop : 0;
+    var vHeight = vv ? vv.height : window.innerHeight;
+    var vWidth = vv ? vv.width : window.innerWidth;
+    var sw = strip.offsetWidth || 320;
+    var sh = strip.offsetHeight || 56;
+    var rTop = r.top - vTop;
+    var rBottom = r.bottom - vTop;
+    var left = r.left + r.width / 2 - sw / 2;
+    left = clamp(left, 8, Math.max(8, vWidth - sw - 8));
+    var top = rTop - sh - 10;
+    if (top < 8) top = rBottom + 10;
+    if (top + sh > vHeight - 8) top = Math.max(8, vHeight - sh - 8);
+    strip.style.left = Math.round(left) + 'px';
+    strip.style.top = Math.round(top) + 'px';
+  }
+  function bindMemoryInput() {
+    var inp = byId('memory-input');
+    inp.addEventListener('focus', function () {
+      inp.classList.add('focused');
+      showEmojiStrip();
+      renderFinal();
+      setTimeout(positionEmojiStrip, 80);
+    });
+    inp.addEventListener('input', function () {
+      var v = inp.value;
+      if (v.length > 40) { v = v.slice(0, 40); inp.value = v; }
+      session.memory = v;
+      renderFinal();
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        inp.blur();
+      }
+    });
+    inp.addEventListener('blur', function () {
+      inp.classList.remove('focused');
+      hideEmojiStrip();
+      var v = inp.value.trim();
+      inp.value = v;
+      session.memory = v;
+      renderFinal();
+    });
+    document.addEventListener('pointerdown', function (e) {
+      var inpEl = byId('memory-input');
+      if (!inpEl.classList.contains('focused')) return;
+      var t = e.target;
+      if (t === inpEl) return;
+      var strip = byId('emoji-strip');
+      if (strip && (t === strip || (strip.contains && strip.contains(t)))) return;
+      inpEl.blur();
+    });
+    window.addEventListener('resize', positionEmojiStrip);
+    window.addEventListener('scroll', positionEmojiStrip, true);
+    if (window.visualViewport) {
+      try {
+        window.visualViewport.addEventListener('resize', positionEmojiStrip);
+        window.visualViewport.addEventListener('scroll', positionEmojiStrip);
+      } catch (e) {}
+    }
+  }
+
+  /* ---------- modals: confirm / pin / print ---------- */
+  var confirmResolver = null;
+  function openModal(id) {
+    var el = byId(id);
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+  }
+  function closeModal(id) {
+    var el = byId(id);
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  }
+  function showConfirm(opts) {
+    return new Promise(function (resolve) {
+      confirmResolver = resolve;
+      byId('confirm-title').textContent = opts.title || '';
+      byId('confirm-text').textContent = opts.text || '';
+      var okBtn = byId('confirm-ok');
+      okBtn.textContent = opts.confirmLabel || 'Tasdiqlash';
+      okBtn.className = 'btn-gold' + (opts.danger ? ' btn-danger-solid' : '');
+      byId('confirm-cancel').textContent = opts.cancelLabel || 'Bekor qilish';
+      openModal('confirm-modal');
+    });
+  }
+  function resolveConfirm(ok) {
+    if (!confirmResolver) { closeModal('confirm-modal'); return; }
+    closeModal('confirm-modal');
+    var r = confirmResolver;
+    confirmResolver = null;
+    r(!!ok);
+  }
+  var miniToastTimer = null;
+  function showMiniToast(text) {
+    var el = byId('mini-toast');
+    el.textContent = text;
+    el.classList.add('show');
+    if (miniToastTimer) clearTimeout(miniToastTimer);
+    miniToastTimer = setTimeout(function () {
+      el.classList.remove('show');
+      miniToastTimer = null;
+    }, 2000);
+  }
+
+  /* ---------- hidden admin: geolocation 5 taps -> PIN ---------- */
+  var locTaps = [];
+  var pinBuf = '';
+  function updatePinDots() {
+    var dots = byId('pin-dots').children;
+    for (var i = 0; i < dots.length; i++) {
+      if (i < pinBuf.length) dots[i].classList.add('on'); else dots[i].classList.remove('on');
+    }
+  }
+  function openPinModal() {
+    pinBuf = '';
+    byId('pin-msg').textContent = '';
+    updatePinDots();
+    openModal('pin-modal');
+  }
+  function closePinModal() {
+    closeModal('pin-modal');
+    pinBuf = '';
+    updatePinDots();
+  }
+  function pinInput(digit) {
+    if (pinBuf.length >= 4) return;
+    pinBuf += digit;
+    updatePinDots();
+    if (pinBuf.length === 4) setTimeout(verifyPin, 130);
+  }
+  function pinBackspace() { pinBuf = pinBuf.slice(0, -1); updatePinDots(); }
+  function pinClear() { pinBuf = ''; updatePinDots(); byId('pin-msg').textContent = ''; }
+  function verifyPin() {
+    if (pinBuf.length !== 4) return;
+    if (pinBuf === cfg('fb_pin')) {
+      closePinModal();
+      showScreen('admin-screen');
+    } else {
+      byId('pin-msg').textContent = "PIN noto'g'ri. Qayta urinib ko'ring.";
+      var card = byId('pin-modal').querySelector('.modal-card');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      pinBuf = '';
+      updatePinDots();
+    }
+  }
+
+  /* ---------- admin panel ---------- */
+  var CAM_SVG_SMALL = '<svg viewBox="0 0 124 100" width="44" height="36" aria-hidden="true"><rect x="10" y="21" width="104" height="69" rx="15" fill="#202433"/><rect x="73" y="12" width="27" height="14" rx="5" fill="#202433"/><rect x="84" y="25" width="20" height="8" rx="2.5" fill="#d8a94a"/><circle cx="62" cy="55" r="22" fill="#202433"/><circle cx="62" cy="55" r="13.5" fill="#d8a94a"/></svg>';
+  var activeTab = 'umumiy';
+  function activateAdminTab(tab) {
+    activeTab = tab;
+    var tabs = document.querySelectorAll('.admin-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute('data-tab') === tab) tabs[i].classList.add('active'); else tabs[i].classList.remove('active');
+    }
+    var panels = document.querySelectorAll('.admin-panel');
+    for (var j = 0; j < panels.length; j++) {
+      if (panels[j].id === 'panel-' + tab) panels[j].classList.add('active'); else panels[j].classList.remove('active');
+    }
+    if (tab === 'sifat') renderQualityPreview();
+    if (tab === 'statistika') renderStats();
+    if (tab === 'ramka') renderAdminFramePreview();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function renderAdminLogoPreview() {
+    var box = byId('ad-logo-preview');
+    var data = cfg('fb_logo_data');
+    if (data) {
+      box.innerHTML = '';
+      var img = document.createElement('img');
+      img.src = data;
+      img.alt = 'Logo';
+      box.appendChild(img);
+      byId('ad-logo-remove').disabled = false;
+    } else {
+      box.innerHTML = CAM_SVG_SMALL;
+      byId('ad-logo-remove').disabled = true;
+    }
+  }
+  function syncSeg(containerId, attr, value) {
+    var box = byId(containerId);
+    if (!box) return;
+    var btns = box.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute(attr) === value) btns[i].classList.add('active'); else btns[i].classList.remove('active');
+    }
+  }
+  function setToggle(el, on) { el.setAttribute('aria-checked', on ? 'true' : 'false'); }
+  function syncPaperSection() {
+    var mm = paperMm();
+    var cuts1 = Math.floor(mm / 93);
+    var cuts2 = Math.floor(mm / 151);
+    byId('ad-paper-num').textContent = fmtNum(mm) + ' mm';
+    byId('ad-paper-sub').textContent = 'Qolgan: ' + fmtNum(mm) + ' mm · ~' + cuts1 + ' dona 1-talik / ~' + cuts2 + ' dona 2-talik';
+    var pct = clamp(mm / PAPER_TOTAL_MM * 100, 0, 100);
+    byId('ad-paper-fill').style.width = pct.toFixed(1) + '%';
+    var low = mm <= lowMm();
+    var wrap = byId('ad-paper-bar-wrap');
+    if (low) wrap.classList.add('low'); else wrap.classList.remove('low');
+    var stateEl = byId('ad-paper-state');
+    if (low) stateEl.textContent = "Ogohlantirish: qog'oz kam qoldi (" + cuts1 + " ta 1-talik). Yangi rulon qo'ying.";
+    else stateEl.textContent = 'Holat: yetarli (' + cuts1 + ' ta 1-talik · ~' + cuts2 + ' ta 2-talik)';
+    byId('ad-low-mm').value = String(lowMm());
+  }
+  function renderAdminFramePreview() {
+    var cv = byId('ad-frame-preview');
+    if (!cv) return;
+    renderPaper(cv, { mode: 1, shots: [], memoryText: '', qrUrl: 'https://fotobudka.uz/p/demo', showPlaceholder: true });
+  }
+  var qpRaf = null;
+  function scheduleQualityPreview() {
+    if (qpRaf) return;
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+    qpRaf = raf(function () {
+      qpRaf = null;
+      renderQualityPreview();
+    });
+  }
+  function renderQualityPreview() {
+    var cv = byId('ad-quality-canvas');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var bri = brightnessVal(), con = contrastVal(), dither = cfg('fb_dither');
+    var proc;
+    try {
+      proc = getProcessedPhoto(getDemoBase(), bri, con, dither);
+    } catch (e) { return; }
+    ctx.imageSmoothingEnabled = (dither === 'smooth');
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(proc, 0, 0, cv.width, cv.height);
+  }
+  function renderStats() {
+    ensureDailyStats();
+    var today = parseInt(cfg('fb_stat_today'), 10) || 0;
+    var total = parseInt(cfg('fb_stat_total'), 10) || 0;
+    var c1 = parseInt(cfg('fb_stat_1cut'), 10) || 0;
+    var c2 = parseInt(cfg('fb_stat_2cut'), 10) || 0;
+    var mm = parseFloat(cfg('fb_stat_mm')) || 0;
+    var cost = c1 * COST_1 + c2 * COST_2;
+    byId('ad-st-today').textContent = today + ' ta';
+    byId('ad-st-total').textContent = total + ' ta';
+    byId('ad-st-1cut').textContent = c1 + ' ta';
+    byId('ad-st-2cut').textContent = c2 + ' ta';
+    byId('ad-st-mm').textContent = (mm / 1000).toFixed(2).replace('.', ',') + ' m';
+    byId('ad-st-mm2').textContent = fmtNum(mm) + ' mm';
+    byId('ad-st-cost').textContent = fmtNum(cost) + " so'm";
+    var list = byId('ad-st-list');
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var hist = getHistory();
+    if (!hist.length) {
+      var empty = document.createElement('div');
+      empty.className = 'empty-note';
+      empty.textContent = "Hozircha chop etilganlar yo'q.";
+      list.appendChild(empty);
+      return;
+    }
+    for (var i = 0; i < hist.length; i++) {
+      var h = hist[i];
+      var row = document.createElement('div');
+      row.className = 'hist-row';
+      var timeEl = document.createElement('b');
+      timeEl.textContent = (h.time || '') + (h.date && h.date !== todayStr() ? ' · ' + h.date : '');
+      var info = document.createElement('span');
+      info.textContent = (h.mode === 2 ? '2 talik' : '1 talik') + ' · ' + h.copies + ' ta nusxa · ' + h.mm + ' mm';
+      var codeEl = document.createElement('span');
+      codeEl.className = 'hist-code';
+      codeEl.textContent = h.code || '';
+      row.appendChild(timeEl);
+      row.appendChild(info);
+      row.appendChild(codeEl);
+      list.appendChild(row);
+    }
+  }
+  function renderIdList() {
+    var list = byId('ad-id-list');
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var ids = getIds();
+    if (!ids.length) {
+      var empty = document.createElement('div');
+      empty.className = 'empty-note';
+      empty.textContent = "Hozircha ID lar yo'q. Yuqoridagi formadan yangi ID yarating.";
+      list.appendChild(empty);
+      return;
+    }
+    for (var i = 0; i < ids.length; i++) {
+      (function (entry) {
+        var st = idState(entry);
+        var row = document.createElement('div');
+        row.className = 'id-row';
+        var main = document.createElement('div');
+        main.className = 'id-main';
+        var codeEl = document.createElement('div');
+        codeEl.className = 'id-code';
+        codeEl.textContent = entry.code;
+        var meta = document.createElement('div');
+        meta.className = 'id-meta';
+        var expTxt = (entry.unlimited || !entry.expiry) ? 'Muddat: cheksiz' : ('Muddat: ' + entry.expiry);
+        meta.textContent = expTxt + (entry.note ? ' · ' + entry.note : '');
+        main.appendChild(codeEl);
+        main.appendChild(meta);
+        var pill = document.createElement('span');
+        pill.className = 'id-pill ' + st;
+        pill.textContent = st === 'active' ? 'Faol' : (st === 'blocked' ? 'Bloklangan' : 'Muddati tugagan');
+        var actions = document.createElement('div');
+        actions.className = 'id-actions';
+        var toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'btn-mini id-btn';
+        toggleBtn.textContent = entry.active ? 'Bloklash' : 'Ochish';
+        toggleBtn.addEventListener('click', function () {
+          var arr = getIds();
+          for (var k = 0; k < arr.length; k++) {
+            if (arr[k].code === entry.code) arr[k].active = !arr[k].active;
+          }
+          saveIds(arr);
+          renderIdList();
+          showMiniToast(entry.active ? (entry.code + ' bloklandi') : (entry.code + ' ochildi'));
+        });
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-mini id-btn danger';
+        delBtn.textContent = "O'chirish";
+        delBtn.addEventListener('click', function () {
+          showConfirm({
+            title: "ID o'chirilsinmi?",
+            text: entry.code + " — bu ID o'chiriladi va qaytarib bo'lmaydi.",
+            confirmLabel: "Ha, o'chirish",
+            cancelLabel: 'Bekor qilish',
+            danger: true
+          }).then(function (ok) {
+            if (!ok) return;
+            var arr = getIds();
+            var next = [];
+            for (var k = 0; k < arr.length; k++) if (arr[k].code !== entry.code) next.push(arr[k]);
+            saveIds(next);
+            renderIdList();
+            showMiniToast(entry.code + " o'chirildi");
+          });
+        });
+        actions.appendChild(toggleBtn);
+        actions.appendChild(delBtn);
+        row.appendChild(main);
+        row.appendChild(pill);
+        row.appendChild(actions);
+        list.appendChild(row);
+      })(ids[i]);
+    }
+  }
+  function syncAdminUI() {
+    byId('ad-brand-title').value = cfg('fb_brand_title');
+    byId('ad-brand-sub').value = cfg('fb_brand_sub');
+    byId('ad-location').value = cfg('fb_location');
+    byId('ad-phone').value = cfg('fb_phone');
+    byId('ad-pin-current').textContent = cfg('fb_pin');
+    byId('ad-pin-new').value = '';
+    byId('ad-pin-msg').textContent = '';
+    byId('ad-logo-msg').textContent = '';
+    renderAdminLogoPreview();
+    syncPaperSection();
+    setToggle(byId('ad-show-date'), cfg('fb_show_date') === '1');
+    syncSeg('ad-sticker-seg', 'data-sticker', cfg('fb_sticker'));
+    byId('ad-memory-ph').value = cfg('fb_memory_placeholder');
+    byId('ad-brightness').value = String(brightnessVal());
+    byId('ad-brightness-val').textContent = fmtSigned(brightnessVal());
+    byId('ad-contrast').value = String(contrastVal());
+    byId('ad-contrast-val').textContent = fmtSigned(contrastVal());
+    syncSeg('ad-dither-seg', 'data-dither', cfg('fb_dither'));
+    renderAdminFramePreview();
+    renderQualityPreview();
+    renderStats();
+    renderIdList();
+    byId('ad-id-code').value = '';
+    byId('ad-id-expiry').value = '';
+    byId('ad-id-note').value = '';
+    byId('ad-id-msg').textContent = '';
+  }
+
+  function bindAdmin() {
+    var tabs = document.querySelectorAll('.admin-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () { activateAdminTab(btn.getAttribute('data-tab')); });
+      })(tabs[i]);
+    }
+    function bindText(id, key, after) {
+      var el = byId(id);
+      el.addEventListener('input', function () {
+        setCfg(key, el.value);
+        if (after) after();
+      });
+    }
+    bindText('ad-brand-title', 'fb_brand_title', function () {
+      setBrandTitle(byId('s1-brand-title'), cfg('fb_brand_title'));
+    });
+    bindText('ad-brand-sub', 'fb_brand_sub', function () {
+      byId('s1-brand-sub').textContent = cfg('fb_brand_sub') || '';
+    });
+    bindText('ad-location', 'fb_location', function () {
+      byId('s1-location').textContent = cfg('fb_location');
+      syncLockBrand();
+    });
+    bindText('ad-phone', 'fb_phone', function () {
+      byId('s1-phone').textContent = cfg('fb_phone');
+    });
+    bindText('ad-memory-ph', 'fb_memory_placeholder', function () {
+      renderAdminFramePreview();
+    });
+
+    byId('ad-show-date').addEventListener('click', function () {
+      var on = cfg('fb_show_date') !== '1';
+      setCfg('fb_show_date', on ? '1' : '0');
+      setToggle(this, on);
+      renderAdminFramePreview();
+    });
+    var segHandlers = [
+      { id: 'ad-sticker-seg', attr: 'data-sticker', key: 'fb_sticker', after: renderAdminFramePreview },
+      { id: 'ad-dither-seg', attr: 'data-dither', key: 'fb_dither', after: scheduleQualityPreview }
+    ];
+    for (var s = 0; s < segHandlers.length; s++) {
+      (function (h) {
+        var box = byId(h.id);
+        box.addEventListener('click', function (e) {
+          var t = e.target;
+          while (t && t !== box && !t.getAttribute(h.attr)) t = t.parentNode;
+          if (!t || t === box) return;
+          var val = t.getAttribute(h.attr);
+          setCfg(h.key, val);
+          syncSeg(h.id, h.attr, val);
+          if (h.after) h.after();
+        });
+      })(segHandlers[s]);
+    }
+
+    byId('ad-pin-save').addEventListener('click', function () {
+      var inp = byId('ad-pin-new');
+      var msg = byId('ad-pin-msg');
+      var v = inp.value.trim();
+      if (!/^\d{4}$/.test(v)) {
+        msg.textContent = "PIN 4 ta raqamdan iborat bo'lishi kerak.";
+        msg.className = 'inline-msg err';
+        return;
+      }
+      setCfg('fb_pin', v);
+      inp.value = '';
+      byId('ad-pin-current').textContent = v;
+      msg.textContent = 'PIN yangilandi.';
+      msg.className = 'inline-msg ok';
+    });
+
+    byId('ad-logo-upload').addEventListener('click', function () {
+      byId('logo-file-input').value = '';
+      byId('logo-file-input').click();
+    });
+    byId('ad-logo-remove').addEventListener('click', function () {
+      setCfg('fb_logo_data', '');
+      logoImg = null;
+      logoThermalCache = { data: '', canvas: null };
+      renderAdminLogoPreview();
+      updateStandbyBrand();
+      showMiniToast("Logo o'chirildi");
+    });
+    byId('logo-file-input').addEventListener('change', function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      var msg = byId('ad-logo-msg');
+      msg.textContent = 'Logo yuklanmoqda...';
+      msg.className = 'inline-msg';
+      var reader = new FileReader();
+      reader.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var maxSide = 512;
+          var nw = im.naturalWidth || im.width;
+          var nh = im.naturalHeight || im.height;
+          var scale = Math.min(1, maxSide / Math.max(nw, nh));
+          var w = Math.max(1, Math.round(nw * scale));
+          var h = Math.max(1, Math.round(nh * scale));
+          var c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          var x = c.getContext('2d');
+          x.drawImage(im, 0, 0, w, h);
+          var url = '';
+          try { url = c.toDataURL('image/png'); } catch (e) { url = ''; }
+          if (url.length > 700000) {
+            try { url = c.toDataURL('image/jpeg', 0.86); } catch (e2) { url = ''; }
+          }
+          if (!url) {
+            msg.textContent = "Logoni saqlab bo'lmadi.";
+            msg.className = 'inline-msg err';
+            return;
+          }
+          setCfg('fb_logo_data', url);
+          loadLogo(function () {
+            renderAdminLogoPreview();
+            updateStandbyBrand();
+            msg.textContent = 'Logo yuklandi.';
+            msg.className = 'inline-msg ok';
+            showMiniToast('Logo yuklandi');
+          });
+        };
+        im.onerror = function () {
+          msg.textContent = "Rasm faylini o'qib bo'lmadi. PNG yoki JPG tanlang.";
+          msg.className = 'inline-msg err';
+        };
+        im.src = reader.result;
+      };
+      reader.onerror = function () {
+        msg.textContent = "Faylni o'qib bo'lmadi.";
+        msg.className = 'inline-msg err';
+      };
+      reader.readAsDataURL(file);
+      this.value = '';
+    });
+
+    byId('ad-paper-reset').addEventListener('click', function () {
+      showConfirm({
+        title: "Yangi rulon qo'yilsinmi?",
+        text: 'Hisoblagich 30 480 mm (327 ta 1-talik) ga tiklanadi.',
+        confirmLabel: 'Ha, tiklash',
+        cancelLabel: 'Bekor qilish',
+        danger: false
+      }).then(function (ok) {
+        if (!ok) return;
+        setCfg('fb_paper_mm', String(PAPER_TOTAL_MM));
+        syncPaperSection();
+        updatePaperUI();
+        showMiniToast('Yangi rulon tiklandi: 327 ta');
+      });
+    });
+    byId('ad-low-mm').addEventListener('change', function () {
+      var v = parseInt(this.value, 10);
+      if (isNaN(v) || v < 0) v = 930;
+      if (v > PAPER_TOTAL_MM) v = PAPER_TOTAL_MM;
+      setCfg('fb_low_mm', String(v));
+      syncPaperSection();
+      updatePaperUI();
+    });
+
+    byId('ad-brightness').addEventListener('input', function () {
+      setCfg('fb_brightness', this.value);
+      byId('ad-brightness-val').textContent = fmtSigned(parseInt(this.value, 10));
+      scheduleQualityPreview();
+    });
+    byId('ad-contrast').addEventListener('input', function () {
+      setCfg('fb_contrast', this.value);
+      byId('ad-contrast-val').textContent = fmtSigned(parseInt(this.value, 10));
+      scheduleQualityPreview();
+    });
+
+    byId('ad-id-auto').addEventListener('click', function () {
+      var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var s = 'FOTO-';
+      for (var i = 0; i < 4; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+      byId('ad-id-code').value = s;
+    });
+    byId('ad-id-create').addEventListener('click', function () {
+      var codeInput = byId('ad-id-code');
+      var msg = byId('ad-id-msg');
+      var code = codeInput.value.trim().toUpperCase();
+      if (!code) {
+        msg.textContent = 'ID kodini kiriting.';
+        msg.className = 'inline-msg err';
+        return;
+      }
+      if (!/^[A-Z0-9][A-Z0-9\-_]{2,19}$/.test(code)) {
+        msg.textContent = "ID faqat lotin harflari, raqamlar va chiziqchadan iborat bo'lsin (3-20 belgi).";
+        msg.className = 'inline-msg err';
+        return;
+      }
+      var ids = getIds();
+      for (var i = 0; i < ids.length; i++) {
+        if (String(ids[i].code).toUpperCase() === code) {
+          msg.textContent = 'Bu ID allaqachon mavjud.';
+          msg.className = 'inline-msg err';
+          return;
+        }
+      }
+      var expiry = byId('ad-id-expiry').value || '';
+      var note = byId('ad-id-note').value.trim();
+      ids.push({ code: code, active: true, expiry: expiry, note: note, created: todayStr() });
+      saveIds(ids);
+      codeInput.value = '';
+      byId('ad-id-expiry').value = '';
+      byId('ad-id-note').value = '';
+      msg.textContent = 'Yangi ID yaratildi: ' + code;
+      msg.className = 'inline-msg ok';
+      renderIdList();
+    });
+
+    byId('admin-back-btn').addEventListener('click', function () {
+      showScreen('screen-1');
+    });
+    byId('admin-exit-btn').addEventListener('click', function () {
+      showConfirm({
+        title: 'Ilovadan chiqilsinmi?',
+        text: "ID / Litsenziya kirish ekraniga qaytasiz. Qayta kirish uchun faol ID kerak bo'ladi.",
+        confirmLabel: 'Ha, chiqish',
+        cancelLabel: 'Bekor qilish',
+        danger: true
+      }).then(function (ok) {
+        if (!ok) return;
+        setCfg('fb_locked', '1');
+        setCfg('fb_current_id', '');
+        cancelCountdown();
+        session.shots = [null, null];
+        session.memory = '';
+        hideEmojiStrip();
+        byId('lock-id-input').value = '';
+        byId('lock-msg').textContent = '';
+        syncLockBrand();
+        showScreen('lock-screen');
+      });
+    });
+  }
+
+  /* ---------- lock screen ---------- */
+  function submitLock() {
+    var input = byId('lock-id-input');
+    var msg = byId('lock-msg');
+    var code = input.value.trim().toUpperCase();
+    if (!code) {
+      msg.textContent = 'ID kodini kiriting.';
+      msg.className = 'inline-msg err';
+      return;
+    }
+    var entry = findId(code);
+    var st = idState(entry);
+    if (st === 'missing') {
+      msg.textContent = 'Bunday ID topilmadi. Kodni tekshirib, qayta kiriting.';
+      msg.className = 'inline-msg err';
+      return;
+    }
+    if (st === 'blocked') {
+      msg.textContent = 'Bu ID bloklangan. Administratorga murojaat qiling.';
+      msg.className = 'inline-msg err';
+      return;
+    }
+    if (st === 'expired') {
+      msg.textContent = 'Bu ID muddati tugagan (' + entry.expiry + ').';
+      msg.className = 'inline-msg err';
+      return;
+    }
+    setCfg('fb_locked', '0');
+    setCfg('fb_current_id', entry.code);
+    msg.textContent = '';
+    msg.className = 'inline-msg';
+    input.value = '';
+    showScreen('screen-1');
+  }
+
+  /* ---------- cropper modal ---------- */
+  var cropState = { img: null, zoom: 1, ox: 0, oy: 0, dragging: false, startX: 0, startY: 0, startOx: 0, startOy: 0 };
+  function clampCropOffsets() {
+    if (!cropState.img) return;
+    var base = Math.max(PHOTO / cropState.img.naturalWidth, PHOTO / cropState.img.naturalHeight);
+    var sc = base * cropState.zoom;
+    var dw = cropState.img.naturalWidth * sc;
+    var dh = cropState.img.naturalHeight * sc;
+    var maxOx = Math.max(0, (dw - PHOTO) / 2);
+    var maxOy = Math.max(0, (dh - PHOTO) / 2);
+    cropState.ox = clamp(cropState.ox, -maxOx, maxOx);
+    cropState.oy = clamp(cropState.oy, -maxOy, maxOy);
+  }
+  function drawCrop() {
+    var cv = byId('crop-canvas');
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#11131b';
+    ctx.fillRect(0, 0, PHOTO, PHOTO);
+    if (!cropState.img) return;
+    var im = cropState.img;
+    var base = Math.max(PHOTO / im.naturalWidth, PHOTO / im.naturalHeight);
+    var sc = base * cropState.zoom;
+    var dw = im.naturalWidth * sc;
+    var dh = im.naturalHeight * sc;
+    ctx.drawImage(im, PHOTO / 2 + cropState.ox - dw / 2, PHOTO / 2 + cropState.oy - dh / 2, dw, dh);
+  }
+  function openCropper(img) {
+    cropState.img = img;
+    cropState.zoom = 1;
+    cropState.ox = 0;
+    cropState.oy = 0;
+    byId('crop-zoom').value = '1';
+    byId('crop-msg').textContent = '';
+    drawCrop();
+    openModal('cropper-modal');
+  }
+  function closeCropper() {
+    closeModal('cropper-modal');
+    cropState.img = null;
+    byId('photo-file-input').value = '';
+  }
+  function bindCropper() {
+    var stage = byId('crop-stage');
+    var cv = byId('crop-canvas');
+    stage.addEventListener('pointerdown', function (e) {
+      if (!cropState.img) return;
+      cropState.dragging = true;
+      cropState.startX = e.clientX;
+      cropState.startY = e.clientY;
+      cropState.startOx = cropState.ox;
+      cropState.startOy = cropState.oy;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!cropState.dragging || !cropState.img) return;
+      var rect = cv.getBoundingClientRect();
+      var factor = PHOTO / (rect.width || PHOTO);
+      cropState.ox = cropState.startOx + (e.clientX - cropState.startX) * factor;
+      cropState.oy = cropState.startOy + (e.clientY - cropState.startY) * factor;
+      clampCropOffsets();
+      drawCrop();
+    });
+    function endDrag(e) {
+      if (!cropState.dragging) return;
+      cropState.dragging = false;
+      try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    byId('crop-zoom').addEventListener('input', function () {
+      cropState.zoom = parseFloat(this.value) || 1;
+      clampCropOffsets();
+      drawCrop();
+    });
+    byId('crop-cancel').addEventListener('click', closeCropper);
+    byId('cropper-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeCropper();
+    });
+    byId('crop-ok').addEventListener('click', function () {
+      if (!cropState.img) { closeCropper(); return; }
+      var out = document.createElement('canvas');
+      out.width = PHOTO;
+      out.height = PHOTO;
+      out.getContext('2d').drawImage(byId('crop-canvas'), 0, 0);
+      closeCropper();
+      acceptShot(out);
+    });
+    byId('photo-file-input').addEventListener('change', function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var nw = img.naturalWidth || img.width;
+          var nh = img.naturalHeight || img.height;
+          if (!nw || !nh) {
+            showMiniToast("Bu rasmni o'qib bo'lmadi.");
+            byId('photo-file-input').value = '';
+            return;
+          }
+          openCropper(img);
+        };
+        img.onerror = function () {
+          showMiniToast("Bu rasmni o'qib bo'lmadi. Boshqa rasm tanlab ko'ring.");
+          byId('photo-file-input').value = '';
+        };
+        img.src = reader.result;
+      };
+      reader.onerror = function () {
+        showMiniToast("Faylni o'qib bo'lmadi.");
+        byId('photo-file-input').value = '';
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- print ready modal ---------- */
+  function bindPrintModal() {
+    byId('btn-png-view').addEventListener('click', function () {
+      var lay = LAYOUT[session.mode];
+      var thermalUrl = '';
+      try { thermalUrl = byId('paper-canvas').toDataURL('image/png'); } catch (e) { thermalUrl = ''; }
+      var colorUrl = '';
+      try { colorUrl = renderColorCanvas().toDataURL('image/png'); } catch (e) { colorUrl = ''; }
+      byId('print-preview-img').src = thermalUrl;
+      var t = byId('dl-thermal');
+      t.href = thermalUrl || '#';
+      t.setAttribute('download', 'fotobudka_' + (session.mode === 2 ? '2talik' : '1talik') + '_300dpi.png');
+      var c = byId('dl-color');
+      c.href = colorUrl || '#';
+      c.setAttribute('download', 'fotobudka_' + (session.mode === 2 ? '2talik' : '1talik') + '_rangli.png');
+      byId('print-modal-sub').textContent = '696 × ' + lay.H + ' px · 300 dpi · 62 × ' + lay.designMm + ' mm (kesish ' + lay.cutMm + ' mm)';
+      openModal('print-modal');
+    });
+    byId('print-modal-close').addEventListener('click', function () { closeModal('print-modal'); });
+    byId('print-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeModal('print-modal');
+    });
+  }
+
+  /* ---------- bind customer UI ---------- */
+  function bindUI() {
+    /* lock */
+    byId('lock-submit').addEventListener('click', submitLock);
+    byId('lock-id-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); submitLock(); }
+    });
+    byId('lock-id-input').addEventListener('input', function () {
+      byId('lock-msg').textContent = '';
+    });
+
+    /* screen 1 */
+    byId('loc-btn').addEventListener('click', function () {
+      var now = Date.now();
+      locTaps.push(now);
+      var kept = [];
+      for (var i = 0; i < locTaps.length; i++) if (now - locTaps[i] <= 4000) kept.push(locTaps[i]);
+      locTaps = kept;
+      if (locTaps.length >= 5) {
+        locTaps = [];
+        openPinModal();
+      }
+    });
+    function goFrames() {
+      if (currentScreen !== 'screen-1') return;
+      showScreen('screen-2');
+    }
+    byId('standby-main').addEventListener('click', goFrames);
+    byId('standby-main').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32) {
+        e.preventDefault();
+        goFrames();
+      }
+    });
+    window.addEventListener('online', updateNetUI);
+    window.addEventListener('offline', updateNetUI);
+
+    /* screen 2 */
+    byId('s2-back').addEventListener('click', function () { showScreen('screen-1'); });
+    byId('frame-card-1').addEventListener('click', function () { startFlow(1); });
+    byId('frame-card-2').addEventListener('click', function () { startFlow(2); });
+
+    /* screen 3 */
+    byId('s3-back').addEventListener('click', function () {
+      cancelCountdown();
+      if (session.inRetake) {
+        session.inRetake = false;
+        openFinal();
+      } else {
+        showScreen('screen-2');
+      }
+    });
+    byId('s3-shoot').addEventListener('click', startCountdown);
+    byId('s3-file').addEventListener('click', function () {
+      if (countdownBusy) return;
+      byId('photo-file-input').value = '';
+      byId('photo-file-input').click();
+    });
+    byId('s3-demo').addEventListener('click', function () {
+      if (countdownBusy) return;
+      acceptShot(makeDemoPortrait(session.current + (session.mode === 2 ? 1 : 0)));
+    });
+
+    /* screen 4 */
+    byId('s4-back').addEventListener('click', function () {
+      cancelCountdown();
+      showScreen('screen-2');
+    });
+    byId('retake-0').addEventListener('click', function () { startRetake(0); });
+    byId('retake-1').addEventListener('click', function () { startRetake(1); });
+    var copyBtns = document.querySelectorAll('.copy-btn');
+    for (var i = 0; i < copyBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          session.copies = parseInt(btn.getAttribute('data-copies'), 10) || 1;
+          renderCopies();
+        });
+      })(copyBtns[i]);
+    }
+    byId('print-btn').addEventListener('click', doPrint);
+    byId('btn-color-dl').addEventListener('click', function () {
+      var c = renderColorCanvas();
+      var url = '';
+      try { url = c.toDataURL('image/png'); } catch (e) { url = ''; }
+      if (url) triggerDownload(url, 'fotobudka_rangli_' + (session.code || 'foto') + '.png');
+    });
+    bindMemoryInput();
+    bindCropper();
+    bindPrintModal();
+
+    /* confirm modal */
+    byId('confirm-ok').addEventListener('click', function () { resolveConfirm(true); });
+    byId('confirm-cancel').addEventListener('click', function () { resolveConfirm(false); });
+    byId('confirm-modal').addEventListener('click', function (e) {
+      if (e.target === this) resolveConfirm(false);
+    });
+
+    /* pin modal */
+    byId('pin-pad').addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== this && t.getAttribute('data-digit') === null && t.getAttribute('data-key') === null) t = t.parentNode;
+      if (!t || t === this) return;
+      var d = t.getAttribute('data-digit');
+      if (d !== null) { pinInput(d); return; }
+      var k = t.getAttribute('data-key');
+      if (k === 'clear') pinClear();
+      else if (k === 'back') pinBackspace();
+    });
+    byId('pin-cancel').addEventListener('click', closePinModal);
+    byId('pin-modal').addEventListener('click', function (e) {
+      if (e.target === this) closePinModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (byId('pin-modal').classList.contains('open')) {
+        if (e.key >= '0' && e.key <= '9') { e.preventDefault(); pinInput(e.key); }
+        else if (e.key === 'Backspace') { e.preventDefault(); pinBackspace(); }
+        else if (e.key === 'Escape') { e.preventDefault(); closePinModal(); }
+        return;
+      }
+      if (e.key === 'Escape' || e.keyCode === 27) {
+        if (byId('confirm-modal').classList.contains('open')) { resolveConfirm(false); return; }
+        if (byId('cropper-modal').classList.contains('open')) { closeCropper(); return; }
+        if (byId('print-modal').classList.contains('open')) { closeModal('print-modal'); return; }
+      }
+    });
+
+    bindAdmin();
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    ensureDefaults();
+    buildEmojiStrip();
+    bindUI();
+    loadLogo(function () {
+      var locked = cfg('fb_locked') === '1';
+      var cur = findId(cfg('fb_current_id'));
+      if (!locked && cur && idState(cur) === 'active') {
+        refreshScreen1();
+        showScreen('screen-1');
+      } else {
+        setCfg('fb_locked', '1');
+        syncLockBrand();
+        showScreen('lock-screen');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
