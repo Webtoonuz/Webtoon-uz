@@ -427,6 +427,33 @@ window.WT_WORKS = [
   ]
  },
  {
+  "id": "imom-buxoriy",
+  "kind": "kitob",
+  "title": "IMOM AL-BUXORIY: HAQIQAT YO'LI",
+  "genre": "📚 Kitoblar · Tarixiy",
+  "genreColor": "#f0d491",
+  "meta": "6 qism · 24 komiks sahna · 810–870",
+  "filters": [
+   "kitob",
+   "hikoya"
+  ],
+  "desc": "Buxoroda yongan chiroqdan butun dunyoga tarqalgan nur: buyuk muhaddis Imom Muhammad ibn Ismoil al-Buxoriy hayoti haqida 6 qism, 24 sahnalik original o'zbekcha tarixiy komiks. Har bir qism yakunida 🌙 Ibrat va 📖 Atamalar lug'ati bor.",
+  "tags": [
+   "📚 Kitoblar",
+   "Tarixiy",
+   "6 qism · 24 komiks sahna"
+  ],
+  "accent": "#d8a94a",
+  "cover": "images/imom-buxoriy/cover.jpg",
+  "detail": {
+   "barTitle": null,
+   "listTitle": "Qismlar (1–6 · 24 komiks sahna)"
+  },
+  "reader": "book",
+  "theme": "buxoriy",
+  "collection": "imom-buxoriy"
+ },
+ {
   "id": "bulutli-kompas",
   "soon": true,
   "title": "BULUTLI KOMPAS",

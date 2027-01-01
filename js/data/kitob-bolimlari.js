@@ -21,6 +21,6 @@ window.WT_BOOK_GROUPS = [
     "emoji": "📖",
     "title": "Adabiyot va asarlar",
     "example": "Mehrobdan chayon, O'tkan kunlar…",
-    "ids": ["otkan-kunlar", "ikki-eshik", "mehrobdan-chayon"]
+    "ids": ["otkan-kunlar", "ikki-eshik", "mehrobdan-chayon", "imom-buxoriy"]
   }
 ];

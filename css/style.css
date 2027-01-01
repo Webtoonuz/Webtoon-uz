@@ -1140,6 +1140,73 @@
   #viewDetail[data-theme="sz"] .dc-role { color: #8ea6c4; }
   #viewDetail[data-theme="sz"] .dc-desc { color: #dbe8f7; }
 
+  /* ============================================================
+     IMOM AL-BUXORIY: HAQIQAT YO'LI — zumrad + oltin komiks uslubi
+     (qora #000 komiks lentasi, #0e2c24 zumrad, #d8a94a oltin)
+     ============================================================ */
+  #viewBookDetail[data-theme="buxoriy"], #viewBookReader[data-theme="buxoriy"] { background: #07100d; }
+  body:has(#viewBookReader.active[data-theme="buxoriy"]) { background: #07100d; }
+  #viewBookDetail[data-theme="buxoriy"] .detail-hero { background: #07100d; border-bottom-color: rgba(216,169,74,0.26); }
+  #viewBookDetail[data-theme="buxoriy"] .detail-hero img { background: #07100d; }
+  #viewBookDetail[data-theme="buxoriy"] .detail-info { background: linear-gradient(180deg, #0e2c24, #0a1c17); border-bottom-color: rgba(216,169,74,0.18); }
+  #viewBookDetail[data-theme="buxoriy"] .detail-desc { color: #d6e6d8; }
+  #viewBookDetail[data-theme="buxoriy"] .ep-row { background: #0f2620; border-color: rgba(216,169,74,0.2); }
+  #viewBookDetail[data-theme="buxoriy"] .ep-row:active { background: #143329; }
+  #viewBookDetail[data-theme="buxoriy"] .ep-row-num { color: #f0d491; }
+  #viewBookDetail[data-theme="buxoriy"] .ep-row-title { color: #f6efdc; }
+  #viewBookDetail[data-theme="buxoriy"] .ep-row-sub { color: #a6c2b1; }
+  #viewBookDetail[data-theme="buxoriy"] .ep-list-title { color: #d8a94a; }
+  #viewBookDetail[data-theme="buxoriy"] .dtag { background: rgba(216,169,74,0.14); color: #f0d491; }
+  #viewBookReader[data-theme="buxoriy"] .b-tab { border-color: rgba(216,169,74,0.3); background: rgba(255,255,255,0.05); color: #f0d491; }
+  #viewBookReader[data-theme="buxoriy"] .b-tab.active { background: linear-gradient(135deg, #f3d58c, #d8a94a); color: #1d1608; border-color: #f6e0a4; }
+  #viewBookReader[data-theme="buxoriy"] .rb-back { border-color: rgba(216,169,74,0.4); color: #f0d491; }
+  #viewBookReader[data-theme="buxoriy"] .book-ep { background: #07100d; color: #f1f6ee; }
+  #viewBookReader[data-theme="buxoriy"] .book-cover {
+    background: radial-gradient(circle at 50% 0%, rgba(46,163,125,0.26), rgba(27,53,86,0.24) 42%, transparent 72%);
+    border-bottom: 1px solid rgba(216,169,74,0.24);
+  }
+  #viewBookReader[data-theme="buxoriy"] .book-kicker { color: #d8a94a; }
+  #viewBookReader[data-theme="buxoriy"] .book-cover h1 { color: #fbf6e6; }
+  #viewBookReader[data-theme="buxoriy"] .book-cover .bsub { color: #a6c2b1; font-weight: 500; }
+  /* Komiks lentasi: 4 ta birlashtirilgan sahna #000 fonda uzluksiz (gap: 0) */
+  #viewBookReader[data-theme="buxoriy"] .comic-strip { background: #000; border-top: 1px solid rgba(216,169,74,0.34); border-bottom: 1px solid rgba(216,169,74,0.34); }
+  #viewBookReader[data-theme="buxoriy"] .comic-strip .panel-wrap { background: #000; }
+  #viewBookReader[data-theme="buxoriy"] .comic-strip .panel-wrap img { display: block; width: 100%; height: auto; }
+  /* Qism yakuni kartalari: 🌙 Ibrat + 📖 Atamalar lug'ati + Yakuniy so'z */
+  .bx-cards { padding: 0 12px 4px; }
+  .ibrat {
+    margin-top: 16px; border-radius: 18px; padding: 15px 16px 16px;
+    background: linear-gradient(135deg, #1b3556 0%, #0e2c24 100%);
+    border: 1px solid rgba(216,169,74,0.6);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.34), inset 0 0 0 1px rgba(216,169,74,0.10);
+  }
+  .ibrat-label { display: block; font-size: 11px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; color: #d8a94a; margin-bottom: 5px; }
+  .ibrat p { font-size: 15px; line-height: 1.6; color: #f6e9c8; font-weight: 600; }
+  .gloss {
+    margin-top: 12px; border-radius: 16px; padding: 12px 15px 13px;
+    background: linear-gradient(135deg, rgba(14,44,36,0.92) 0%, rgba(11,26,40,0.9) 100%);
+    border: 1px solid rgba(216,169,74,0.48);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(216,169,74,0.08);
+  }
+  .gloss-label { display: block; font-size: 11px; font-weight: 900; letter-spacing: 1.3px; text-transform: uppercase; color: #d8a94a; margin-bottom: 7px; }
+  .gloss-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .gloss-list li { font-size: 13px; line-height: 1.45; color: #dceade; padding-left: 12px; position: relative; }
+  .gloss-list li:before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: #d8a94a; box-shadow: 0 0 6px rgba(216,169,74,0.6); }
+  .gloss-list b { color: #f0d491; font-weight: 900; }
+  .closing {
+    margin-top: 14px; border-radius: 18px; padding: 15px 16px 16px;
+    background: linear-gradient(180deg, rgba(216,169,74,0.14), rgba(27,53,86,0.28));
+    border: 1px dashed rgba(216,169,74,0.5);
+  }
+  .closing-label { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; color: #f0d491; margin-bottom: 5px; }
+  .closing p { font-size: 14px; line-height: 1.62; color: #e3efe4; }
+  #viewBookReader[data-theme="buxoriy"] .book-end { background: linear-gradient(160deg, #0e2c24, #0a1c17); border-color: rgba(216,169,74,0.34); }
+  #viewBookReader[data-theme="buxoriy"] .book-end h2 { color: #f0d491; }
+  #viewBookReader[data-theme="buxoriy"] .book-end p { color: #b9d2c2; }
+  #viewBookReader[data-theme="buxoriy"] .b-like { border-color: rgba(216,169,74,0.5); background: rgba(216,169,74,0.11); color: #f6e3b4; }
+  #viewBookReader[data-theme="buxoriy"] .b-like.liked { background: linear-gradient(135deg, #2ea37d, #1d7a5e); color: #06140f; border-color: transparent; }
+  #viewBookReader[data-theme="buxoriy"] .b-next { background: linear-gradient(135deg, #f3d58c, #d8a94a); color: #221a06; }
+
   /* Sticky sarlavhalar (back-bar, reader-bar) to'g'ri ishlashi uchun:
      overflow-x: hidden html/body'ni scroll konteynerga aylantirib, position: sticky'ni buzadi. */
   @supports (overflow: clip) {

@@ -719,6 +719,9 @@
     } else if (work.theme === 'mehrob') {
       bar.style.background = 'rgba(16,23,37,0.96)';
       bar.style.borderBottomColor = 'rgba(232,192,105,0.26)';
+    } else if (work.theme === 'buxoriy') {
+      bar.style.background = 'rgba(7,16,13,0.96)';
+      bar.style.borderBottomColor = 'rgba(216,169,74,0.28)';
     } else {
       bar.style.background = 'rgba(22,17,12,0.96)';
       bar.style.borderBottomColor = 'rgba(241,199,107,0.22)';
